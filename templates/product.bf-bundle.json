@@ -103,10 +103,10 @@
         "towel_handle": "magnetic-golf-towel",
         "marker_handle": "golf-ball-marker-fork",
         "brush_handle": "golf-club-brush-groove-sharpener-tool",
-        "card_color": "#141F18",
-        "text_color": "#F5F1E8",
-        "accent_color": "#1D3D2A",
-        "gold_color": "#C9A249"
+        "card_color": "#FFFFFF",
+        "text_color": "#1A1A1A",
+        "accent_color": "#B91C1C",
+        "gold_color": "#B91C1C"
       }
     },
     "reviews": {

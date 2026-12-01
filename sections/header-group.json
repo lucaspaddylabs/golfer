@@ -138,9 +138,9 @@
       "name": "Gradient Marquee Bar",
       "settings": {
         "gradient_style": "custom",
-        "gradient_color_1": "#6b1320",
-        "gradient_color_2": "#1d3d2a",
-        "gradient_color_3": "#0f2418",
+        "gradient_color_1": "#9b1b1b",
+        "gradient_color_2": "#b91c1c",
+        "gradient_color_3": "#dc2626",
         "speed": 50,
         "direction": "left",
         "show_glow": false,

@@ -69,8 +69,8 @@
   #shopify-section-{{ section.id }} .gn-bfl__media {
     position: relative;
     min-height: 520px;
-    background: #0f1a14 center / cover no-repeat;
-    {% if bfl_hero_url != blank %}background-image: linear-gradient(180deg, rgba(12,20,14,0.18) 0%, rgba(12,20,14,0.72) 70%, rgba(20,31,24,0.95) 100%), var(--gn-bfl-hero);{% endif %}
+    background: #9b1b1b center / cover no-repeat;
+    {% if bfl_hero_url != blank %}background-image: linear-gradient(180deg, rgba(155,27,27,0.25) 0%, rgba(155,27,27,0.55) 55%, rgba(120,20,20,0.92) 100%), var(--gn-bfl-hero);{% endif %}
   }
   #shopify-section-{{ section.id }} .gn-bfl__media-proof {
     position: absolute;
@@ -92,8 +92,8 @@
     width: 17px;
     height: 17px;
     display: block;
-    fill: #c9a249;
-    filter: drop-shadow(0 0 6px rgba(201, 162, 73, 0.5)) drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+    fill: #fff;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
   }
   #shopify-section-{{ section.id }} .gn-bfl__media-proof-text {
     margin: 0;
@@ -134,7 +134,7 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.05;
-    color: #e8c96a;
+    color: #fff;
   }
   #shopify-section-{{ section.id }} .gn-bfl__caption {
     margin: 14px 0 0;
@@ -142,7 +142,7 @@
     font-size: 1.05rem;
     font-weight: 600;
     line-height: 1.35;
-    color: rgba(255,255,255,0.88);
+    color: rgba(255,255,255,0.92);
   }
   #shopify-section-{{ section.id }} .gn-bfl__panel {
     display: flex;
@@ -151,13 +151,14 @@
     padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px);
     min-width: 0;
     background: var(--bfl-card);
+    border-left: 1px solid #f0e4e4;
   }
   #shopify-section-{{ section.id }} .gn-bfl__eyebrow {
     margin: 0;
     align-self: flex-start;
     padding: 6px 12px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #b91c1c, #c9a249);
+    background: #b91c1c;
     color: #fff;
     font-size: 0.7rem;
     font-weight: 800;
@@ -172,14 +173,14 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.05;
-    color: #fff;
+    color: #1a1a1a;
   }
   #shopify-section-{{ section.id }} .gn-bfl__subhead {
     margin: 0;
     max-width: 38ch;
     font-size: 1rem;
     line-height: 1.45;
-    color: rgba(245,241,232,0.72);
+    color: #5c5c5c;
   }
   #shopify-section-{{ section.id }} .gn-bfl__timer {
     display: flex;
@@ -191,7 +192,8 @@
     flex: 1;
     padding: 10px 6px 8px;
     border-radius: 10px;
-    background: rgba(255,255,255,0.06);
+    background: #fef2f2;
+    border: 1px solid #fecaca;
     text-align: center;
   }
   #shopify-section-{{ section.id }} .gn-bfl__num {
@@ -199,7 +201,7 @@
     font-size: 1.2rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
-    color: #fff;
+    color: #b91c1c;
     line-height: 1;
   }
   #shopify-section-{{ section.id }} .gn-bfl__cap {
@@ -209,7 +211,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.62);
+    color: #9a6b6b;
   }
   #shopify-section-{{ section.id }} .gn-bfl__hand {
     display: grid;
@@ -221,7 +223,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.7);
+    color: #6b6b6b;
   }
   #shopify-section-{{ section.id }} .gn-bfl__hand-toggle {
     display: grid;
@@ -230,18 +232,19 @@
   }
   #shopify-section-{{ section.id }} .gn-bfl__hand-btn {
     min-height: 44px;
-    border: 1.5px solid rgba(255,255,255,0.14);
+    border: 1.5px solid #e5e5e5;
     border-radius: 10px;
-    background: rgba(255,255,255,0.04);
-    color: #fff;
+    background: #fff;
+    color: #1a1a1a;
     font-size: 0.9rem;
     font-weight: 700;
     cursor: pointer;
   }
   #shopify-section-{{ section.id }} .gn-bfl__hand-btn.is-active {
     border-color: var(--bfl-gold);
-    background: rgba(201,162,73,0.16);
+    background: #fef2f2;
     box-shadow: 0 0 0 1px var(--bfl-gold);
+    color: #b91c1c;
   }
   #shopify-section-{{ section.id }} .gn-bfl__offers {
     display: grid;
@@ -260,14 +263,14 @@
     min-height: 74px;
     margin: 0;
     padding: 12px 14px;
-    border: 1.5px solid rgba(255,255,255,0.12);
+    border: 1.5px solid #e8e0e0;
     border-radius: 12px;
-    background: rgba(255,255,255,0.03);
+    background: #fff;
     cursor: pointer;
   }
   #shopify-section-{{ section.id }} .gn-bfl__offer.is-selected {
     border-color: var(--bfl-gold);
-    background: rgba(201,162,73,0.14);
+    background: #fef2f2;
     box-shadow: 0 0 0 1px var(--bfl-gold);
   }
   #shopify-section-{{ section.id }} .gn-bfl__offer.is-disabled { opacity: 0.5; cursor: not-allowed; }
@@ -294,7 +297,7 @@
   #shopify-section-{{ section.id }} .gn-bfl__radio {
     width: 18px;
     height: 18px;
-    border: 2px solid rgba(255,255,255,0.45);
+    border: 2px solid #c4c4c4;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -325,39 +328,39 @@
     font-size: 0.98rem;
     font-weight: 800;
     line-height: 1.15;
-    color: #fff;
+    color: #1a1a1a;
   }
   #shopify-section-{{ section.id }} .gn-bfl__offer-desc {
     font-size: 0.78rem;
     line-height: 1.25;
-    color: rgba(255,255,255,0.68);
+    color: #6b6b6b;
   }
   #shopify-section-{{ section.id }} .gn-bfl__offer-note {
     font-size: 0.74rem;
     font-weight: 700;
     line-height: 1.25;
-    color: #e8c96a;
+    color: #b91c1c;
   }
   #shopify-section-{{ section.id }} .gn-bfl__offer-note--promo {
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: #e8c96a;
-    text-shadow: 0 0 16px rgba(232,201,106,0.35);
+    color: #b91c1c;
+    text-shadow: none;
   }
   #shopify-section-{{ section.id }} .gn-bfl__offer-price { text-align: right; white-space: nowrap; }
   #shopify-section-{{ section.id }} .gn-bfl__now {
     display: block;
     font-size: 1.05rem;
     font-weight: 800;
-    color: #fff;
+    color: #1a1a1a;
   }
   #shopify-section-{{ section.id }} .gn-bfl__was {
     display: block;
     margin-top: 2px;
     font-size: 0.76rem;
-    color: rgba(255,255,255,0.55);
+    color: #9a9a9a;
     text-decoration: line-through;
   }
   #shopify-section-{{ section.id }} .gn-bfl__cta {
@@ -369,13 +372,13 @@
     min-height: 54px;
     border: 0;
     border-radius: 12px;
-    background: linear-gradient(90deg, #b91c1c, #c9a249);
+    background: #b91c1c;
     color: #fff;
     font-size: 1.02rem;
     font-weight: 800;
     cursor: pointer;
   }
-  #shopify-section-{{ section.id }} .gn-bfl__cta:hover { filter: brightness(1.06); }
+  #shopify-section-{{ section.id }} .gn-bfl__cta:hover { filter: brightness(1.08); }
   #shopify-section-{{ section.id }} .gn-bfl__cta:disabled { opacity: 0.55; cursor: not-allowed; }
   #shopify-section-{{ section.id }} .gn-bfl__spinner {
     width: 16px;
@@ -392,21 +395,21 @@
     text-align: center;
     font-size: 0.82rem;
     font-weight: 600;
-    color: rgba(255,255,255,0.7);
+    color: #6b6b6b;
   }
   #shopify-section-{{ section.id }} .gn-bfl__error {
     margin: 0;
     padding: 8px 10px;
     border-radius: 8px;
-    background: #3a1616;
-    color: #ffd0d0;
+    background: #fef2f2;
+    color: #991b1b;
     font-size: 0.84rem;
   }
   #shopify-section-{{ section.id }} .gn-bfl__error[hidden] { display: none; }
   #shopify-section-{{ section.id }} .gn-bfl__expired {
     padding: 48px 24px;
     text-align: center;
-    color: rgba(255,255,255,0.8);
+    color: #5c5c5c;
   }
   @media (max-width: 900px) {
     #shopify-section-{{ section.id }} .gn-bfl {
@@ -995,10 +998,10 @@
     { "type": "text", "id": "marker_handle", "label": "Marker handle", "default": "golf-ball-marker-fork" },
     { "type": "text", "id": "brush_handle", "label": "Brush handle", "default": "golf-club-brush-groove-sharpener-tool" },
     { "type": "header", "content": "Colors" },
-    { "type": "color", "id": "card_color", "label": "Panel", "default": "#141F18" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#F5F1E8" },
-    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#1D3D2A" },
-    { "type": "color", "id": "gold_color", "label": "Highlight (buttons / selected)", "default": "#C9A249" }
+    { "type": "color", "id": "card_color", "label": "Panel", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1A1A1A" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#B91C1C" },
+    { "type": "color", "id": "gold_color", "label": "Highlight (buttons / selected)", "default": "#B91C1C" }
   ],
   "blocks": [
     {
