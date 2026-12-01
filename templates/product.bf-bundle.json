@@ -77,16 +77,16 @@
         "offer_complete"
       ],
       "settings": {
-        "eyebrow": "Cyber Monday",
+        "eyebrow": "Christmas Sale",
         "heading": "The full practice system, for less.",
         "subheading": "Pick your bundle. Live prices. Free shipping on every option.",
         "savings_prefix": "Save over",
         "display_save": 160,
         "savings_extra": "+ FREE accessories",
-        "savings_caption": "with the Golfer Now Cyber Monday Bundle.",
+        "savings_caption": "with the Golfer Now Christmas Bundle.",
         "social_proof": "Trusted by 10,000+ golfers",
         "image_asset": "gn-arc-cta-bg.jpg",
-        "deadline": "2026-12-01T23:59:00+00:00",
+        "deadline": "2026-12-24T23:59:00+00:00",
         "button_prefix": "Get",
         "trust_text": "30-day risk-free returns · Free shipping on bundles",
         "error_text": "Could not add this bundle. Try again.",
@@ -103,10 +103,10 @@
         "towel_handle": "magnetic-golf-towel",
         "marker_handle": "golf-ball-marker-fork",
         "brush_handle": "golf-club-brush-groove-sharpener-tool",
-        "card_color": "#0B1F2E",
-        "text_color": "#e8f4f8",
-        "accent_color": "#0D7377",
-        "gold_color": "#3B82F6"
+        "card_color": "#141F18",
+        "text_color": "#F5F1E8",
+        "accent_color": "#1D3D2A",
+        "gold_color": "#C9A249"
       }
     },
     "reviews": {
