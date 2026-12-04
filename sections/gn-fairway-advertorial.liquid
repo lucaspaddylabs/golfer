@@ -37,7 +37,7 @@
 <style>
   :root{
     --bg:#f5f1ea;--paper:#fbf8f2;--ink:#14201a;--ink-2:#3a4a42;--muted:#6b7a72;
-    --rule:#d9d2c4;--green:#1d3b2a;--green-2:#24513a;--accent:#3b82f6;--accent-2:#8d3b2a;
+    --rule:#d9d2c4;--green:#1d3b2a;--green-2:#24513a;--accent:#b91c1c;--accent-2:#8d3b2a;
     --maxw:720px;
     --font-serif:"Source Serif 4", Georgia, "Times New Roman", serif;
     --font-sans: Inter, system-ui, -apple-system, sans-serif;
@@ -94,8 +94,8 @@
   .review .byline .dot{color:var(--rule)}
   .review .hero{margin:0 -24px 36px;position:relative}
   @media (min-width:720px){.review .hero{margin:0 0 40px}}
-  .review .hero-img{aspect-ratio:1;object-fit:contain;background:#0c1a14;width:100%;display:block}
-  @media (min-width:720px){.review .hero-img{aspect-ratio:16/10;object-fit:cover;object-position:center 38%;border-radius:4px}}
+  .review .hero-img{aspect-ratio:1/1;object-fit:cover;object-position:center;background:transparent;width:100%;height:auto;max-height:none;display:block}
+  @media (min-width:720px){.review .hero-img{border-radius:4px}}
   .review .hero-caption{font-family:var(--font-sans);color:var(--muted);justify-content:space-between;gap:16px;padding:10px 24px 0;font-size:12px;display:flex}
   @media (min-width:720px){.review .hero-caption{padding:10px 0 0}}
   .review .hero-caption span:last-child{text-transform:uppercase;letter-spacing:.08em}
@@ -161,7 +161,7 @@
   .review .cta-inline .label{font-family:var(--font-serif);text-wrap:pretty;max-width:34ch;font-size:18px;line-height:1.35}
   .review .cta-inline .label b{color:var(--accent);font-weight:600}
   .review .cta-inline a{font-family:var(--font-sans);letter-spacing:.06em;background:var(--accent);color:#fff;white-space:nowrap;border-radius:2px;padding:12px 18px;font-size:13px;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
-  .review .cta-inline a:hover{background:#2563eb;transform:translateY(-1px);color:#fff}
+  .review .cta-inline a:hover{background:#991b1b;transform:translateY(-1px);color:#fff}
   .review .trust{font-family:var(--font-sans);color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);flex-wrap:wrap;align-items:center;gap:10px 16px;margin:28px 0;padding:14px 0;font-size:12px;display:flex}
   .review .trust .badge{align-items:center;gap:6px;display:inline-flex}
   .review .trust .dot{background:var(--green);border-radius:50%;width:6px;height:6px}
@@ -181,13 +181,13 @@
   .review .fcta-head{color:#f5f1ea;white-space:nowrap;text-overflow:ellipsis;font-size:17px;font-weight:600;overflow:hidden}
   .review .fcta-sub{color:#a6b8ae;letter-spacing:.04em;white-space:nowrap;text-overflow:ellipsis;margin-top:3px;font-size:13px;overflow:hidden}
   .review .fcta-sub .strike{color:#6b7a72;margin-right:6px;text-decoration:line-through}
-  .review .fcta-sub b{color:#93c5fd;font-weight:600}
-  .review .fcta-btn{font-family:var(--font-sans);letter-spacing:.03em;background:var(--accent);color:#fff;white-space:nowrap;border:0;border-radius:9px;align-items:center;gap:8px;padding:15px 24px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;display:inline-flex;box-shadow:0 6px 16px -4px #3b82f680}
-  .review .fcta-btn:hover{background:#2563eb;transform:translateY(-1px)}
+  .review .fcta-sub b{color:#fff;font-weight:600}
+  .review .fcta-btn{font-family:var(--font-sans);letter-spacing:.03em;background:var(--accent);color:#fff;white-space:nowrap;border:0;border-radius:9px;align-items:center;gap:8px;padding:15px 24px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;display:inline-flex;box-shadow:0 6px 16px -4px #b91c1c80}
+  .review .fcta-btn:hover{background:#991b1b;transform:translateY(-1px)}
   .review .fcta-btn svg{width:16px;height:16px}
   .review .fcta-close{color:#6b7a72;cursor:pointer;background:0 0;border:0;border-radius:6px;padding:6px;line-height:0}
   .review .fcta-close:hover{color:#c7d2c8;background:#ffffff0a}
-  .review .fcta-timer{font-family:var(--font-mono);color:#93c5fd;font-size:13px}
+  .review .fcta-timer{font-family:var(--font-mono);color:#fff;font-size:13px}
   @media (max-width:600px){.review .fcta-inner{border-radius:12px;gap:10px;padding:14px 12px 14px 14px}.review .fcta-head{white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.2;display:-webkit-box}.review .fcta-sub{white-space:normal;text-overflow:clip;font-size:10px;overflow:visible}.review .fcta-timer{font-size:10px}.review .fcta-btn{border-radius:8px;padding:14px;font-size:12px}.review .fcta-close{display:none}}
   .review .progress{background:var(--green);z-index:100;width:0%;height:2px;transition:width .12s linear;position:fixed;top:0;left:0}
   .review .fcta.style-pill .fcta-inner{border-radius:999px;padding:8px 8px 8px 18px}
@@ -203,7 +203,7 @@
   .review .kicker .price-row .amt strong{color:#fff;font-weight:700;margin-right:4px}
   .review .kicker .price-row .was{color:#9FB0A5;text-decoration:line-through}
   .review .kicker .price-row .save{color:#9FB0A5}
-  .review .kicker .price-row.featured{color:#93c5fd;font-weight:600}
+  .review .kicker .price-row.featured{color:#fff;font-weight:600}
   .review .kicker .trust{border-color:#ffffff24;color:#a9bbb0;margin:22px 0 0;padding:14px 0 0;border-bottom:0}
   .review .kicker .trust .dot{background:var(--accent)}
   .review .kicker .trust b{color:#e9efe9;font-weight:600}
@@ -242,12 +242,20 @@
         assign gnfw_cta = 'See today’s offer →'
       endif
       assign gnfw_cta_specs = section.settings.cta_label_specs
-      if gnfw_cta_specs == blank or gnfw_cta_specs == 'CHECK TODAY’S BLACK FRIDAY PRICE →' or gnfw_cta_specs == 'Check today’s Black Friday price →'
-        assign gnfw_cta_specs = 'Check today’s Cyber Monday price →'
+      if gnfw_cta_specs == blank or gnfw_cta_specs contains 'Black Friday' or gnfw_cta_specs contains 'Cyber Monday'
+        assign gnfw_cta_specs = 'Check today’s Christmas price →'
       endif
       assign gnfw_cta_final = section.settings.final_cta_label
-      if gnfw_cta_final == blank or gnfw_cta_final == 'BLACK FRIDAY - UP TO 30% OFF' or gnfw_cta_final == 'Get Black Friday deal →'
-        assign gnfw_cta_final = 'Get Cyber Monday deal →'
+      if gnfw_cta_final == blank or gnfw_cta_final contains 'Black Friday' or gnfw_cta_final contains 'Cyber Monday'
+        assign gnfw_cta_final = 'Get the Christmas deal →'
+      endif
+      assign gnfw_early = section.settings.early_cta_text
+      if gnfw_early == blank or gnfw_early contains 'Black Friday' or gnfw_early contains 'Cyber Monday'
+        assign gnfw_early = '<b>Christmas Sale:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders.'
+      endif
+      assign gnfw_sticky_btn = section.settings.sticky_button
+      if gnfw_sticky_btn == blank or gnfw_sticky_btn contains 'Black Friday' or gnfw_sticky_btn contains 'Cyber Monday'
+        assign gnfw_sticky_btn = 'Get the Christmas deal'
       endif
     -%}
     <p class="eyebrow">{{ gnfw_eyebrow }}</p>
@@ -266,7 +274,7 @@
 
     <div class="hero">
       {%- if hero_src != blank -%}
-        <img class="hero-img" src="{{ hero_src }}" alt="{{ section.settings.hero_alt | escape }}" width="1600" height="1000" fetchpriority="high">
+        <img class="hero-img" src="{{ hero_src }}" alt="{{ section.settings.hero_alt | escape }}" width="1080" height="1080" fetchpriority="high">
       {%- endif -%}
     </div>
     <p class="hero-caption"><span>{{ section.settings.hero_caption }}</span><span>{{ section.settings.brand_name | default: 'Golfer Now' }}</span></p>
@@ -277,7 +285,7 @@
       <p>ARC ONE is different, and here’s why without the usual gushing. It isn’t magic. It’s feedback. But the <em>kind</em> of feedback matters more than almost anyone talks about.</p>
 
       <div class="cta-inline">
-        <div class="label">{% if section.settings.early_cta_text contains 'Black Friday' %}<b>Cyber Monday:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders.{% else %}{{ section.settings.early_cta_text }}{% endif %}</div>
+        <div class="label">{{ gnfw_early }}</div>
         <a href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="early" rel="sponsored noopener">{{ gnfw_cta }}</a>
       </div>
 
@@ -352,7 +360,7 @@
       </div>
 
       <div class="cta-inline">
-        <div class="label">Cyber Monday pricing is live on <b>ARC ONE</b>.</div>
+        <div class="label">Christmas pricing is live on <b>ARC ONE</b>.</div>
         <a href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="specs" rel="sponsored noopener">{{ gnfw_cta_specs }}</a>
       </div>
 
@@ -442,8 +450,8 @@
       <p>The honest framing is this. A single lesson often costs more than the trainer, and the feeling fades within weeks. ARC ONE is a one-time purchase, and it gives you the same honest feedback on rep one as it does on rep ten thousand.</p>
 
       <div class="kicker">
-        <span class="bf-tag">Cyber Monday Special</span>
-        <h3>Buy more, save more — <span style="color:#93c5fd">save up to $75.90</span>.</h3>
+        <span class="bf-tag">Christmas Sale</span>
+        <h3>Buy more, save more — <span style="color:#fff">save up to $75.90</span>.</h3>
         <p>Grab one for you and one for your playing partner. The more you add, the less each ARC ONE costs — down to $35.95 each in the 3-pack. 30-day returns, no questions asked.</p>
 
         <div class="price-rows">
@@ -478,7 +486,7 @@
     <div>© {{ 'now' | date: '%Y' }} {{ section.settings.brand_name | default: 'Golfer Now' }}</div>
   </footer>
 
-  <div class="fcta style-dark-bar" role="region" aria-label="Cyber Monday offer"
+  <div class="fcta style-dark-bar" role="region" aria-label="Christmas offer"
        data-show-after="{{ section.settings.sticky_show_after | default: 400 }}"
        data-offer-end="{{ section.settings.offer_end | escape }}">
     <div class="fcta-inner">
@@ -488,7 +496,7 @@
         <div class="fcta-sub"><b>{{ section.settings.sticky_discount }}</b> · {{ section.settings.sticky_shipping }} · ends <span class="fcta-timer" data-gn-timer>--:--:--</span></div>
       </div>
       <a class="fcta-btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener">
-        {{ section.settings.sticky_button }}
+        {{ gnfw_sticky_btn }}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </a>
       <button class="fcta-close" type="button" aria-label="Dismiss offer bar">
@@ -604,10 +612,10 @@
 
     { "type": "header", "content": "Offer link & CTAs" },
     { "type": "text", "id": "cta_url", "label": "CTA URL (Affise tracking link)", "default": "https://clicks.metricszoom.com/click?pid=51&offer_id=381" },
-    { "type": "inline_richtext", "id": "early_cta_text", "label": "Early CTA text", "default": "<b>Cyber Monday:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders." },
+    { "type": "inline_richtext", "id": "early_cta_text", "label": "Early CTA text", "default": "<b>Christmas Sale:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders." },
     { "type": "text", "id": "cta_label", "label": "Inline CTA button label", "default": "See today’s offer →" },
-    { "type": "text", "id": "cta_label_specs", "label": "CTA after specs label", "default": "Check today’s Cyber Monday price →" },
-    { "type": "text", "id": "final_cta_label", "label": "Final (kicker) CTA label", "default": "Get Cyber Monday deal →" },
+    { "type": "text", "id": "cta_label_specs", "label": "CTA after specs label", "default": "Check today’s Christmas price →" },
+    { "type": "text", "id": "final_cta_label", "label": "Final (kicker) CTA label", "default": "Get the Christmas deal →" },
 
     { "type": "header", "content": "Spec strip & figure images" },
     { "type": "checkbox", "id": "use_schematic", "label": "Use schematic SVG in spec strip (golf-reviews style)", "default": true },
@@ -624,9 +632,9 @@
     { "type": "text", "id": "sticky_head", "label": "Headline", "default": "Improve your swing in 5 minutes a day" },
     { "type": "text", "id": "sticky_discount", "label": "Highlighted discount", "default": "up to 30% off" },
     { "type": "text", "id": "sticky_shipping", "label": "Shipping text", "default": "free shipping on $50+" },
-    { "type": "text", "id": "sticky_button", "label": "Button label", "default": "Get Cyber Monday deal" },
+    { "type": "text", "id": "sticky_button", "label": "Button label", "default": "Get the Christmas deal" },
     { "type": "range", "id": "sticky_show_after", "label": "Show after scrolling (px)", "min": 0, "max": 1500, "step": 50, "default": 400 },
-    { "type": "text", "id": "offer_end", "label": "Offer end (local time)", "info": "Format: YYYY-MM-DDTHH:MM:SS", "default": "2026-12-01T23:59:59" },
+    { "type": "text", "id": "offer_end", "label": "Offer end (local time)", "info": "Format: YYYY-MM-DDTHH:MM:SS", "default": "2026-12-24T23:59:59" },
 
     { "type": "header", "content": "Footer" },
     { "type": "inline_richtext", "id": "disclosure", "label": "Disclosure", "default": "<b>Disclosure.</b> This article is an advertisement from Golfer Now, the maker of ARC ONE. Reviews are from Golfer Now customers. Results vary. ARC ONE is not a medical or therapeutic device." }
