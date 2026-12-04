@@ -7,13 +7,6 @@
 {%- endcomment -%}
 {%- liquid
   assign popup_expired = false
-  if section.settings.deadline != blank
-    assign deadline_ts = section.settings.deadline | date: '%s' | plus: 0
-    assign now_ts = 'now' | date: '%s' | plus: 0
-    if deadline_ts > 0 and now_ts > deadline_ts
-      assign popup_expired = true
-    endif
-  endif
 
   assign popup_hidden_here = false
   if request.page_type == 'page' or template.name == 'page'
@@ -269,8 +262,8 @@
       padding: 16px 10px;
       border: 0;
       border-radius: 12px 0 0 12px;
-      background: {{ section.settings.accent_color }};
-      color: {{ section.settings.gold_color }};
+      background: #b91c1c;
+      color: #ffffff;
       box-shadow: -6px 8px 24px rgba(0, 0, 0, 0.28);
       cursor: pointer;
       writing-mode: vertical-rl;
@@ -309,7 +302,7 @@
     .gn-bfp__overlay {
       position: absolute;
       inset: 0;
-      background: rgba(6, 12, 8, 0.62);
+      background: rgba(60, 10, 10, 0.55);
     }
     .gn-bfp__dialog {
       position: relative;
@@ -344,7 +337,7 @@
       position: relative;
       min-height: 0;
       height: 100%;
-      background: #102117 center / cover no-repeat;
+      background: #9b1b1b center / cover no-repeat;
       color: #fff;
     }
     .gn-bfp__media img {
@@ -361,7 +354,7 @@
       right: 0;
       bottom: 0;
       padding: 28px 24px 26px;
-      background: linear-gradient(180deg, rgba(8, 14, 10, 0) 0%, rgba(8, 14, 10, 0.88) 58%);
+      background: linear-gradient(180deg, rgba(155, 27, 27, 0) 0%, rgba(120, 20, 20, 0.9) 58%);
     }
     .gn-bfp__upto {
       margin: 0 0 4px;
@@ -369,7 +362,7 @@
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: {{ section.settings.gold_color }};
+      color: #fff;
     }
     .gn-bfp__save {
       margin: 0;
@@ -378,7 +371,7 @@
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 0.95;
-      color: {{ section.settings.gold_color }};
+      color: #fff;
     }
     .gn-bfp__caption {
       margin: 8px 0 0;
@@ -416,21 +409,21 @@
       padding: 0;
       border: 0;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      background: #f3f3f3;
+      color: #1a1a1a;
       line-height: 0;
       cursor: pointer;
     }
     .gn-bfp__close svg { display: block; flex-shrink: 0; }
-    .gn-bfp__close:hover { background: rgba(255, 255, 255, 0.16); }
+    .gn-bfp__close:hover { background: #e8e8e8; }
     .gn-bfp__close:focus-visible { outline: 2px solid {{ section.settings.gold_color }}; outline-offset: 2px; }
     .gn-bfp__eyebrow {
       margin: 0;
       align-self: flex-start;
       padding: 5px 10px;
       border-radius: 999px;
-      background: {{ section.settings.gold_color }};
-      color: #1a1406;
+      background: #b91c1c;
+      color: #fff;
       font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.14em;
@@ -445,7 +438,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.05;
-      color: #fff;
+      color: #1a1a1a;
     }
     .gn-bfp__heading-save {
       display: none;
@@ -456,8 +449,8 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       line-height: 1.2;
-      color: #ffe08a;
-      text-shadow: 0 0 18px rgba(255, 214, 120, 0.45);
+      color: #b91c1c;
+      text-shadow: none;
     }
     .gn-bfp__timer {
       display: flex;
@@ -468,7 +461,8 @@
       min-width: 58px;
       padding: 8px 6px 7px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
       text-align: center;
     }
     .gn-bfp__num {
@@ -476,7 +470,7 @@
       font-size: 1.15rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: #fff;
+      color: #b91c1c;
       line-height: 1;
     }
     .gn-bfp__cap {
@@ -486,7 +480,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.62);
+      color: #9a6b6b;
     }
     .gn-bfp__offers { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
     .gn-bfp__offer {
@@ -498,14 +492,14 @@
       min-height: 68px;
       margin: 0;
       padding: 10px 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border: 1.5px solid #e8e0e0;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
+      background: #fff;
       cursor: pointer;
     }
     .gn-bfp__offer.is-selected {
       border-color: {{ section.settings.gold_color }};
-      background: rgba(201, 162, 73, 0.12);
+      background: #fef2f2;
       box-shadow: 0 0 0 1px {{ section.settings.gold_color }};
     }
     .gn-bfp__offer.is-disabled { opacity: 0.5; cursor: not-allowed; }
@@ -517,8 +511,8 @@
       right: 12px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: {{ section.settings.gold_color }};
-      color: #1a1406;
+      background: #b91c1c;
+      color: #fff;
       font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -527,7 +521,7 @@
     .gn-bfp__radio {
       width: 18px;
       height: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.45);
+      border: 2px solid #c4c4c4;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -554,9 +548,9 @@
     }
     .gn-bfp__thumbs img:last-child { margin-right: 0; }
     .gn-bfp__offer-copy { min-width: 0; display: grid; gap: 1px; }
-    .gn-bfp__offer-label { font-size: 0.95rem; font-weight: 800; line-height: 1.15; color: #fff; }
-    .gn-bfp__offer-desc { font-size: 0.76rem; line-height: 1.25; color: rgba(255, 255, 255, 0.68); }
-    .gn-bfp__offer-note { font-size: 0.72rem; font-weight: 700; line-height: 1.25; color: {{ section.settings.gold_color }}; }
+    .gn-bfp__offer-label { font-size: 0.95rem; font-weight: 800; line-height: 1.15; color: #1a1a1a; }
+    .gn-bfp__offer-desc { font-size: 0.76rem; line-height: 1.25; color: #6b6b6b; }
+    .gn-bfp__offer-note { font-size: 0.72rem; font-weight: 700; line-height: 1.25; color: #b91c1c; }
     .gn-bfp__offer-note--promo {
       margin-top: 1px;
       font-size: 0.78rem;
@@ -564,16 +558,16 @@
       letter-spacing: 0.02em;
       text-transform: uppercase;
       line-height: 1.25;
-      color: #ffe08a;
-      text-shadow: 0 0 16px rgba(255, 214, 120, 0.35);
+      color: #b91c1c;
+      text-shadow: none;
     }
     .gn-bfp__offer.is-selected .gn-bfp__offer-note--promo {
-      color: #fff0b0;
-      text-shadow: 0 0 18px rgba(255, 224, 138, 0.5);
+      color: #991b1b;
+      text-shadow: none;
     }
     .gn-bfp__offer-price { text-align: right; white-space: nowrap; }
-    .gn-bfp__now { display: block; font-size: 1rem; font-weight: 800; color: #fff; }
-    .gn-bfp__was { display: block; margin-top: 2px; font-size: 0.74rem; color: rgba(255, 255, 255, 0.55); text-decoration: line-through; }
+    .gn-bfp__now { display: block; font-size: 1rem; font-weight: 800; color: #1a1a1a; }
+    .gn-bfp__was { display: block; margin-top: 2px; font-size: 0.74rem; color: #9a9a9a; text-decoration: line-through; }
     .gn-bfp__cta {
       display: flex;
       align-items: center;
@@ -586,20 +580,20 @@
       margin-top: 2px;
       border: 0;
       border-radius: 12px;
-      background: {{ section.settings.gold_color }};
-      color: #1a1406;
+      background: #b91c1c;
+      color: #fff;
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
     }
-    .gn-bfp__cta:hover { filter: brightness(1.05); }
+    .gn-bfp__cta:hover { filter: brightness(1.08); }
     .gn-bfp__cta:disabled { opacity: 0.55; cursor: not-allowed; }
-    .gn-bfp__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .gn-bfp__cta:focus-visible { outline: 2px solid #b91c1c; outline-offset: 3px; }
     .gn-bfp__spinner {
       width: 16px;
       height: 16px;
-      border: 2px solid rgba(26, 20, 6, 0.25);
-      border-top-color: #1a1406;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
       border-radius: 50%;
       animation: gn-bfp-spin 700ms linear infinite;
     }
@@ -610,18 +604,18 @@
       text-align: center;
       font-size: 0.8rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.7);
+      color: #6b6b6b;
     }
     .gn-bfp__error {
       margin: 0;
       padding: 8px 10px;
       border-radius: 8px;
-      background: #3a1616;
-      color: #ffd0d0;
+      background: #fef2f2;
+      color: #991b1b;
       font-size: 0.84rem;
     }
     .gn-bfp__error[hidden] { display: none; }
-    .gn-bfp__hint { margin: 0; font-size: 0.8rem; color: #ffd27a; }
+    .gn-bfp__hint { margin: 0; font-size: 0.8rem; color: #b91c1c; }
     @media (max-width: 800px) {
       .gn-bfp { padding: 0; align-items: stretch; overflow-x: hidden; }
       .gn-bfp__dialog {
@@ -815,7 +809,7 @@
           timer.querySelector('[data-gn-bfp-hours]').textContent = pad(Math.floor((total % 86400) / 3600));
           timer.querySelector('[data-gn-bfp-mins]').textContent = pad(Math.floor((total % 3600) / 60));
           timer.querySelector('[data-gn-bfp-secs]').textContent = pad(total % 60);
-          if (left <= 0) timer.hidden = true;
+          /* Keep timer visible at 00:00:00 — do not hide the offer */
         };
         tick();
         setInterval(tick, 1000);
@@ -975,15 +969,15 @@
   "settings": [
     { "type": "checkbox", "id": "enabled", "label": "Enable popup", "default": true },
     { "type": "textarea", "id": "hide_on_handles", "label": "Hide on page handles", "default": "the-10-minute-garage-drill-thats-quietly-reshaping-weekend-amateur", "info": "Comma-separated page handles. The popup is already hidden on all /pages/ routes." },
-    { "type": "text", "id": "eyebrow", "label": "Badge", "default": "Black Friday" },
+    { "type": "text", "id": "eyebrow", "label": "Badge", "default": "Christmas Sale" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The full practice system, for less." },
     { "type": "text", "id": "savings_prefix", "label": "Savings label", "default": "Up to", "info": "Shown above the headline savings number." },
     { "type": "number", "id": "display_save", "label": "Headline save (dollars)", "default": 160, "info": "Fixed marketing number on the left (e.g. 160 → $160). Set 0 to use the largest live bundle save instead." },
     { "type": "text", "id": "savings_caption", "label": "Savings caption", "default": "off the Golfer Now system. Bundles only." },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "text", "id": "image_asset", "label": "Photo asset fallback", "default": "gn-arc-cta-bg.jpg" },
-    { "type": "text", "id": "deadline", "label": "Offer ends", "default": "2026-11-27T23:59:00+00:00", "info": "Fixed date with timezone. The popup hides after this." },
-    { "type": "text", "id": "tab_label", "label": "Side tab label", "default": "Black Friday" },
+    { "type": "text", "id": "deadline", "label": "Offer ends", "default": "2026-12-24T23:59:00+00:00", "info": "Countdown target. Offer stays visible after this time." },
+    { "type": "text", "id": "tab_label", "label": "Side tab label", "default": "Christmas Sale" },
     { "type": "text", "id": "button_prefix", "label": "Button prefix", "default": "Get" },
     { "type": "text", "id": "trust_text", "label": "Trust line", "default": "30-day risk-free returns" },
     { "type": "text", "id": "error_text", "label": "Add to cart error", "default": "Could not add this bundle. Try again." },
@@ -996,10 +990,10 @@
     { "type": "text", "id": "marker_handle", "label": "Marker handle", "default": "golf-ball-marker-fork" },
     { "type": "text", "id": "brush_handle", "label": "Brush handle", "default": "golf-club-brush-groove-sharpener-tool" },
     { "type": "header", "content": "Colors" },
-    { "type": "color", "id": "card_color", "label": "Card", "default": "#101712" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#F5F1E8" },
-    { "type": "color", "id": "accent_color", "label": "Tab", "default": "#1D3D2A" },
-    { "type": "color", "id": "gold_color", "label": "Gold", "default": "#C9A249" }
+    { "type": "color", "id": "card_color", "label": "Card", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1A1A1A" },
+    { "type": "color", "id": "accent_color", "label": "Tab", "default": "#B91C1C" },
+    { "type": "color", "id": "gold_color", "label": "Highlight (buttons / selected)", "default": "#B91C1C" }
   ],
   "blocks": [
     {

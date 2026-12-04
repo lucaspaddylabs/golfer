@@ -74,14 +74,14 @@
       "settings": {
         "enabled": false,
         "hide_on_handles": "the-10-minute-garage-drill-thats-quietly-reshaping-weekend-amateur",
-        "eyebrow": "Black Friday",
+        "eyebrow": "Christmas Sale",
         "heading": "The full practice system, for less.",
         "savings_prefix": "Up to",
         "display_save": 160,
         "savings_caption": "off the Golfer Now system. Bundles only.",
         "image_asset": "gn-arc-cta-bg.jpg",
-        "deadline": "2026-11-27T23:59:00+00:00",
-        "tab_label": "Black Friday",
+        "deadline": "2026-12-24T23:59:00+00:00",
+        "tab_label": "Christmas Sale",
         "button_prefix": "Get",
         "trust_text": "30-day risk-free returns",
         "error_text": "Could not add this bundle. Try again.",
@@ -92,10 +92,10 @@
         "towel_handle": "magnetic-golf-towel",
         "marker_handle": "golf-ball-marker-fork",
         "brush_handle": "golf-club-brush-groove-sharpener-tool",
-        "card_color": "#101712",
-        "text_color": "#f5f1e8",
-        "accent_color": "#1d3d2a",
-        "gold_color": "#c9a249"
+        "card_color": "#FFFFFF",
+        "text_color": "#1A1A1A",
+        "accent_color": "#B91C1C",
+        "gold_color": "#B91C1C"
       }
     }
   },

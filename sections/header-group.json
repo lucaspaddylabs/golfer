@@ -102,11 +102,11 @@
         "msg_black_friday": {
           "type": "message",
           "settings": {
-            "badge": "Black Friday",
-            "text": "Save over $160 + FREE accessories — ends Mon 30 Nov, 23:59",
+            "badge": "Christmas Sale",
+            "text": "Save over $160 + FREE accessories — order by Tue 15 Dec for Christmas delivery",
             "link": "/pages/bundle-offer",
             "show_icon": false,
-            "icon": "sparkle"
+            "icon": "gift"
           }
         },
         "msg_christmas": {
@@ -138,9 +138,9 @@
       "name": "Gradient Marquee Bar",
       "settings": {
         "gradient_style": "custom",
-        "gradient_color_1": "#0b1c12",
-        "gradient_color_2": "#0b1c12",
-        "gradient_color_3": "#0b1c12",
+        "gradient_color_1": "#9b1b1b",
+        "gradient_color_2": "#b91c1c",
+        "gradient_color_3": "#dc2626",
         "speed": 50,
         "direction": "left",
         "show_glow": false,
