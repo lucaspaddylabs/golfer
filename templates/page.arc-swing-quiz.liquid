@@ -1,0 +1,36 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1d3d2a">
+  <title>{{ page_title | default: page.title | escape }}</title>
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {{ content_for_header }}
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f6f5f1;
+      min-height: 100%;
+    }
+    .gn-quiz__boot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      padding: 24px;
+      color: #5a605b;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body class="template-page-arc-swing-quiz">
+  {% section 'gn-swing-quiz' %}
+</body>
+</html>

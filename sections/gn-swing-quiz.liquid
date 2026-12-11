@@ -1,0 +1,237 @@
+{%- comment -%}
+  ARC ONE Pro Swing Quiz — EC-100 redesign (Figma Variant C).
+  Full-page interactive quiz. Pair with templates/page.arc-swing-quiz.liquid.
+{%- endcomment -%}
+
+{%- liquid
+  assign arc = section.settings.arc_product
+  if arc == blank
+    assign arc = all_products[section.settings.arc_handle]
+  endif
+  assign line_p = section.settings.line_product
+  if line_p == blank
+    assign line_p = all_products[section.settings.line_handle]
+  endif
+  assign link_p = section.settings.link_product
+  if link_p == blank
+    assign link_p = all_products[section.settings.link_handle]
+  endif
+
+  assign arc_right = blank
+  assign arc_left = blank
+  if arc != blank
+    for v in arc.variants
+      assign vt = v.title | downcase
+      if vt contains 'left'
+        assign arc_left = v
+      else
+        if arc_right == blank or vt contains 'right'
+          assign arc_right = v
+        endif
+      endif
+    endfor
+    if arc_right == blank
+      assign arc_right = arc.selected_or_first_available_variant
+    endif
+    if arc_left == blank
+      assign arc_left = arc_right
+    endif
+  endif
+
+  assign line_v = blank
+  if line_p != blank
+    assign line_v = line_p.selected_or_first_available_variant
+  endif
+  assign link_v = blank
+  if link_p != blank
+    assign link_v = link_p.selected_or_first_available_variant
+  endif
+
+  assign currency_symbol = cart.currency.symbol | default: '$'
+  assign asset_base = 'gn-quiz-logo.png' | asset_url | split: 'gn-quiz-logo.png' | first
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+{{ 'gn-swing-quiz.css' | asset_url | stylesheet_tag }}
+
+<div
+  id="gn-quiz"
+  class="gn-quiz"
+  data-section-id="{{ section.id }}"
+  {% if section.settings.hide_store_chrome %}data-hide-chrome="1"{% endif %}
+>
+  <div class="gn-quiz__boot" aria-busy="true">
+    <p>Loading your swing diagnostic…</p>
+  </div>
+</div>
+
+<script>
+  window.GN_QUIZ = {
+    currencySymbol: {{ currency_symbol | json }},
+    assetBase: {{ asset_base | json }},
+    assets: {
+      'logo.png': {{ 'gn-quiz-logo.png' | asset_url | json }},
+      'hero.jpg': {{ 'gn-quiz-hero.jpg' | asset_url | json }},
+      'swing-map.png': {{ 'gn-quiz-swing-map.png' | asset_url | json }},
+      'insight.png': {{ 'gn-quiz-insight.png' | asset_url | json }},
+      'product.jpg': {{ 'gn-quiz-product.jpg' | asset_url | json }},
+      'chart.svg': {{ 'gn-quiz-chart.svg' | asset_url | json }},
+      'review-1.png': {{ 'gn-quiz-review-1.png' | asset_url | json }},
+      'review-2.png': {{ 'gn-quiz-review-2.png' | asset_url | json }},
+      'guarantee.png': {{ 'gn-quiz-guarantee.png' | asset_url | json }},
+      'thumb1.png': {{ 'gn-quiz-thumb1.png' | asset_url | json }},
+      'thumb2.png': {{ 'gn-quiz-thumb2.png' | asset_url | json }},
+      'tick-circle.svg': {{ 'gn-quiz-tick-circle.svg' | asset_url | json }},
+      'arrow-right.svg': {{ 'gn-quiz-arrow-right.svg' | asset_url | json }},
+      'arrow-right-green.svg': {{ 'gn-quiz-arrow-right-green.svg' | asset_url | json }},
+      'chevron-left.svg': {{ 'gn-quiz-chevron-left.svg' | asset_url | json }},
+      'check.svg': {{ 'gn-quiz-check.svg' | asset_url | json }},
+      'lock.svg': {{ 'gn-quiz-lock.svg' | asset_url | json }},
+      'early-click.svg': {{ 'gn-quiz-early-click.svg' | asset_url | json }},
+      'click-ball.svg': {{ 'gn-quiz-click-ball.svg' | asset_url | json }},
+      'radio.svg': {{ 'gn-quiz-radio.svg' | asset_url | json }},
+      'radio-on.svg': {{ 'gn-quiz-radio-on.svg' | asset_url | json }},
+      'goal-distance.svg': {{ 'gn-quiz-goal-distance.svg' | asset_url | json }},
+      'goal-solid.svg': {{ 'gn-quiz-goal-solid.svg' | asset_url | json }},
+      'goal-straighter.svg': {{ 'gn-quiz-goal-straighter.svg' | asset_url | json }},
+      'goal-scores.svg': {{ 'gn-quiz-goal-scores.svg' | asset_url | json }},
+      'goal-consistency.svg': {{ 'gn-quiz-goal-consistency.svg' | asset_url | json }},
+      'goal-beat.svg': {{ 'gn-quiz-goal-beat.svg' | asset_url | json }},
+      'flight-slice.svg': {{ 'gn-quiz-flight-slice.svg' | asset_url | json }},
+      'flight-hook.svg': {{ 'gn-quiz-flight-hook.svg' | asset_url | json }},
+      'flight-thin.svg': {{ 'gn-quiz-flight-thin.svg' | asset_url | json }},
+      'flight-fat.svg': {{ 'gn-quiz-flight-fat.svg' | asset_url | json }},
+      'flight-weak.svg': {{ 'gn-quiz-flight-weak.svg' | asset_url | json }},
+      'flight-all.svg': {{ 'gn-quiz-flight-all.svg' | asset_url | json }},
+      'place-living.svg': {{ 'gn-quiz-place-living.svg' | asset_url | json }},
+      'place-garage.svg': {{ 'gn-quiz-place-garage.svg' | asset_url | json }},
+      'place-range.svg': {{ 'gn-quiz-place-range.svg' | asset_url | json }},
+      'place-before.svg': {{ 'gn-quiz-place-before.svg' | asset_url | json }}
+    },
+    variants: {
+      arcRight: {% if arc_right %}{{ arc_right.id | json }}{% else %}null{% endif %},
+      arcLeft: {% if arc_left %}{{ arc_left.id | json }}{% else %}null{% endif %},
+      line: {% if line_v %}{{ line_v.id | json }}{% else %}null{% endif %},
+      link: {% if link_v %}{{ link_v.id | json }}{% else %}null{% endif %}
+    },
+    prices: {
+      arc: {% if arc_right %}{{ arc_right.price | json }}{% else %}4595{% endif %},
+      arcCompare: {% if arc_right and arc_right.compare_at_price > arc_right.price %}{{ arc_right.compare_at_price | json }}{% else %}6125{% endif %},
+      line: {% if line_v %}{{ line_v.price | json }}{% else %}2495{% endif %},
+      lineCompare: {% if line_v and line_v.compare_at_price > line_v.price %}{{ line_v.compare_at_price | json }}{% else %}null{% endif %},
+      link: {% if link_v %}{{ link_v.price | json }}{% else %}2995{% endif %},
+      linkCompare: {% if link_v and link_v.compare_at_price > link_v.price %}{{ link_v.compare_at_price | json }}{% else %}null{% endif %}
+    },
+    links: {
+      privacy: {{ section.settings.privacy_url | default: '/policies/privacy-policy' | json }},
+      terms: {{ section.settings.terms_url | default: '/policies/terms-of-service' | json }},
+      refund: {{ section.settings.refund_url | default: '/policies/refund-policy' | json }},
+      shipping: {{ section.settings.shipping_url | default: '/policies/shipping-policy' | json }}
+    },
+    deliveryCutoff: {{ section.settings.delivery_cutoff | json }},
+    deliveryText: {{ section.settings.delivery_text | json }},
+    emailEndpoint: {{ section.settings.email_endpoint | json }}
+  };
+</script>
+<script src="{{ 'gn-swing-quiz.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "GN Swing Quiz",
+  "tag": "section",
+  "class": "gn-swing-quiz-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "product",
+      "id": "arc_product",
+      "label": "ARC ONE product"
+    },
+    {
+      "type": "text",
+      "id": "arc_handle",
+      "label": "ARC ONE handle fallback",
+      "default": "pro-swing-click-trainer"
+    },
+    {
+      "type": "product",
+      "id": "line_product",
+      "label": "LINE product"
+    },
+    {
+      "type": "text",
+      "id": "line_handle",
+      "label": "LINE handle fallback",
+      "default": "golf-putting-tutor"
+    },
+    {
+      "type": "product",
+      "id": "link_product",
+      "label": "LINK product"
+    },
+    {
+      "type": "text",
+      "id": "link_handle",
+      "label": "LINK handle fallback",
+      "default": "golf-training-belt"
+    },
+    {
+      "type": "header",
+      "content": "Policies & delivery"
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "Privacy policy"
+    },
+    {
+      "type": "url",
+      "id": "terms_url",
+      "label": "Terms"
+    },
+    {
+      "type": "url",
+      "id": "refund_url",
+      "label": "Refunds"
+    },
+    {
+      "type": "url",
+      "id": "shipping_url",
+      "label": "Shipping"
+    },
+    {
+      "type": "text",
+      "id": "delivery_cutoff",
+      "label": "Delivery cutoff (YYYY-MM-DD)",
+      "default": "2026-12-15"
+    },
+    {
+      "type": "text",
+      "id": "delivery_text",
+      "label": "Delivery banner text",
+      "default": "Order by Tue 15 Dec for Christmas delivery"
+    },
+    {
+      "type": "text",
+      "id": "email_endpoint",
+      "label": "Email capture endpoint (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_store_chrome",
+      "label": "Hide theme header/footer if present",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "GN Swing Quiz"
+    }
+  ]
+}
+{% endschema %}
