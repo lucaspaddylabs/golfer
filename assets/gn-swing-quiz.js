@@ -259,9 +259,11 @@
       sum += Number(PRICES[k]) || 0;
       compare += Number(PRICES[k + 'Compare']) || Number(PRICES[k]) || 0;
     });
+    // Match live automatic bundle discounts: 2→$15, 3→$20, 4→$30
+    var autoOff = ({ 2: 1500, 3: 2000, 4: 3000 })[b.items.length] || 0;
     var bp = CFG.bundlePrices || {}, bc = CFG.bundleCompare || {};
     return Object.assign({}, b, {
-      price: bp[b.id] != null ? Number(bp[b.id]) : sum,
+      price: bp[b.id] != null ? Number(bp[b.id]) : Math.max(0, sum - autoOff),
       compare: bc[b.id] != null ? Number(bc[b.id]) : compare
     });
   });
