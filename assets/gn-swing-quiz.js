@@ -6,7 +6,7 @@
  *   variants   – { arcRight, arcLeft, line, link }
  *   prices     – cents: { arc, arcCompare, line, lineCompare, link, linkCompare }
  *   bundlePrices / bundleCompare – cents keyed by bundle id ("arc", "arc-line", "system")
- *   discountCodes – optional code per bundle id, applied after add to cart
+ *   Bundle savings come from Shopify automatic discounts (qty 2/3/4) — do not apply codes here.
  *   links      – { privacy, terms, refund, shipping }
  *   emailEndpoint, deliveryCutoff ("YYYY-MM-DD" or false), deliveryText, bundleNote, cartUrl, checkoutUrl
  * Optional asset overrides: "insight-home.jpg", "swing-map-left.png", "thumb-link.png".
@@ -1061,15 +1061,8 @@
       .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
       .then(function (r) {
         if (!r.ok || r.json.status) throw new Error(r.json.description || r.json.message || 'Could not add to cart.');
-        var code = (CFG.discountCodes || {})[b.id];
-        var discount = code ? fetch(cartBase() + '/update.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ discount: code })
-        }).catch(function () { /* discount is best-effort */ }) : Promise.resolve();
-        return discount.then(function () {
-          return goPaysightCheckout(btn || buttons[0] || null);
-        });
+        // Automatic bundle discounts apply in cart/checkout — never layer a code on top.
+        return goPaysightCheckout(btn || buttons[0] || null);
       })
       .catch(function (e) {
         busy = false;

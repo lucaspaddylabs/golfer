@@ -436,13 +436,7 @@
           showError(json.description || json.message || root.dataset.error || 'Could not add to cart.');
           return;
         }
-        if (discountCode) {
-          try {
-            await applyDiscount(discountCode, cart);
-          } catch (err) {
-            console.warn('Complete system discount could not be applied', err);
-          }
-        }
+        // Bundle savings come from Shopify automatic discounts — do not apply codes here.
         const state = await fetchCartWithSections(cart);
         const first = Array.isArray(state.items) && state.items.length ? state.items[0] : {};
         Object.assign(state, { key: first.key, id: first.id });
