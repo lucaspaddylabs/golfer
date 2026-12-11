@@ -982,6 +982,22 @@
     return root.replace(/\/?$/, '/') + 'checkout';
   }
 
+  function goPaysightCheckout(btn) {
+    if (window.PS && typeof window.PS.startCheckout === 'function') {
+      window.PS.startCheckout(btn || null);
+      return Promise.resolve();
+    }
+    return fetch((cartUrl().replace(/\/$/, '') + '.js'), { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (cart) {
+        if (cart && cart.token) {
+          window.location.href = 'https://checkout.golfernow.com/checkout?token=' + encodeURIComponent(cart.token);
+          return;
+        }
+        window.location.href = checkoutUrl();
+      });
+  }
+
   function addToCart(btn) {
     if (busy) return;
     var b = currentBundle();
@@ -1016,11 +1032,7 @@
           body: JSON.stringify({ discount: code })
         }).catch(function () { /* discount is best-effort */ }) : Promise.resolve();
         return discount.then(function () {
-          if (window.PS && typeof window.PS.startCheckout === 'function') {
-            window.PS.startCheckout(btn || buttons[0] || null);
-            return;
-          }
-          window.location.href = checkoutUrl();
+          return goPaysightCheckout(btn || buttons[0] || null);
         });
       })
       .catch(function (e) {
