@@ -68,8 +68,7 @@
   }
 
   function validScore(v) {
-    var n = num(v);
-    return isFinite(n) && n >= 60 && n <= 150;
+    return isFinite(num(v));
   }
 
   function validEmail(v) {
@@ -593,7 +592,7 @@
       return '<label class="gn-quiz__field" for="gnq-' + id + '">' +
         '<span class="gn-quiz__field-label">' + label + '</span>' +
         '<span class="gn-quiz__input-wrap">' +
-          '<input class="gn-quiz__input" id="gnq-' + id + '" data-score="' + id + '" type="number" inputmode="numeric" min="60" max="150" step="1" placeholder="Score" value="' + esc(value) + '" autocomplete="off">' +
+          '<input class="gn-quiz__input" id="gnq-' + id + '" data-score="' + id + '" type="number" inputmode="decimal" step="any" placeholder="Score" value="' + esc(value) + '" autocomplete="off">' +
           '<span class="gn-quiz__input-unit">strokes</span>' +
         '</span></label>';
     }
@@ -612,11 +611,12 @@
 
   function scoreState() {
     var c = state.current, g = state.goal;
+    var cFilled = String(c == null ? '' : c).trim() !== '';
+    var gFilled = String(g == null ? '' : g).trim() !== '';
     var cOk = validScore(c), gOk = validScore(g);
     var error = '';
-    if ((String(c).trim() && !cOk) || (String(g).trim() && !gOk)) error = 'Enter a score between 60 and 150.';
-    else if (cOk && gOk && num(g) >= num(c)) error = 'Your goal score needs to be below your average score.';
-    return { ok: cOk && gOk && !error, error: error };
+    if ((cFilled && !cOk) || (gFilled && !gOk)) error = 'Enter a number for each score.';
+    return { ok: cOk && gOk, error: error };
   }
 
   function updateScoreUI() {
@@ -862,13 +862,20 @@
       var main = root.querySelector('[data-atc-main]');
       var bar = root.querySelector('[data-sticky-atc]');
       if (!main || !bar || !('IntersectionObserver' in window)) return;
+      function desktop() {
+        return window.matchMedia && window.matchMedia('(min-width: 1100px)').matches;
+      }
       stickyObserver = new IntersectionObserver(function (entries) {
         var e = entries[0];
-        var show = !e.isIntersecting && e.boundingClientRect.top < 0;
+        var show = !desktop() && !e.isIntersecting && e.boundingClientRect.top < 0;
         bar.hidden = !show;
         root.classList.toggle('gn-quiz--sticky-atc', show);
       });
       stickyObserver.observe(main);
+      if (desktop()) {
+        bar.hidden = true;
+        root.classList.remove('gn-quiz--sticky-atc');
+      }
     }
   };
 
