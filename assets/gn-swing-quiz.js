@@ -721,8 +721,9 @@
     var hand = state.hand === 'left' ? 'LEFT-HANDED' : 'RIGHT-HANDED';
     var strokes = p.cut === 1 ? 'stroke' : 'strokes';
     var reviews = [
-      { img: 'review-1.png', quote: '\u201cIt works, I\u2019m hitting my drives 20 to 30 yards further. My partner in my scramble league is very happy. The long par 4s are reachable again.\u201d', name: 'Dave Ridge' },
-      { img: 'review-2.png', quote: '\u201cThe perfect size for indoor practice. It has completely transformed my swing tempo!\u201d', name: 'Marcus G' }
+      { img: 'review-1.png', quote: '\u201cIt works, I\u2019m hitting my drives 20 to 30 yards further. My partner in my scramble league is very happy. The long par 4s are reachable again.\u201d', name: 'Dave Ridge', stars: 5 },
+      { img: 'review-2.png', quote: '\u201cThe perfect size for indoor practice. It has completely transformed my swing tempo!\u201d', name: 'Marcus G', stars: 5 },
+      { img: 'review-3.png', quote: '\u201cUsing the swing trainer is an easy way to evaluate your swing without going to the driving range.\u201d', name: 'J.K.', stars: 4 }
     ];
     var plan = [
       { days: 'Days 1\u20133', title: 'Find the click', text: '10 slow half swings. Learn where it clicks now.' },
@@ -797,10 +798,13 @@
           '<p class="gn-quiz__eyebrow">GOLFERS WHO FIXED THEIR RELEASE</p>' +
           '<h2 class="gn-quiz__section-title" id="gnq-reviews">They heard the click. Then the ball went further.</h2>' +
           '<div class="gn-quiz__review-track">' + reviews.map(function (r) {
+            var stars = Math.max(1, Math.min(5, Number(r.stars) || 5));
+            var starStr = '';
+            for (var s = 0; s < 5; s++) starStr += s < stars ? '\u2605' : '\u2606';
             return '<article class="gn-quiz__review">' +
               '<div class="gn-quiz__review-media"><img src="' + esc(asset(r.img)) + '" alt="" loading="lazy"></div>' +
               '<div class="gn-quiz__review-body">' +
-                '<p class="gn-quiz__review-stars" aria-label="5 stars">\u2605\u2605\u2605\u2605\u2605</p>' +
+                '<p class="gn-quiz__review-stars" aria-label="' + stars + ' stars">' + starStr + '</p>' +
                 '<p class="gn-quiz__review-quote">' + esc(r.quote) + '</p>' +
                 '<p class="gn-quiz__review-name">' + esc(r.name) + '</p>' +
                 '<p class="gn-quiz__review-verified">\u2713 Verified buyer</p>' +
