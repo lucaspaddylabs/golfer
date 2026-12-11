@@ -1012,6 +1012,10 @@
           body: JSON.stringify({ discount: code })
         }).catch(function () { /* discount is best-effort */ }) : Promise.resolve();
         return discount.then(function () {
+          if (window.PS && typeof window.PS.startCheckout === 'function') {
+            window.PS.startCheckout(btn || buttons[0] || null);
+            return;
+          }
           window.location.href = checkoutUrl();
         });
       })
