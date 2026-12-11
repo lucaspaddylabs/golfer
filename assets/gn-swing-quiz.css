@@ -1079,20 +1079,26 @@
 
 .gn-quiz__review-track {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: nowrap;
+  align-items: stretch;
   gap: 12px;
   margin: 0 -16px;
-  padding: 0 16px 4px;
+  padding: 0 16px 8px;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 16px;
   scrollbar-width: none;
+  touch-action: pan-x;
 }
 .gn-quiz__review-track::-webkit-scrollbar { display: none; }
 
 .gn-quiz__review {
-  flex: none;
-  width: 282px;
+  flex: 0 0 min(282px, 78vw);
+  width: min(282px, 78vw);
+  max-width: 85vw;
   overflow: hidden;
   border-radius: 16px;
   background: var(--gnq-white);
