@@ -5,13 +5,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#1d3d2a">
-  <title>{{ page_title | default: page.title | escape }}</title>
+  <title>{{ page_title | default: page.title | escape }}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
   {% if page_description %}
     <meta name="description" content="{{ page_description | escape }}">
   {% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
+  {% render 'meta-tags' %}
+  {% render 'gn-vwo' %}
   {{ content_for_header }}
+  {% render 'gn-intelligems' %}
   {% render 'paysight-checkout' %}
+  {% render 'gn-tracking-scripts' %}
   <style>
     html, body {
       margin: 0;
@@ -33,5 +37,6 @@
 </head>
 <body class="template-page-arc-swing-quiz">
   {% section 'gn-swing-quiz' %}
+  {% render 'paysight-webhooks' %}
 </body>
 </html>
