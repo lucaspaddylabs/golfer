@@ -1048,10 +1048,68 @@
 
   /* ---------- email ---------- */
 
+  function klaviyoProperties(summary) {
+    var props = {
+      swing_quiz: 'true',
+      swing_quiz_source: 'arc-one-pro-swing-quiz',
+      swing_quiz_profile: summary.profile || '',
+      swing_quiz_hand: summary.hand || '',
+      swing_quiz_current: summary.current != null ? String(summary.current) : '',
+      swing_quiz_goal: summary.goal || ''
+    };
+    Object.keys(summary).forEach(function (key) {
+      if (key === 'hand' || key === 'current' || key === 'goal' || key === 'profile') return;
+      var val = summary[key];
+      if (Array.isArray(val)) props['swing_quiz_' + key] = val.join(', ');
+      else if (val != null && val !== '') props['swing_quiz_' + key] = String(val);
+    });
+    return props;
+  }
+
+  function subscribeKlaviyo(email, summary) {
+    var company = CFG.klaviyo && CFG.klaviyo.company;
+    var list = CFG.klaviyo && CFG.klaviyo.list;
+    if (!company || !list || typeof window.fetch !== 'function') return;
+    var url = 'https://a.klaviyo.com/client/subscriptions/?company_id=' + encodeURIComponent(company);
+    var body = {
+      data: {
+        type: 'subscription',
+        attributes: {
+          custom_source: (CFG.klaviyo && CFG.klaviyo.source) || 'ARC ONE Swing Quiz',
+          profile: {
+            data: {
+              type: 'profile',
+              attributes: {
+                email: email,
+                properties: klaviyoProperties(summary)
+              }
+            }
+          }
+        },
+        relationships: {
+          list: { data: { type: 'list', id: list } }
+        }
+      }
+    };
+    var asked = {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        revision: '2024-10-15',
+        accept: 'application/vnd.api+json'
+      },
+      body: JSON.stringify(body)
+    };
+    window.fetch(url, Object.assign({ keepalive: true }, asked))
+      .catch(function () { return window.fetch(url, asked); })
+      .catch(function () { /* never block results */ });
+  }
+
   function submitEmail(email) {
     state.email = email;
     save();
-    var payload = { email: email, answers: answersSummary(), profile: profile().type, source: 'swing-quiz' };
+    var answers = answersSummary();
+    var payload = { email: email, answers: answers, profile: profile().type, source: 'swing-quiz' };
     if (CFG.emailEndpoint) {
       fetch(CFG.emailEndpoint, {
         method: 'POST',
@@ -1060,9 +1118,13 @@
         keepalive: true
       }).catch(function () { /* never block results */ });
     }
+    subscribeKlaviyo(email, Object.assign({ profile: payload.profile }, answers));
     try {
-      if (window.klaviyo && typeof window.klaviyo.identify === 'function') window.klaviyo.identify({ email: email });
-      else if (Array.isArray(window._learnq)) window._learnq.push(['identify', { $email: email }]);
+      if (window.klaviyo && typeof window.klaviyo.identify === 'function') {
+        window.klaviyo.identify(Object.assign({ email: email }, klaviyoProperties(Object.assign({ profile: payload.profile }, answers))));
+      } else if (Array.isArray(window._learnq)) {
+        window._learnq.push(['identify', { $email: email }]);
+      }
     } catch (e) { /* noop */ }
     try { root.dispatchEvent(new CustomEvent('gn-quiz:lead', { bubbles: true, detail: payload })); } catch (e) { /* noop */ }
     track('email_submitted', {});

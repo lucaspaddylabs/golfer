@@ -132,7 +132,12 @@
     },
     deliveryCutoff: {{ section.settings.delivery_cutoff | json }},
     deliveryText: {{ section.settings.delivery_text | json }},
-    emailEndpoint: {{ section.settings.email_endpoint | json }}
+    emailEndpoint: {{ section.settings.email_endpoint | json }},
+    klaviyo: {
+      company: {{ section.settings.klaviyo_company_id | default: shop.metafields.klaviyo.company_id.value | default: 'YbQisa' | json }},
+      list: {{ section.settings.klaviyo_list_id | default: 'XaaCAs' | json }},
+      source: {{ section.settings.klaviyo_source | default: 'ARC ONE Swing Quiz' | json }}
+    }
   };
 </script>
 <script src="{{ 'gn-swing-quiz.js' | asset_url }}" defer></script>
@@ -220,6 +225,30 @@
       "type": "text",
       "id": "email_endpoint",
       "label": "Email capture endpoint (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Klaviyo"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_company_id",
+      "label": "Klaviyo public API key (Site ID)",
+      "default": "YbQisa",
+      "info": "Public Site ID only — never a private API key."
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo list ID",
+      "default": "XaaCAs",
+      "info": "Quiz List"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_source",
+      "label": "Klaviyo custom source",
+      "default": "ARC ONE Swing Quiz"
     },
     {
       "type": "checkbox",
