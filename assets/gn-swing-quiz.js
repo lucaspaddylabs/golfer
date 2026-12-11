@@ -733,54 +733,67 @@
     return screenWrap('results',
       header({ back: false, label: 'Your results', progress: 1 }) +
       '<main class="gn-quiz__results">' +
-        '<section class="gn-quiz__card gn-quiz__profile" aria-labelledby="gnq-profile">' +
-          '<p class="gn-quiz__eyebrow gn-quiz__eyebrow--light">YOUR SWING RELEASE PROFILE</p>' +
-          '<h1 class="gn-quiz__profile-title" id="gnq-profile" data-autofocus tabindex="-1">' + esc(p.headline) + '</h1>' +
-          '<p class="gn-quiz__profile-body">' + esc(p.body) + '</p>' +
-          '<dl class="gn-quiz__stats">' +
-            '<div class="gn-quiz__stat"><dt>BREAKS DOWN AT</dt><dd>' + esc(p.breaks) + '</dd></div>' +
-            '<div class="gn-quiz__stat"><dt>USUAL MISS</dt><dd>' + esc(p.miss) + '</dd></div>' +
-            '<div class="gn-quiz__stat"><dt>COSTING YOU</dt><dd>' + esc(p.cost) + '</dd></div>' +
-            '<div class="gn-quiz__stat"><dt>YOUR GOAL</dt><dd>' + esc(p.current) + ' \u2192 ' + esc(p.goal) + '</dd></div>' +
-          '</dl>' +
-        '</section>' +
+        '<div class="gn-quiz__results-main">' +
+          '<section class="gn-quiz__card gn-quiz__profile" aria-labelledby="gnq-profile">' +
+            '<p class="gn-quiz__eyebrow gn-quiz__eyebrow--light">YOUR SWING RELEASE PROFILE</p>' +
+            '<h1 class="gn-quiz__profile-title" id="gnq-profile" data-autofocus tabindex="-1">' + esc(p.headline) + '</h1>' +
+            '<p class="gn-quiz__profile-body">' + esc(p.body) + '</p>' +
+            '<dl class="gn-quiz__stats">' +
+              '<div class="gn-quiz__stat"><dt>BREAKS DOWN AT</dt><dd>' + esc(p.breaks) + '</dd></div>' +
+              '<div class="gn-quiz__stat"><dt>USUAL MISS</dt><dd>' + esc(p.miss) + '</dd></div>' +
+              '<div class="gn-quiz__stat"><dt>COSTING YOU</dt><dd>' + esc(p.cost) + '</dd></div>' +
+              '<div class="gn-quiz__stat"><dt>YOUR GOAL</dt><dd>' + esc(p.current) + ' \u2192 ' + esc(p.goal) + '</dd></div>' +
+            '</dl>' +
+          '</section>' +
 
-        '<section class="gn-quiz__card gn-quiz__chart" aria-labelledby="gnq-chart">' +
-          '<p class="gn-quiz__eyebrow">YOUR 14-DAY PROJECTION</p>' +
-          '<h2 class="gn-quiz__card-title" id="gnq-chart">Cut ' + p.cut + ' ' + strokes + ' by fixing one move.</h2>' +
-          '<div class="gn-quiz__chart-media">' + img('chart.svg', 318, 150, '', 'Projected score dropping faster with ARC ONE feedback than without') + '</div>' +
-          '<div class="gn-quiz__chart-axis"><span>Today \u00b7 ' + esc(p.current) + '</span><span>Day 7</span><span>Day 14 \u00b7 ' + esc(p.goal) + '</span></div>' +
-          '<ul class="gn-quiz__legend">' +
-            '<li><span class="gn-quiz__swatch gn-quiz__swatch--with"></span>With ARC ONE feedback</li>' +
-            '<li><span class="gn-quiz__swatch gn-quiz__swatch--without"></span>Practising without feedback</li>' +
-          '</ul>' +
-          '<p class="gn-quiz__small">Illustrative projection based on your answers and a 5-minute daily routine. Results vary.</p>' +
-        '</section>' +
+          '<section class="gn-quiz__card gn-quiz__chart" aria-labelledby="gnq-chart">' +
+            '<p class="gn-quiz__eyebrow">YOUR 14-DAY PROJECTION</p>' +
+            '<h2 class="gn-quiz__card-title" id="gnq-chart">Cut ' + p.cut + ' ' + strokes + ' by fixing one move.</h2>' +
+            '<div class="gn-quiz__chart-media">' + img('chart.svg', 318, 150, '', 'Projected score dropping faster with ARC ONE feedback than without') + '</div>' +
+            '<div class="gn-quiz__chart-axis"><span>Today \u00b7 ' + esc(p.current) + '</span><span>Day 7</span><span>Day 14 \u00b7 ' + esc(p.goal) + '</span></div>' +
+            '<ul class="gn-quiz__legend">' +
+              '<li><span class="gn-quiz__swatch gn-quiz__swatch--with"></span>With ARC ONE feedback</li>' +
+              '<li><span class="gn-quiz__swatch gn-quiz__swatch--without"></span>Practising without feedback</li>' +
+            '</ul>' +
+            '<p class="gn-quiz__small">Illustrative projection based on your answers and a 5-minute daily routine. Results vary.</p>' +
+          '</section>' +
 
-        '<section class="gn-quiz__card gn-quiz__offer" aria-labelledby="gnq-offer">' +
-          '<p class="gn-quiz__eyebrow">YOUR MATCH \u00b7 ' + hand + '</p>' +
-          '<div class="gn-quiz__offer-media">' +
-            '<img src="' + esc(asset('product.jpg')) + '" alt="The ARC ONE swing trainer" loading="lazy">' +
-            '<span class="gn-quiz__offer-badge">' + esc(p.badge) + '</span>' +
-          '</div>' +
-          '<h2 class="gn-quiz__offer-title" id="gnq-offer">ARC ONE Swing Trainer</h2>' +
-          '<p class="gn-quiz__rating"><span class="gn-quiz__stars">\u2605\u2605\u2605\u2605\u2605</span><span>4.8 \u00b7 10,000+ golfers</span></p>' +
-          '<ul class="gn-quiz__ticks gn-quiz__reasons">' +
-            tick(p.casting ? 'It clicks before impact when you cast, so you hear the fix on every swing' : 'It clicks at your release point, so you hear your timing on every swing') +
-            tick('Half swings indoors, no ball needed \u2014 ' + p.fit) +
-            tick('Five minutes a day is all your 14-day plan asks for') +
-          '</ul>' +
-          '<div class="gn-quiz__setup-label"><span>CHOOSE YOUR SETUP</span><span>' + esc(CFG.bundleNote || 'Bundles ship free') + '</span></div>' +
-          '<div class="gn-quiz__bundles" role="radiogroup" aria-label="Choose your setup">' +
-            bundles.map(function (x) { return bundleRow(x, x.id === b.id); }).join('') +
-          '</div>' +
-          '<button type="button" class="gn-quiz__btn gn-quiz__btn--primary gn-quiz__atc" data-action="add" data-atc-main><span data-atc-label>' + esc(addLabel) + '</span>' + img('arrow-right.svg', 18, 18, 'gn-quiz__btn-icon') + '</button>' +
-          '<p class="gn-quiz__error" data-atc-error role="alert" hidden></p>' +
-          deliveryNote() +
-          '<p class="gn-quiz__trust"><span>30-day risk-free returns</span><span>Secure checkout</span><span>Ships worldwide</span></p>' +
-        '</section>' +
+          '<section class="gn-quiz__card gn-quiz__plan" aria-labelledby="gnq-plan">' +
+            '<p class="gn-quiz__eyebrow" id="gnq-plan">YOUR 14-DAY PLAN</p>' +
+            '<ol class="gn-quiz__plan-list">' + plan.map(function (r) {
+              return '<li class="gn-quiz__plan-row"><span class="gn-quiz__plan-days">' + r.days + '</span>' +
+                '<span class="gn-quiz__plan-text"><strong>' + r.title + '</strong><span>' + r.text + '</span></span></li>';
+            }).join('') + '</ol>' +
+            (state.email ? '<p class="gn-quiz__plan-note">Sent to your inbox with your profile.</p>' : '') +
+          '</section>' +
+        '</div>' +
 
-        '<section class="gn-quiz__reviews" aria-labelledby="gnq-reviews">' +
+        '<div class="gn-quiz__offer-col">' +
+          '<section class="gn-quiz__card gn-quiz__offer" aria-labelledby="gnq-offer">' +
+            '<p class="gn-quiz__eyebrow">YOUR MATCH \u00b7 ' + hand + '</p>' +
+            '<div class="gn-quiz__offer-media">' +
+              '<img src="' + esc(asset('product.jpg')) + '" alt="The ARC ONE swing trainer" loading="lazy">' +
+              '<span class="gn-quiz__offer-badge">' + esc(p.badge) + '</span>' +
+            '</div>' +
+            '<h2 class="gn-quiz__offer-title" id="gnq-offer">ARC ONE Swing Trainer</h2>' +
+            '<p class="gn-quiz__rating"><span class="gn-quiz__stars">\u2605\u2605\u2605\u2605\u2605</span><span>4.8 \u00b7 10,000+ golfers</span></p>' +
+            '<ul class="gn-quiz__ticks gn-quiz__reasons">' +
+              tick(p.casting ? 'It clicks before impact when you cast, so you hear the fix on every swing' : 'It clicks at your release point, so you hear your timing on every swing') +
+              tick('Half swings indoors, no ball needed \u2014 ' + p.fit) +
+              tick('Five minutes a day is all your 14-day plan asks for') +
+            '</ul>' +
+            '<div class="gn-quiz__setup-label"><span>CHOOSE YOUR SETUP</span><span>' + esc(CFG.bundleNote || 'Bundles ship free') + '</span></div>' +
+            '<div class="gn-quiz__bundles" role="radiogroup" aria-label="Choose your setup">' +
+              bundles.map(function (x) { return bundleRow(x, x.id === b.id); }).join('') +
+            '</div>' +
+            '<button type="button" class="gn-quiz__btn gn-quiz__btn--primary gn-quiz__atc" data-action="add" data-atc-main><span data-atc-label>' + esc(addLabel) + '</span>' + img('arrow-right.svg', 18, 18, 'gn-quiz__btn-icon') + '</button>' +
+            '<p class="gn-quiz__error" data-atc-error role="alert" hidden></p>' +
+            deliveryNote() +
+            '<p class="gn-quiz__trust"><span>30-day risk-free returns</span><span>Secure checkout</span><span>Ships worldwide</span></p>' +
+          '</section>' +
+        '</div>' +
+
+        '<section class="gn-quiz__reviews" aria-labelledby="gnq-reviews" data-reviews>' +
           '<p class="gn-quiz__eyebrow">GOLFERS WHO FIXED THEIR RELEASE</p>' +
           '<h2 class="gn-quiz__section-title" id="gnq-reviews">They heard the click. Then the ball went further.</h2>' +
           '<div class="gn-quiz__review-track">' + reviews.map(function (r) {
@@ -793,15 +806,6 @@
                 '<p class="gn-quiz__review-verified">\u2713 Verified buyer</p>' +
               '</div></article>';
           }).join('') + '</div>' +
-        '</section>' +
-
-        '<section class="gn-quiz__card gn-quiz__plan" aria-labelledby="gnq-plan">' +
-          '<p class="gn-quiz__eyebrow" id="gnq-plan">YOUR 14-DAY PLAN</p>' +
-          '<ol class="gn-quiz__plan-list">' + plan.map(function (r) {
-            return '<li class="gn-quiz__plan-row"><span class="gn-quiz__plan-days">' + r.days + '</span>' +
-              '<span class="gn-quiz__plan-text"><strong>' + r.title + '</strong><span>' + r.text + '</span></span></li>';
-          }).join('') + '</ol>' +
-          (state.email ? '<p class="gn-quiz__plan-note">Sent to your inbox with your profile.</p>' : '') +
         '</section>' +
 
         '<section class="gn-quiz__guarantee" aria-labelledby="gnq-guarantee">' +
@@ -861,17 +865,31 @@
     results: function () {
       var main = root.querySelector('[data-atc-main]');
       var bar = root.querySelector('[data-sticky-atc]');
+      var reviews = root.querySelector('[data-reviews]');
       if (!main || !bar || !('IntersectionObserver' in window)) return;
+      var mainPast = false;
+      var reviewsInView = false;
       function desktop() {
         return window.matchMedia && window.matchMedia('(min-width: 1100px)').matches;
       }
-      stickyObserver = new IntersectionObserver(function (entries) {
-        var e = entries[0];
-        var show = !desktop() && !e.isIntersecting && e.boundingClientRect.top < 0;
+      function syncSticky() {
+        var show = !desktop() && mainPast && !reviewsInView;
         bar.hidden = !show;
         root.classList.toggle('gn-quiz--sticky-atc', show);
-      });
+      }
+      stickyObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i];
+          if (e.target === main) {
+            mainPast = !e.isIntersecting && e.boundingClientRect.top < 0;
+          } else if (e.target === reviews) {
+            reviewsInView = e.isIntersecting || e.boundingClientRect.top < window.innerHeight;
+          }
+        }
+        syncSticky();
+      }, { rootMargin: '0px 0px -20% 0px' });
       stickyObserver.observe(main);
+      if (reviews) stickyObserver.observe(reviews);
       if (desktop()) {
         bar.hidden = true;
         root.classList.remove('gn-quiz--sticky-atc');
