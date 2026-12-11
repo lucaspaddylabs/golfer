@@ -8,7 +8,7 @@
  *   bundlePrices / bundleCompare – cents keyed by bundle id ("arc", "arc-line", "system")
  *   discountCodes – optional code per bundle id, applied after add to cart
  *   links      – { privacy, terms, refund, shipping }
- *   emailEndpoint, deliveryCutoff ("YYYY-MM-DD" or false), deliveryText, bundleNote, cartUrl
+ *   emailEndpoint, deliveryCutoff ("YYYY-MM-DD" or false), deliveryText, bundleNote, cartUrl, checkoutUrl
  * Optional asset overrides: "insight-home.jpg", "swing-map-left.png", "thumb-link.png".
  * Reset a saved session with ?gnq=reset.
  */
@@ -968,15 +968,14 @@
 
   var busy = false;
 
-  function sectionIdsFor(cart) {
-    if (cart && typeof cart.getSectionsToRender === 'function') {
-      return cart.getSectionsToRender().map(function (s) { return s.id; });
-    }
-    return ['cart-drawer', 'cart-icon-bubble', 'cart-icon-bubble--mobile', 'cart-free-delivery'];
-  }
-
   function cartUrl() {
     return CFG.cartUrl || (window.routes && window.routes.cart_url) || '/cart';
+  }
+
+  function checkoutUrl() {
+    if (CFG.checkoutUrl) return CFG.checkoutUrl;
+    var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    return root.replace(/\/?$/, '/') + 'checkout';
   }
 
   function addToCart(btn) {
@@ -989,8 +988,6 @@
     var items = b.items.map(function (k) {
       return { id: Number(variantFor(k)), quantity: 1, properties: { _gn_source: 'swing-quiz', _gn_bundle: b.title } };
     });
-    var cart = document.querySelector('cart-drawer') || document.querySelector('cart-notification');
-    var ids = sectionIdsFor(cart);
     var err = root.querySelector('[data-atc-error]');
     var addBase = ((window.routes && window.routes.cart_add_url) || '/cart/add').replace(/\.js$/, '');
     var buttons = root.querySelectorAll('[data-action="add"]');
@@ -1003,7 +1000,7 @@
     fetch(addBase + '.js', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ items: items, sections: ids, sections_url: window.location.pathname })
+      body: JSON.stringify({ items: items })
     })
       .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
       .then(function (r) {
@@ -1015,33 +1012,13 @@
           body: JSON.stringify({ discount: code })
         }).catch(function () { /* discount is best-effort */ }) : Promise.resolve();
         return discount.then(function () {
-          if (!cart || typeof cart.renderContents !== 'function') {
-            window.location.href = cartUrl();
-            return null;
-          }
-          return Promise.all([
-            fetch(cartUrl().replace(/\/$/, '') + '.js', { headers: { Accept: 'application/json' } }).then(function (x) { return x.json(); }),
-            fetch('/?sections=' + ids.join(',')).then(function (x) { return x.json(); })
-          ]).then(function (res) {
-            var stateCart = Object.assign({}, res[0], { sections: res[1] });
-            var last = Array.isArray(stateCart.items) && stateCart.items.length ? stateCart.items[0] : {};
-            stateCart.key = last.key;
-            stateCart.id = last.id;
-            if (typeof cart.setActiveElement === 'function') cart.setActiveElement(btn);
-            cart.classList.remove('is-empty');
-            cart.renderContents(stateCart);
-            if (typeof window.publish === 'function' && typeof window.PUB_SUB_EVENTS !== 'undefined') {
-              window.publish(window.PUB_SUB_EVENTS.cartUpdate, { source: 'gn-swing-quiz', productVariantId: last.id, cartData: stateCart });
-            }
-          });
+          window.location.href = checkoutUrl();
         });
       })
       .catch(function (e) {
-        if (err) { err.textContent = (e && e.message) || 'Could not add to cart.'; err.hidden = false; }
-      })
-      .then(function () {
         busy = false;
         Array.prototype.forEach.call(buttons, function (x) { x.disabled = false; x.classList.remove('is-busy'); });
+        if (err) { err.textContent = (e && e.message) || 'Could not add to cart.'; err.hidden = false; }
       });
   }
 
