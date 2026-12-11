@@ -972,8 +972,12 @@
 
   var busy = false;
 
+  function cartBase() {
+    return (CFG.cartUrl || (window.routes && window.routes.cart_url) || '/cart').replace(/\/$/, '');
+  }
+
   function cartUrl() {
-    return CFG.cartUrl || (window.routes && window.routes.cart_url) || '/cart';
+    return cartBase();
   }
 
   function checkoutUrl() {
@@ -987,7 +991,7 @@
       window.PS.startCheckout(btn || null);
       return Promise.resolve();
     }
-    return fetch((cartUrl().replace(/\/$/, '') + '.js'), { headers: { Accept: 'application/json' } })
+    return fetch(cartBase() + '.js', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (cart) {
         if (cart && cart.token) {
@@ -995,6 +999,35 @@
           return;
         }
         window.location.href = checkoutUrl();
+      });
+  }
+
+  function clearCartForCheckout() {
+    var clearUrl = ((window.routes && window.routes.cart_clear_url) || '/cart/clear').replace(/\.js$/, '') + '.js';
+    var updateUrl = ((window.routes && window.routes.cart_update_url) || '/cart/update').replace(/\.js$/, '') + '.js';
+    return fetch(cartBase() + '.js', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (existing) {
+        var hasItems = existing && Number(existing.item_count) > 0;
+        var hasCodes = existing && Array.isArray(existing.discount_codes) && existing.discount_codes.length > 0;
+        var clearStep = hasItems
+          ? fetch(clearUrl, {
+              method: 'POST',
+              headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+            }).then(function (r) { return r.json(); }).then(function (cleared) {
+              if (!cleared || (cleared.item_count != null && Number(cleared.item_count) > 0)) {
+                throw new Error('Could not clear cart.');
+              }
+            })
+          : Promise.resolve();
+        return clearStep.then(function () {
+          if (!hasCodes) return;
+          return fetch(updateUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify({ discount: '' })
+          });
+        });
       });
   }
 
@@ -1017,16 +1050,19 @@
     if (err) err.hidden = true;
     track('add_to_cart', { bundle: b.id, hand: state.hand, value: b.price / 100 });
 
-    fetch(addBase + '.js', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ items: items })
-    })
+    clearCartForCheckout()
+      .then(function () {
+        return fetch(addBase + '.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          body: JSON.stringify({ items: items })
+        });
+      })
       .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
       .then(function (r) {
         if (!r.ok || r.json.status) throw new Error(r.json.description || r.json.message || 'Could not add to cart.');
         var code = (CFG.discountCodes || {})[b.id];
-        var discount = code ? fetch(cartUrl().replace(/\/$/, '') + '/update.js', {
+        var discount = code ? fetch(cartBase() + '/update.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ discount: code })
