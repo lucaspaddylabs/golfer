@@ -1,0 +1,965 @@
+{%- comment -%}
+  GN Tips Advertorial — "I Wasted $1,400…"
+  Pixel-matched to Figma GolferNow advertorial (mobile 375 / desktop 1440).
+  Self-contained fonts, CSS, markup, Affise tagging, tap-to-play demo video.
+{%- endcomment -%}
+
+{%- liquid
+  assign cta_url = section.settings.cta_url | default: 'https://clicks.metricszoom.com/click?pid=51&offer_id=381'
+  assign cta_label = section.settings.cta_label | default: 'Get the ARC ONE'
+  assign cta_label_final = section.settings.cta_label_final | default: 'GET THE ARC ONE'
+  assign arrow_src = 'gn-ed-arrow-right.svg' | asset_url
+  assign author_src = 'gn-ed-author.svg' | asset_url
+  assign dot_warn = 'gn-ed-dot-warn.svg' | asset_url
+  assign dot_ok = 'gn-ed-dot-ok.svg' | asset_url
+
+  if section.settings.hero_image != blank
+    assign hero_src = section.settings.hero_image | image_url: width: 1600
+  elsif section.settings.hero_image_url != blank
+    assign hero_src = section.settings.hero_image_url
+  else
+    assign hero_src = 'gn-ed-hero-coach.jpg' | asset_url
+  endif
+
+  if section.settings.product_image != blank
+    assign product_src = section.settings.product_image | image_url: width: 1600
+  elsif section.settings.product_image_url != blank
+    assign product_src = section.settings.product_image_url
+  else
+    assign product_src = 'gn-ed-product-hands.jpg' | asset_url
+  endif
+
+  if section.settings.card_image != blank
+    assign card_src = section.settings.card_image | image_url: width: 1600
+  elsif section.settings.card_image_url != blank
+    assign card_src = section.settings.card_image_url
+  else
+    assign card_src = product_src
+  endif
+
+  if section.settings.demo_poster != blank
+    assign poster_src = section.settings.demo_poster | image_url: width: 1600
+  elsif section.settings.demo_poster_url != blank
+    assign poster_src = section.settings.demo_poster_url
+  else
+    assign poster_src = 'gn-ed-demo-poster.png' | asset_url
+  endif
+
+  assign video_src = section.settings.demo_video_url
+-%}
+
+{%- capture gn_cta -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta rel="sponsored noopener">
+    <span>{{ cta_label }}</span>
+    <img src="{{ arrow_src }}" alt="" width="20" height="20" aria-hidden="true">
+  </a>
+{%- endcapture -%}
+
+{%- capture gn_cta_final -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta rel="sponsored noopener">
+    <span>{{ cta_label_final }}</span>
+    <img src="{{ arrow_src }}" alt="" width="20" height="20" aria-hidden="true">
+  </a>
+{%- endcapture -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Newsreader:ital,opsz,wght@0,6..72,700;1,6..72,500;1,6..72,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  .shopify-section-group-header-group,
+  #shopify-section-header,
+  #shopify-section-announcement-bar,
+  .shopify-section-header,
+  .announcement-bar-section,
+  sticky-header,
+  header-component,
+  .shopify-section-group-footer-group,
+  #shopify-section-footer,
+  footer.footer,
+  .gn-footer-main,
+  [id*="gn_footer"],
+  [id*="footer_sticky"] {
+    display: none !important;
+  }
+
+  .gn-adv, .gn-adv *, .gn-adv *::before, .gn-adv *::after { box-sizing: border-box; }
+  .gn-adv {
+    --ink: #161616;
+    --muted: #5f5f5a;
+    --muted2: #333330;
+    --green: #1d3d2a;
+    --green-soft: #3a8a5b;
+    --red: #b8232a;
+    --cream: #f7f5ef;
+    --cream2: #f2f0ea;
+    --offer-bg: #fff6e8;
+    --offer-border: #e8c27a;
+    --border: #e3e0d8;
+    --warn-bg: #f9eee3;
+    --ok-bg: #ddefe3;
+    --strike: #8c8c88;
+    --col: 680px;
+    --pad: 20px;
+    --f-display: "Newsreader", Georgia, serif;
+    --f-body: "Source Serif 4", Georgia, serif;
+    --f-ui: "DM Sans", system-ui, sans-serif;
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 19px;
+    line-height: 30px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .gn-adv img { max-width: 100%; display: block; }
+  .gn-adv a { text-decoration: none; color: inherit; }
+  .gn-adv h1, .gn-adv h2, .gn-adv h3 { text-transform: none; letter-spacing: normal; margin: 0; }
+
+  .gn-adv .gn-mast {
+    background: #fff;
+    border-bottom: 2px solid var(--ink);
+  }
+  .gn-adv .gn-mast__in {
+    max-width: calc(var(--col) + var(--pad) * 2);
+    margin: 0 auto;
+    padding: 16px var(--pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .gn-adv .gn-mast__logo {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .gn-adv .gn-mast__tag {
+    border: 1px solid #8a8a85;
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.88px;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .gn-adv .gn-col {
+    max-width: calc(var(--col) + var(--pad) * 2);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .gn-adv .gn-block {
+    padding: 28px 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .gn-adv .gn-block--tight { padding-top: 4px; padding-bottom: 8px; }
+  .gn-adv .gn-block--head { padding-top: 20px; padding-bottom: 16px; gap: 16px; }
+
+  .gn-adv .gn-kicker {
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    color: var(--green-soft);
+    text-transform: uppercase;
+    line-height: normal;
+  }
+  .gn-adv .gn-h1 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 31px;
+    line-height: 36px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .gn-adv .gn-deck {
+    font-family: var(--f-body);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 29px;
+    color: var(--muted);
+  }
+  .gn-adv .gn-byline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .gn-adv .gn-byline img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .gn-adv .gn-byline p {
+    margin: 0;
+    font-family: var(--f-ui);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--muted);
+  }
+  .gn-adv .gn-hero {
+    width: 100%;
+    height: 210px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .gn-adv .gn-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gn-adv .gn-p { margin: 0; font-size: 19px; line-height: 30px; color: var(--ink); }
+  .gn-adv .gn-p strong, .gn-adv .gn-p b { font-weight: 700; }
+  .gn-adv .gn-h2 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 33px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .gn-adv .gn-pull {
+    border-left: 3px solid var(--green);
+    padding-left: 16px;
+  }
+  .gn-adv .gn-pull p {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 30px;
+    color: var(--ink);
+  }
+
+  .gn-adv .gn-box {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gn-adv .gn-box__t {
+    margin: 0;
+    font-family: var(--f-body);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .gn-adv .gn-li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .gn-adv .gn-li__b {
+    font-family: var(--f-body);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 26px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .gn-adv .gn-li__t {
+    margin: 0;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--ink);
+    flex: 1;
+  }
+  .gn-adv .gn-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .gn-adv .gn-check__m {
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--green-soft);
+    flex-shrink: 0;
+  }
+  .gn-adv .gn-check__t {
+    margin: 0;
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .gn-adv .gn-demo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #111;
+    cursor: pointer;
+  }
+  .gn-adv .gn-demo img,
+  .gn-adv .gn-demo video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gn-adv .gn-demo__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .gn-adv .gn-demo__play img { width: 22px; height: 22px; margin-left: 2px; }
+  .gn-adv .gn-demo.is-playing .gn-demo__play,
+  .gn-adv .gn-demo.is-playing .gn-demo__poster { display: none; }
+  .gn-adv .gn-demo video { display: none; }
+  .gn-adv .gn-demo.is-playing video { display: block; }
+
+  .gn-adv .gn-timing { display: flex; flex-direction: column; gap: 10px; }
+  .gn-adv .gn-tip {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px;
+    border-radius: 8px;
+  }
+  .gn-adv .gn-tip--warn { background: var(--warn-bg); }
+  .gn-adv .gn-tip--ok { background: var(--ok-bg); }
+  .gn-adv .gn-tip img { width: 12px; height: 12px; margin-top: 6px; flex-shrink: 0; }
+  .gn-adv .gn-tip__t { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .gn-adv .gn-tip__t strong {
+    font-family: var(--f-body);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .gn-adv .gn-tip__t span {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .gn-adv .gn-photo {
+    width: 100%;
+    height: 200px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .gn-adv .gn-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gn-adv .gn-day {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding-bottom: 16px;
+  }
+  .gn-adv .gn-day:last-child { padding-bottom: 0; }
+  .gn-adv .gn-day__b {
+    flex-shrink: 0;
+    width: 64px;
+    height: 26px;
+    background: var(--green);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--f-ui);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.66px;
+    color: #fff;
+  }
+  .gn-adv .gn-day__t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .gn-adv .gn-day__t strong {
+    font-family: var(--f-body);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 25px;
+  }
+  .gn-adv .gn-day__t span {
+    font-size: 17px;
+    line-height: 25px;
+    color: var(--muted2);
+  }
+
+  .gn-adv .gn-reviews {
+    background: var(--cream);
+    padding: 32px 0;
+  }
+  .gn-adv .gn-reviews .gn-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .gn-adv .gn-rev {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gn-adv .gn-rev q,
+  .gn-adv .gn-rev blockquote {
+    margin: 0;
+    font-family: var(--f-body);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 28px;
+    color: var(--ink);
+  }
+  .gn-adv .gn-rev cite {
+    font-family: var(--f-ui);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .gn-adv .gn-note {
+    margin: 0;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  .gn-adv .gn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 56px;
+    background: var(--green);
+    border-radius: 8px;
+    color: #fff;
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: 17px;
+    transition: transform .15s, background .15s;
+  }
+  .gn-adv .gn-cta:hover { background: #163224; transform: translateY(-1px); color: #fff; }
+  .gn-adv .gn-cta img { width: 20px; height: 20px; }
+
+  .gn-adv .gn-offer {
+    background: var(--offer-bg);
+    border: 1px solid var(--offer-border);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gn-adv .gn-offer__sale {
+    margin: 0;
+    font-family: var(--f-ui);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+  .gn-adv .gn-offer__h {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .gn-adv .gn-offer__b {
+    margin: 0;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 25px;
+  }
+  .gn-adv .gn-offer__p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 25px;
+  }
+  .gn-adv .gn-prices {
+    background: #fff;
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gn-adv .gn-prices .was {
+    margin: 0;
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--muted);
+  }
+  .gn-adv .gn-prices .sale {
+    margin: 0;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .gn-adv .gn-prices .save {
+    margin: 0;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--red);
+  }
+  .gn-adv .gn-bundles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--f-ui);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .gn-adv .gn-bundles p { margin: 0; }
+  .gn-adv s, .gn-adv .strike { text-decoration: line-through; color: var(--strike); }
+
+  .gn-adv .gn-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+  .gn-adv .gn-card__img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+  }
+  .gn-adv .gn-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gn-adv .gn-card__body {
+    padding: 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gn-adv .gn-card__h {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .gn-adv .gn-card__price {
+    margin: 0;
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .gn-adv .gn-card__price .save { color: var(--red); }
+  .gn-adv .gn-perk {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-family: var(--f-ui);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .gn-adv .gn-perk__m {
+    font-weight: 700;
+    color: var(--green-soft);
+    flex-shrink: 0;
+  }
+  .gn-adv .gn-perk__t { color: var(--ink); margin: 0; }
+
+  .gn-adv .gn-foot {
+    background: var(--cream2);
+    padding: 24px 0 32px;
+  }
+  .gn-adv .gn-foot p {
+    margin: 0;
+    font-family: var(--f-ui);
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .gn-adv .gn-mast__in {
+      max-width: var(--col);
+      padding-left: 0;
+      padding-right: 0;
+      padding-top: 22px;
+      padding-bottom: 22px;
+    }
+    .gn-adv .gn-mast__logo { font-size: 30px; }
+    .gn-adv .gn-col {
+      max-width: var(--col);
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .gn-adv .gn-block--head { padding-top: 36px; }
+    .gn-adv .gn-h1 {
+      font-size: 42px;
+      line-height: 1.05;
+    }
+    .gn-adv .gn-deck { font-size: 22px; line-height: 32px; }
+    .gn-adv .gn-hero { height: 380px; }
+    .gn-adv .gn-h2 { font-size: 32px; line-height: 40px; }
+    .gn-adv .gn-photo { height: 380px; }
+    .gn-adv .gn-card__img { height: 380px; }
+    .gn-adv .gn-cta { max-width: 360px; }
+    .gn-adv .gn-reviews .gn-col { padding-left: 32px; padding-right: 32px; max-width: var(--col); }
+    .gn-adv .gn-foot .gn-col { max-width: var(--col); padding: 0; }
+  }
+</style>
+
+<div class="gn-adv" data-gn-adv>
+  <header class="gn-mast">
+    <div class="gn-mast__in">
+      <span class="gn-mast__logo">golfing tips.</span>
+      <span class="gn-mast__tag">Advertorial</span>
+    </div>
+  </header>
+
+  <div class="gn-col">
+    <div class="gn-block gn-block--head">
+      <p class="gn-kicker">Golf practice · Swing</p>
+      <h1 class="gn-h1">I Wasted $1,400 On Golf Lessons Before One Click Showed Me What I Was Doing (Check Your Release Right Now)</h1>
+      <p class="gn-deck">12 hours of lessons, and I was still losing bets to my friends.</p>
+      <div class="gn-byline">
+        <img src="{{ author_src }}" alt="" width="36" height="36" aria-hidden="true">
+        <p>By Mark Reynolds, speaking to GolferNow · December 2026 · 4-minute read</p>
+      </div>
+      <div class="gn-hero">
+        <img src="{{ hero_src }}" alt="{{ section.settings.hero_alt | escape }}" width="1360" height="760" fetchpriority="high">
+      </div>
+    </div>
+
+    <div class="gn-block gn-block--tight">
+      <p class="gn-p">Grab a club and swing it. Right now.</p>
+      <p class="gn-p">Where did you let go?</p>
+      <p class="gn-p"><strong>If you had to guess, keep reading.</strong> I couldn’t have told you either.</p>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">$1,400 Later, I Was Still Paying My Buddies</h2>
+      <p class="gn-p">I paid $1,400 for 12 hours of lessons.</p>
+      <p class="gn-p">The worst part wasn’t the money I paid the pro. It was the money I kept handing to my friends on the course! Bet after bet, I lost.</p>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">Why You Keep Paying And Keep Guessing</h2>
+      <p class="gn-p">A lesson ends. The pro goes to his next student. You go home.</p>
+      <p class="gn-p">For the rest of the week, nobody is watching your swing.</p>
+      <p class="gn-p">A new driver won’t tell you where you let go. A bucket of range balls won’t either. You can hit a hundred and groove the very thing that’s costing you.</p>
+      <p class="gn-p">So you book another hour. Or buy another club. And the guessing starts over.</p>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">The Word I Wish I’d Taken Seriously: “Casting”</h2>
+      <div class="gn-pull">
+        <p>Casting is letting your wrists go too early on the way down, like throwing out a fishing line.</p>
+      </div>
+      <p class="gn-p">Your speed shows up early. By the time the club reaches the ball, a good chunk of it is gone.</p>
+      <div class="gn-box">
+        <p class="gn-box__t">See if any of this is you:</p>
+        <div class="gn-li"><span class="gn-li__b">•</span><p class="gn-li__t">You swing out of your shoes and the ball still comes up short</p></div>
+        <div class="gn-li"><span class="gn-li__b">•</span><p class="gn-li__t">Thin one hole, fat the next</p></div>
+        <div class="gn-li"><span class="gn-li__b">•</span><p class="gn-li__t">One drive goes a mile, the next one dies</p></div>
+        <div class="gn-li"><span class="gn-li__b">•</span><p class="gn-li__t">Your swing feels like all arms</p></div>
+      </div>
+      <p class="gn-p">Other faults can cause these too. But if you can’t say where you’re releasing, how would you know?</p>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">Then I Heard It</h2>
+      <p class="gn-p">The first time I swung a trainer that clicks when you release, I realized I was lifting my head too soon.</p>
+      <p class="gn-p">That gave me two things to work on: keep my head down, and don’t release too early.</p>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">What’s Different Now</h2>
+      <p class="gn-p">I’m the one winning the bets.</p>
+      <p class="gn-p">I warm up with it and listen for the click. When I hear it’s where I want it, I walk to the tee feeling ready to hit a good one.</p>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">Why A Click Gets Through When Swing Thoughts Don’t</h2>
+      <p class="gn-p">Your downswing is over in a blink. You can’t watch it, and what you feel can fool you.</p>
+      <p class="gn-p"><strong>You can hear it.</strong></p>
+
+      <div class="gn-demo" data-gn-demo{% if video_src != blank %} data-video-src="{{ video_src | escape }}"{% endif %} role="button" tabindex="0" aria-label="Tap to play demo video">
+        <img class="gn-demo__poster" src="{{ poster_src }}" alt="ARC ONE click trainer demonstration" width="1360" height="765" loading="lazy">
+        {%- comment -%} Play affordance is in the Figma poster export; keep an invisible hit target for a11y {%- endcomment -%}
+        <button type="button" class="gn-demo__play" aria-label="Tap to play" style="opacity:0"></button>
+        {%- if video_src != blank -%}
+          <video playsinline loop preload="none" poster="{{ poster_src }}"></video>
+        {%- endif -%}
+      </div>
+
+      <p class="gn-p">There’s a weighted mechanism inside the trainer. When you release, it clicks.</p>
+      <div class="gn-timing">
+        <div class="gn-tip gn-tip--warn">
+          <img src="{{ dot_warn }}" alt="" width="12" height="12" aria-hidden="true">
+          <div class="gn-tip__t">
+            <strong>Click back by your hip?</strong>
+            <span>You threw it away early.</span>
+          </div>
+        </div>
+        <div class="gn-tip gn-tip--ok">
+          <img src="{{ dot_ok }}" alt="" width="12" height="12" aria-hidden="true">
+          <div class="gn-tip__t">
+            <strong>Click down where the ball would be?</strong>
+            <span>That’s the one you’re hunting.</span>
+          </div>
+        </div>
+      </div>
+      <p class="gn-p">There’s no screen to squint at and no app to figure out. You swing, and you know. Then you swing again.</p>
+      <p class="gn-p">Set your thumbs on the white V of the molded grip, pull out the telescopic shaft and go.</p>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">The $45.95 Trainer I Should Have Tried First</h2>
+      <p class="gn-p">It’s called the ARC ONE. It comes from GolferNow, a small American company helping American golfers perfect their swing.</p>
+      <p class="gn-p">It packs down to about 15 inches and goes in your golf bag, so you can warm up and listen before you tee off.</p>
+      <div class="gn-photo">
+        <img src="{{ product_src }}" alt="{{ section.settings.product_alt | escape }}" width="1360" height="760" loading="lazy">
+      </div>
+      <div class="gn-box">
+        <p class="gn-box__t">Here’s what you get:</p>
+        <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>An audible click</strong> so you can hear when you release</p></div>
+        <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>Telescopic shaft</strong> that packs down for your bag</p></div>
+        <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>Molded grip</strong> to guide the perfect position</p></div>
+        <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>Arm band included</strong> to help keep your arms and body working together</p></div>
+        <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>Stainless steel shaft</strong> resin head, rubber grip</p></div>
+        <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>No ball, net or app needed</strong></p></div>
+      </div>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">Take The 14-Day Click Challenge</h2>
+      <p class="gn-p">Five minutes a day. No excuses about the weather. Just make sure you’ve got room to swing.</p>
+      <div>
+        <div class="gn-day">
+          <div class="gn-day__b">DAY 1</div>
+          <div class="gn-day__t"><strong>Face the truth.</strong><span>Make 10 easy swings. Fix nothing. Just notice where it clicks.</span></div>
+        </div>
+        <div class="gn-day">
+          <div class="gn-day__b">DAY 3</div>
+          <div class="gn-day__t"><strong>Slow it down.</strong><span>Half speed. Fight to move that click closer to the ball.</span></div>
+        </div>
+        <div class="gn-day">
+          <div class="gn-day__b">DAY 7</div>
+          <div class="gn-day__t"><strong>Strap on the arm band.</strong><span>Keep your arms connected and listen for the change.</span></div>
+        </div>
+        <div class="gn-day">
+          <div class="gn-day__b">DAY 10</div>
+          <div class="gn-day__t"><strong>Turn it up.</strong><span>Three-quarter swings. If the click jumps early, back off and earn it again.</span></div>
+        </div>
+        <div class="gn-day">
+          <div class="gn-day__b">DAY 14</div>
+          <div class="gn-day__t"><strong>Take it to your club.</strong><span>Five swings with the ARC ONE, then pick up your club and chase that same feel.</span></div>
+        </div>
+      </div>
+      <p class="gn-p" style="font-style:italic;">Two weeks won’t make you a new golfer. But you’ll have stopped practicing blind.</p>
+    </div>
+  </div>
+
+  <section class="gn-reviews" aria-labelledby="gn-rev-h">
+    <div class="gn-col">
+      <h2 class="gn-h2" id="gn-rev-h">I’m Not The Only One Listening</h2>
+      <article class="gn-rev">
+        <blockquote>“It works! I’m hitting my drives 20-30 yards further. My partner in my scramble league is very happy. We won our league this year. The long par 4s are reachable again!”</blockquote>
+        <cite>D.R., HCP 18 → 14, Verified buyer</cite>
+      </article>
+      <article class="gn-rev">
+        <blockquote>“The perfect size for indoor practice. It has completely transformed my swing tempo!”</blockquote>
+        <cite>M.G., HCP 24, Verified buyer</cite>
+      </article>
+      <article class="gn-rev">
+        <blockquote>“Using the swing trainer is an easy way to evaluate your swing without going to the driving range.”</blockquote>
+        <cite>J.K., HCP 9, Verified buyer</cite>
+      </article>
+      <p class="gn-note">Excerpts from individual verified reviews.</p>
+      {{ gn_cta }}
+    </div>
+  </section>
+
+  <div class="gn-col">
+    <div class="gn-block">
+      <div class="gn-offer">
+        <p class="gn-offer__sale">Christmas Sale</p>
+        <p class="gn-offer__h">⚠️ Don’t Sit On This One: Christmas Cutoff Is December 15</p>
+        <p class="gn-offer__b">Order by Tuesday, December 15 for Christmas delivery.</p>
+        <p class="gn-offer__p">The sale is for a limited time and stock is limited. Miss the date and it may not be under the tree.</p>
+        <div class="gn-prices">
+          <p class="was">Regular price: <s>$60.95</s></p>
+          <p class="sale">Sale price: $45.95</p>
+          <p class="save">You save: $15.00</p>
+          <div class="gn-bundles">
+            <p>Buy 2: <strong>$76.90</strong>  <s>$121.90</s>  <strong style="color:#b8232a">Save $45.00</strong></p>
+            <p>Buy 3: <strong>$107.85</strong>  <s>$182.85</s>  <strong style="color:#b8232a">Save $75.00</strong></p>
+          </div>
+        </div>
+        <p class="gn-offer__p">Buying for you and a golf buddy? <strong>2 for $76.90</strong> (was <s>$121.90</s>), and that order ships free!</p>
+      </div>
+    </div>
+
+    <div class="gn-block">
+      <h2 class="gn-h2">You’ve Got Two Choices</h2>
+      <p class="gn-p"><strong>Close this page.</strong> Keep swinging and guessing. Book another hour, buy another club, and show up in spring still not knowing where you let go. Then reach for your wallet when the bets come due.</p>
+      <p class="gn-p"><strong>Or find out.</strong> Spend $45.95, take it to the garage and listen. If it doesn’t help your practice, you have 30-day returns.</p>
+      <p class="gn-p" style="font-style:italic;">I spent $1,400 before I heard that click. You don’t have to spend that to hear yours.</p>
+      {{ gn_cta }}
+    </div>
+
+    <div class="gn-block" style="padding-bottom:32px;">
+      <div class="gn-card">
+        <div class="gn-card__img">
+          <img src="{{ card_src }}" alt="{{ section.settings.card_alt | escape }}" width="1360" height="760" loading="lazy">
+        </div>
+        <div class="gn-card__body">
+          <p class="gn-card__h">ARC ONE Swing Trainer: Sale On Now</p>
+          <p class="gn-card__price"><s class="strike">$60.95</s>  $45.95  <span class="save">SAVE $15.00</span></p>
+          <div class="gn-bundles" style="font-size:14px;line-height:21px;">
+            <p>Buy 2: <strong>$76.90</strong>  <s>$121.90</s>  <strong style="color:#b8232a">Save $45.00</strong></p>
+            <p>Buy 3: <strong>$107.85</strong>  <s>$182.85</s>  <strong style="color:#b8232a">Save $75.00</strong></p>
+          </div>
+          <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">30-day returns</p></div>
+          <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">Free shipping on orders over $50</p></div>
+          <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">Limited-time offer, limited stock</p></div>
+          {{ gn_cta_final }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="gn-foot">
+    <div class="gn-col">
+      <p>This is an advertisement for a product sold by GolferNow (Zinetic LLC). The ARC ONE is a practice aid. It does not guarantee improvement. Warm up first, check your surroundings before swinging, and speak with a doctor if you have any physical concerns.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var MAP = {fbclid:'fbclid', utm_campaign:'sub1', utm_term:'sub2', utm_content:'sub3'};
+    var HOST = 'clicks.metricszoom.com';
+    var KEY = 'gn_affise_params';
+    var vals = {};
+    try { vals = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch(e) {}
+    var q = new URLSearchParams(location.search);
+    for (var k in MAP) { if (q.get(k)) vals[k] = q.get(k); }
+    try { sessionStorage.setItem(KEY, JSON.stringify(vals)); } catch(e) {}
+    function getCookie(name){
+      var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+      return m ? decodeURIComponent(m.pop()) : '';
+    }
+    function tag(href){
+      try {
+        var u = new URL(href, location.href);
+        if (u.hostname !== HOST) return href;
+        for (var k in MAP) { if (vals[k]) u.searchParams.set(MAP[k], vals[k]); }
+        var fbp = getCookie('_fbp');
+        if (fbp) u.searchParams.set('sub4', fbp);
+        return u.toString();
+      } catch(e) { return href; }
+    }
+    function run(){
+      document.querySelectorAll('a[href*="' + HOST + '"]').forEach(function(a){ a.href = tag(a.href); });
+    }
+    document.addEventListener('click', function(ev){
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="' + HOST + '"]') : null;
+      if (a) a.href = tag(a.href);
+    }, true);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+    window.addEventListener('load', run);
+  })();
+
+  (function(){
+    var demo = document.querySelector('[data-gn-demo]');
+    if (!demo) return;
+    var src = demo.getAttribute('data-video-src');
+    var video = demo.querySelector('video');
+    function play(){
+      if (!src || !video) return;
+      if (!video.getAttribute('src')) {
+        video.setAttribute('src', src);
+        video.load();
+      }
+      demo.classList.add('is-playing');
+      video.muted = false;
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+    demo.addEventListener('click', play);
+    demo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "GN Tips Advertorial",
+  "class": "section-gn-tips-advertorial",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Offer link & CTAs" },
+    { "type": "text", "id": "cta_url", "label": "CTA URL (Affise tracking link)", "default": "https://clicks.metricszoom.com/click?pid=51&offer_id=381" },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Get the ARC ONE" },
+    { "type": "text", "id": "cta_label_final", "label": "Final CTA label", "default": "GET THE ARC ONE" },
+
+    { "type": "header", "content": "Images" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "hero_image_url", "label": "Hero image URL fallback" },
+    { "type": "text", "id": "hero_alt", "label": "Hero alt", "default": "Golfer practicing on the range with a coach" },
+    { "type": "image_picker", "id": "product_image", "label": "Product image (hands holding ARC ONE)" },
+    { "type": "text", "id": "product_image_url", "label": "Product image URL fallback" },
+    { "type": "text", "id": "product_alt", "label": "Product alt", "default": "Hands holding the ARC ONE swing trainer" },
+    { "type": "image_picker", "id": "card_image", "label": "Offer card image" },
+    { "type": "text", "id": "card_image_url", "label": "Offer card image URL fallback" },
+    { "type": "text", "id": "card_alt", "label": "Offer card alt", "default": "ARC ONE Swing Trainer" },
+
+    { "type": "header", "content": "Demo video" },
+    { "type": "image_picker", "id": "demo_poster", "label": "Demo poster image" },
+    { "type": "text", "id": "demo_poster_url", "label": "Demo poster URL fallback" },
+    { "type": "text", "id": "demo_video_url", "label": "Demo video URL (mp4/webm). Tap to play; sound after tap." }
+  ],
+  "presets": [
+    { "name": "GN Tips Advertorial" }
+  ]
+}
+{% endschema %}
