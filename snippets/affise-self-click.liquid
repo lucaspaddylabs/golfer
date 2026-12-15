@@ -1,0 +1,141 @@
+{%- comment -%}
+  Affise self-click (Jira FE-354, reforge-nextjs #478).
+
+  A visitor who lands without an Affise clickid gets one minted by
+  POST https://api.reforgeonline.com/api/affise/click, so the order carries a
+  clickid through checkout like one from a tracking link and the existing
+  postback fires. A visitor who already has a clickid (URL or stored) keeps it
+  and no call is made. No redirect: Shopify traffic from Google ads must land
+  on the store directly.
+
+  pid (from ?aid= or ?pid=) and offer_id come from the landing URL, falling back
+  to the first-touch params paysight-checkout stored. Without both, nothing is
+  called.
+
+  The clickid is written to ps_click_id in the same format
+  paysight-checkout.liquid uses (localStorage and cookie), so PS.getClickId(),
+  the checkout URL and paysight-webhooks all pick it up unchanged. Render this
+  after paysight-checkout.
+{%- endcomment -%}
+<script>
+  (function () {
+    'use strict';
+    var ENDPOINT = 'https://api.reforgeonline.com/api/affise/click';
+    var CLICK_ID_KEY = 'ps_click_id';
+    var ATTEMPT_KEY = 'gn_affise_selfclick';
+    var PSSID_KEY = 'ps_visitor_id';
+    var DEFAULT_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+    var TIMEOUT_MS = 8000;
+
+    function isUsableClickId(value) {
+      return /^[A-Za-z0-9._-]{1,128}$/.test(String(value || ''));
+    }
+
+    function readStorage(storage, key) {
+      try { return storage.getItem(key) || ''; } catch (e) { return ''; }
+    }
+
+    function writeStorage(storage, key, value) {
+      try { storage.setItem(key, value); } catch (e) {}
+    }
+
+    function readCookie(name) {
+      var match = document.cookie.match('(?:^|;)\\s*' + name + '=([^;]*)');
+      if (!match) return '';
+      try { return decodeURIComponent(match[1]); } catch (e) { return ''; }
+    }
+
+    function numericParam(params, key) {
+      var value = String(params.get(key) || '').trim();
+      return /^\d{1,12}$/.test(value) ? value : '';
+    }
+
+    // The landing URL when it names an offer, else the first-touch params.
+    function attributionParams() {
+      var current = new URLSearchParams(window.location.search || '');
+      if (numericParam(current, 'offer_id')) return current;
+      try {
+        return new URLSearchParams(window.PS.getLandingDetail() || '');
+      } catch (e) {
+        return current;
+      }
+    }
+
+    function storeClickId(clickId) {
+      var ttl = DEFAULT_TTL_MS;
+      try {
+        var configured = Number(window.PS.getConfig().firstTouchTtlMs);
+        if (configured > 0) ttl = configured;
+      } catch (e) {}
+      var serialized = JSON.stringify({ value: clickId, expiresAt: Date.now() + ttl });
+      writeStorage(window.localStorage, CLICK_ID_KEY, serialized);
+      try {
+        document.cookie =
+          CLICK_ID_KEY + '=' + encodeURIComponent(serialized) +
+          '; Max-Age=' + Math.floor(ttl / 1000) +
+          '; Path=/; SameSite=Lax' +
+          (window.location.protocol === 'https:' ? '; Secure' : '');
+      } catch (e) {}
+    }
+
+    function run() {
+      var PS = window.PS;
+      if (!PS || typeof PS.getClickId !== 'function') return;
+      if (window.Shopify && window.Shopify.designMode) return;
+      if (navigator.webdriver) return;
+      if (isUsableClickId(PS.getClickId())) return;
+
+      var params = attributionParams();
+      var pid = numericParam(params, 'aid') || numericParam(params, 'pid');
+      var offerId = numericParam(params, 'offer_id');
+      if (!pid || !offerId) return;
+
+      var sessionId = readStorage(window.localStorage, PSSID_KEY) || readCookie(PSSID_KEY);
+      if (!/^[A-Za-z0-9._-]{8,128}$/.test(sessionId)) return;
+
+      // One answered attempt per tab session and offer: a skip (bot, Affise
+      // refusal) is not retried on every page view. A network failure is.
+      var attempt = pid + ':' + offerId;
+      if (readStorage(window.sessionStorage, ATTEMPT_KEY) === attempt) return;
+
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          pid: pid,
+          offer_id: offerId,
+          session_id: sessionId,
+          params: params.toString()
+        }),
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('status ' + response.status);
+          return response.json();
+        })
+        .then(function (result) {
+          writeStorage(window.sessionStorage, ATTEMPT_KEY, attempt);
+          var clickId = result && result.clickid;
+          // A clickid that arrived meanwhile (URL or another tab) wins.
+          if (!isUsableClickId(clickId) || isUsableClickId(PS.getClickId())) return;
+          storeClickId(clickId);
+          document.dispatchEvent(new CustomEvent('gn:affise-clickid', { detail: { clickid: clickId } }));
+        })
+        .catch(function () {})
+        .then(function () { if (timer) clearTimeout(timer); });
+    }
+
+    // paysight-checkout runs init on DOMContentLoaded and registered first, so
+    // the visitor id and first-touch params exist by the time this runs.
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run);
+    } else {
+      run();
+    }
+  })();
+</script>
