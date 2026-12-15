@@ -1,0 +1,97 @@
+{%- comment -%}
+  Suppress Alia after tips advertorial/listicle visits.
+  Sets a short-lived flag on those pages, then closes/hides Alia elsewhere
+  for the rest of the session (and up to 30 minutes via cookie).
+{%- endcomment -%}
+<script>
+  (function () {
+    var FLAG = 'gn_suppress_alia';
+    var MAX_AGE = 1800; // 30 minutes
+    var path = (location.pathname || '').replace(/\/+$/, '') || '/';
+    var isTips =
+      path === '/pages/tips-advertorial' ||
+      path === '/pages/tips-listicle' ||
+      path.indexOf('/pages/tips-advertorial') === 0 ||
+      path.indexOf('/pages/tips-listicle') === 0;
+
+    function readCookie(name) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+
+    function writeFlag() {
+      document.cookie = FLAG + '=1; path=/; max-age=' + MAX_AGE + '; SameSite=Lax';
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+    }
+
+    function hasFlag() {
+      if (readCookie(FLAG) === '1') return true;
+      try { return sessionStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
+    }
+
+    if (isTips) writeFlag();
+    if (!hasFlag()) return;
+
+    // Official Alia A/B flag — works if campaign targeting includes:
+    // return window.SHOW_ALIA === true;
+    window.SHOW_ALIA = false;
+
+    if (!document.getElementById('gn-suppress-alia-css')) {
+      var css = document.createElement('style');
+      css.id = 'gn-suppress-alia-css';
+      css.textContent = '[id^="alia-root-"]{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+      (document.head || document.documentElement).appendChild(css);
+    }
+
+    function hideHosts() {
+      document.querySelectorAll('[id^="alia-root-"]').forEach(function (host) {
+        host.style.setProperty('display', 'none', 'important');
+        host.style.setProperty('visibility', 'hidden', 'important');
+        host.style.setProperty('pointer-events', 'none', 'important');
+        try {
+          var root = host.shadowRoot;
+          if (!root) return;
+          root.querySelectorAll('[id^="alia-popup-root-"], [class*="alia-popup"]').forEach(function (node) {
+            node.style.setProperty('display', 'none', 'important');
+            node.style.setProperty('visibility', 'hidden', 'important');
+          });
+        } catch (e) {}
+      });
+    }
+
+    function closeAlia() {
+      try {
+        window.alia = window.alia || [];
+        if (typeof window.alia.push === 'function') {
+          window.alia.push({ type: 'close' });
+        }
+      } catch (e) {}
+      hideHosts();
+    }
+
+    closeAlia();
+    document.addEventListener('DOMContentLoaded', closeAlia);
+    window.addEventListener('load', closeAlia);
+
+    ['alia:open', 'alia:popupOpened', 'alia:shown'].forEach(function (evt) {
+      document.addEventListener(evt, closeAlia);
+    });
+
+    var ticks = 0;
+    var timer = setInterval(function () {
+      closeAlia();
+      ticks += 1;
+      if (ticks >= 40) clearInterval(timer); // ~20s of polling after load
+    }, 500);
+
+    if (typeof MutationObserver !== 'undefined') {
+      var obs = new MutationObserver(function () { hideHosts(); });
+      var startObs = function () {
+        if (!document.documentElement) return;
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+      };
+      if (document.documentElement) startObs();
+      else document.addEventListener('DOMContentLoaded', startObs);
+    }
+  })();
+</script>
