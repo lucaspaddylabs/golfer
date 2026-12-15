@@ -1,5 +1,5 @@
 {%- comment -%}
-  GN Tips Listicle Opt (Intelligems A/B variant of gn-tips-listicle)
+  GN Tips Listicle — CRO-optimized control
   5→1 countdown, differentiated CTAs, reframed FAQ, mobile sticky CTA, document.title override.
   "We Ranked 5 Ways To Find Out Where You’re Losing Yards" advertorial listicle for GolferNow / ARC ONE.
   Self-contained: fonts, CSS (scoped to .gn-tips / .gn-listicle), markup and JS (Affise param tagging).
@@ -391,7 +391,14 @@
   .gn-tips .gn-pcc .gn-pcc__cons { color: var(--gn-red); }
 
   /* ===== CTA ===== */
-  .gn-tips .gn-cta-wrap { margin-top: 24px; max-width: 420px; }
+  .gn-tips .gn-cta-wrap {
+    margin: 24px auto 0;
+    max-width: 420px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
   .gn-tips .gn-cta {
     display: flex;
     align-items: center;
@@ -399,6 +406,8 @@
     gap: 10px;
     width: 100%;
     max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
     min-height: 56px;
     padding: 12px 18px;
     background: var(--gn-green);
@@ -413,8 +422,10 @@
   }
   .gn-tips .gn-trust {
     list-style: none;
-    margin: 10px 0 0;
+    margin: 10px auto 0;
     padding: 0;
+    max-width: 420px;
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -425,11 +436,14 @@
     line-height: 16px;
     font-weight: 600;
     color: var(--gn-muted);
+    text-align: center;
   }
   .gn-tips .gn-trust__i { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 0; }
   .gn-tips .gn-trust__i svg { flex-shrink: 0; color: var(--gn-green-soft); }
   .gn-tips .gn-cta-note {
-    margin-top: 10px;
+    margin: 10px auto 0;
+    max-width: 420px;
+    width: 100%;
     font-family: var(--f-ui);
     font-size: 12px;
     line-height: 1.4;
@@ -467,7 +481,9 @@
     padding: 12px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
+    text-align: center;
   }
   .gn-tips .gn-offer__tag {
     font-family: var(--f-ui);
@@ -510,11 +526,19 @@
   .gn-tips .gn-bundle strong { font-weight: 700; }
   .gn-tips .gn-bundle s { color: #8c8c88; }
   .gn-tips .gn-bundle em { font-style: normal; font-weight: 700; color: var(--gn-red); }
-  .gn-tips .gn-checks { margin-top: 16px; display: grid; gap: 8px; }
+  .gn-tips .gn-checks {
+    margin: 16px auto 0;
+    max-width: 360px;
+    width: 100%;
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    justify-content: center;
+  }
   .gn-tips .gn-checks li { position: relative; padding-left: 24px; font-weight: 500; font-size: 14px; line-height: 1.4; color: var(--gn-muted2); }
   .gn-tips .gn-checks li::before { content: "✔"; position: absolute; left: 0; top: 0; color: var(--gn-green-soft); font-weight: 800; }
   .gn-tips .gn-offer__co { margin: 0; font-family: var(--f-body); font-style: italic; font-size: 15px; line-height: 22px; color: var(--gn-muted); }
-  .gn-tips .gn-offer-cta { margin-top: 20px; }
+  .gn-tips .gn-offer-cta { margin-top: 20px; margin-left: auto; margin-right: auto; }
 
   /* ===== FAQ (plain Q/A rows) ===== */
   .gn-tips .gn-faq { margin-top: 44px; }
@@ -983,7 +1007,7 @@
     { "type": "text", "id": "rank5_alt", "label": "Alt text", "default": "Bucket of range balls" }
   ],
   "presets": [
-    { "name": "GN Tips Listicle Opt" }
+    { "name": "GN Tips Listicle" }
   ]
 }
 {% endschema %}
