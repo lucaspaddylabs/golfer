@@ -11,8 +11,31 @@
   "sections": {
     "main": {
       "type": "gn-tips-listicle",
-      "settings": {}
+      "settings": {
+        "cta_url": "https://clicks.metricszoom.com/click?pid=51&offer_id=381",
+        "cta_label": "Get the ARC ONE",
+        "hero_image": "shopify://shop_images/01-cover.png",
+        "hero_image_url": "",
+        "hero_alt": "The 5 options side by side, ARC ONE in front",
+        "rank1_image": "shopify://shop_images/02-comparison_2ca2a3b7-037a-44ad-ad0e-ac3ef7b12970.png",
+        "rank1_image_url": "",
+        "rank1_alt": "Hands holding the ARC ONE swing trainer",
+        "rank2_image": "shopify://shop_images/09-lesson-detail.png",
+        "rank2_image_url": "",
+        "rank2_alt": "Lesson with a coach",
+        "rank3_image": "shopify://shop_images/05-phone.png",
+        "rank3_image_url": "",
+        "rank3_alt": "Phone on a tripod filming a golf swing",
+        "rank4_image": "shopify://shop_images/06-monitor.png",
+        "rank4_image_url": "",
+        "rank4_alt": "Launch monitor behind a golf ball",
+        "rank5_image": "shopify://shop_images/07-bucket.png",
+        "rank5_image_url": "",
+        "rank5_alt": "Bucket of range balls"
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
