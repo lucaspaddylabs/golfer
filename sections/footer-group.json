@@ -15,9 +15,9 @@
       "type": "footer-sticky-nav",
       "name": "t:names.footer_sticky_nav",
       "settings": {
-        "spacing_tablet": "custom",
+        "spacing_tablet": "auto",
         "spacing_tablet_number": 50,
-        "spacing_mobile": "custom",
+        "spacing_mobile": "auto",
         "spacing_mobile_number": 30,
         "enable_texts": true,
         "enable_home": true,
