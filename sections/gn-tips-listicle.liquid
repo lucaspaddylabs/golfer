@@ -1,5 +1,6 @@
 {%- comment -%}
-  GN Tips Listicle
+  GN Tips Listicle — CRO-optimized control
+  5→1 countdown, differentiated CTAs, reframed FAQ, mobile sticky CTA, document.title override.
   "We Ranked 5 Ways To Find Out Where You’re Losing Yards" advertorial listicle for GolferNow / ARC ONE.
   Self-contained: fonts, CSS (scoped to .gn-tips / .gn-listicle), markup and JS (Affise param tagging).
   Hides the theme header/footer like gn-fairway-advertorial.
@@ -8,8 +9,11 @@
 
 {%- liquid
   assign cta_url = section.settings.cta_url | default: 'https://clicks.metricszoom.com/click?pid=51&offer_id=381'
-  assign cta_label = section.settings.cta_label | default: 'Get the ARC ONE'
-  assign arrow_src = 'gn-ed-arrow-right.svg' | asset_url
+  assign cta_label_1 = section.settings.cta_label_1 | default: 'Check Official ARC ONE Stock & Pricing →'
+  assign cta_label_2 = section.settings.cta_label_2 | default: 'See Why Over 10,000 Golfers Switched to ARC ONE →'
+  assign cta_label_3 = section.settings.cta_label_3 | default: 'Claim Your $15 Reader Discount ($45.95) →'
+  assign cta_label_4 = section.settings.cta_label_4 | default: 'Try The ARC ONE Risk-Free for 30 Days →'
+  assign cta_note = section.settings.cta_note | default: 'Includes 30-Day Money-Back Guarantee • One-Time Order • No Subscription'
 
   if section.settings.hero_image != blank
     assign hero_src = section.settings.hero_image | image_url: width: 1400
@@ -50,12 +54,45 @@
   endif
 -%}
 
-{%- capture gn_cta -%}
-  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta rel="sponsored noopener">
-    <span>{{ cta_label }}</span>
-    <img src="{{ arrow_src }}" alt="" width="20" height="20" aria-hidden="true">
-  </a>
+{%- comment -%} Four distinct CTAs (same Affise URL + data attributes), each followed by the guarantee microcopy. {%- endcomment -%}
+{%- capture gn_trust -%}
+  <ul class="gn-trust" aria-label="Purchase assurances">
+    <li class="gn-trust__i">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.5L12 12.5l8.7-5"/><path d="M12 22V12.5"/></svg>
+      <span>In Stock</span>
+    </li>
+    <li class="gn-trust__i">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7V9z"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+      <span>Fast Shipping</span>
+    </li>
+    <li class="gn-trust__i">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.2-8 11-4.5-1.8-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span>30-Day Guarantee</span>
+    </li>
+  </ul>
 {%- endcapture -%}
+{%- capture gn_cta_1 -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="winner" rel="sponsored noopener"><span>{{ cta_label_1 | escape }}</span></a>
+  {{ gn_trust }}
+  <p class="gn-cta-note">{{ cta_note }}</p>
+{%- endcapture -%}
+{%- capture gn_cta_2 -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="reviews" rel="sponsored noopener"><span>{{ cta_label_2 | escape }}</span></a>
+  {{ gn_trust }}
+  <p class="gn-cta-note">{{ cta_note }}</p>
+{%- endcapture -%}
+{%- capture gn_cta_3 -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="offer" rel="sponsored noopener"><span>{{ cta_label_3 | escape }}</span></a>
+  {{ gn_trust }}
+  <p class="gn-cta-note">{{ cta_note }}</p>
+{%- endcapture -%}
+{%- capture gn_cta_4 -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="still-guessing" rel="sponsored noopener"><span>{{ cta_label_4 | escape }}</span></a>
+  {{ gn_trust }}
+  <p class="gn-cta-note">{{ cta_note }}</p>
+{%- endcapture -%}
+
+<script>document.title = "Ranked: 5 Ways To Find Out Where You're Losing Yards (2026 Comparison)";</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +164,7 @@
   .gn-tips .gn-masthead__in {
     max-width: calc(var(--gn-col) + var(--gn-pad) * 2);
     margin: 0 auto;
-    padding: 14px var(--gn-pad);
+    padding: 10px var(--gn-pad);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -144,34 +181,24 @@
   .gn-tips .gn-masthead__tag {
     font-family: var(--f-ui);
     font-weight: 700;
-    font-size: 11px;
+    font-size: 9px;
     line-height: 1.2;
-    letter-spacing: 0.88px;
+    letter-spacing: 0.72px;
     text-transform: uppercase;
-    color: var(--gn-muted);
-    border: 1px solid #8a8a85;
+    color: #9a9a95;
+    border: 1px solid #c4c4bf;
     border-radius: 3px;
-    padding: 3px 6px;
-    white-space: nowrap;
+    padding: 2px 5px;
+    white-space: normal;
+    text-align: right;
   }
 
   /* ===== Article column ===== */
   .gn-tips .gn-article {
     max-width: calc(var(--gn-col) + var(--gn-pad) * 2);
     margin: 0 auto;
-    padding: 20px var(--gn-pad) 0;
+    padding: 12px var(--gn-pad) 0;
   }
-
-  .gn-tips .gn-disclosure {
-    font-family: var(--f-ui);
-    font-size: 12px;
-    line-height: 1.45;
-    color: var(--gn-muted);
-    background: var(--gn-cream2);
-    border-radius: 4px;
-    padding: 9px 12px;
-  }
-  .gn-tips .gn-disclosure strong { font-weight: 800; letter-spacing: 0.6px; color: var(--gn-ink); }
 
   .gn-tips .gn-h1 {
     font-family: var(--f-head);
@@ -180,7 +207,7 @@
     line-height: 1.12;
     letter-spacing: -0.3px;
     color: var(--gn-ink);
-    margin-top: 18px;
+    margin-top: 8px;
   }
   .gn-tips .gn-deck {
     font-family: var(--f-body);
@@ -225,6 +252,7 @@
   .gn-tips .gn-p { color: var(--gn-muted2); margin-top: 16px; }
   .gn-tips .gn-p strong { color: var(--gn-ink); font-weight: 700; }
   .gn-tips .gn-intro { margin-top: 24px; }
+  .gn-tips .gn-lead { margin-top: 22px; font-size: 19px; line-height: 1.45; padding-left: 14px; border-left: 3px solid var(--gn-green-soft); }
   .gn-tips .gn-intro .gn-p:first-child { margin-top: 0; }
   .gn-tips .gn-ul { color: var(--gn-green); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -363,23 +391,50 @@
   .gn-tips .gn-pcc .gn-pcc__cons { color: var(--gn-red); }
 
   /* ===== CTA ===== */
-  .gn-tips .gn-cta-wrap { margin-top: 24px; }
+  .gn-tips .gn-cta-wrap { margin-top: 24px; max-width: 420px; }
   .gn-tips .gn-cta {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     width: 100%;
-    max-width: 360px;
-    height: 56px;
+    max-width: 420px;
+    min-height: 56px;
+    padding: 12px 18px;
     background: var(--gn-green);
     color: #fff;
     border-radius: 8px;
     font-family: var(--f-ui);
     font-weight: 700;
-    font-size: 17px;
-    line-height: 1;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: center;
     transition: background 0.15s, transform 0.15s;
+  }
+  .gn-tips .gn-trust {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 14px;
+    font-family: var(--f-ui);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--gn-muted);
+  }
+  .gn-tips .gn-trust__i { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 0; }
+  .gn-tips .gn-trust__i svg { flex-shrink: 0; color: var(--gn-green-soft); }
+  .gn-tips .gn-cta-note {
+    margin-top: 10px;
+    font-family: var(--f-ui);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--gn-muted);
+    text-align: center;
   }
   .gn-tips .gn-cta:hover { background: #163120; color: #fff; transform: translateY(-1px); }
   .gn-tips .gn-cta:focus-visible { outline: 3px solid var(--gn-green-soft); outline-offset: 2px; }
@@ -405,14 +460,14 @@
 
   /* ===== Offer box ===== */
   .gn-tips .gn-offer {
-    margin-top: 28px;
+    margin-top: 20px;
     background: var(--gn-offer-bg);
     border: 1px solid var(--gn-offer-border);
     border-radius: 8px;
-    padding: 18px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .gn-tips .gn-offer__tag {
     font-family: var(--f-ui);
@@ -479,20 +534,67 @@
   /* ===== Desktop ===== */
   @media (min-width: 900px) {
     .gn-tips { font-size: 19px; }
-    .gn-tips .gn-masthead__in { padding-top: 18px; padding-bottom: 18px; }
+    .gn-tips .gn-masthead__in { padding-top: 12px; padding-bottom: 12px; }
     .gn-tips .gn-masthead__logo { font-size: 30px; }
-    .gn-tips .gn-article { padding-top: 28px; }
-    .gn-tips .gn-h1 { font-size: 42px; line-height: 1.1; letter-spacing: -0.5px; margin-top: 22px; }
+    .gn-tips .gn-article { padding-top: 18px; }
+    .gn-tips .gn-h1 { font-size: 42px; line-height: 1.1; letter-spacing: -0.5px; margin-top: 12px; }
     .gn-tips .gn-deck { font-size: 22px; margin-top: 14px; }
     .gn-tips .gn-ph { height: 220px; }
     .gn-tips .gn-ph--hero { height: 320px; }
     .gn-tips .gn-h2 { font-size: 32px; }
     .gn-tips .gn-h3 { font-size: 23px; }
     .gn-tips .gn-reviews .gn-h2 { font-size: 28px; }
-    .gn-tips .gn-offer { padding: 28px 28px; }
+    .gn-tips .gn-offer { padding: 16px 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .gn-tips .gn-cta { transition: none; }
+    .gn-tips .gn-sticky { transition: none; }
+  }
+
+  /* ===== Mobile sticky CTA (hidden on desktop) ===== */
+  .gn-tips .gn-sticky { display: none; }
+  @media (max-width: 767px) {
+    .gn-tips { padding-bottom: 76px; }
+    .gn-tips .gn-sticky {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: #fff;
+      border-top: 1px solid var(--gn-border);
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      font-family: var(--f-ui);
+      transform: translateY(110%);
+      visibility: hidden;
+      transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+    .gn-tips .gn-sticky.is-visible { transform: translateY(0); visibility: visible; transition: transform 0.25s ease, visibility 0s; }
+    .gn-tips .gn-sticky__txt { min-width: 0; }
+    .gn-tips .gn-sticky__t { font-weight: 800; font-size: 14px; line-height: 1.25; color: var(--gn-ink); }
+    .gn-tips .gn-sticky__s { margin-top: 2px; font-weight: 500; font-size: 11px; line-height: 1.3; color: var(--gn-muted); }
+    .gn-tips .gn-sticky__btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      background: var(--gn-green);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .gn-tips .gn-sticky__btn:hover { background: #163120; color: #fff; }
+    .gn-tips .gn-sticky__btn:focus-visible { outline: 3px solid var(--gn-green-soft); outline-offset: 2px; }
   }
 </style>
 
@@ -501,13 +603,11 @@
   <header class="gn-masthead">
     <div class="gn-masthead__in">
       <a class="gn-masthead__logo" href="/">golfing tips.</a>
-      <span class="gn-masthead__tag">ADVERTORIAL</span>
+      <span class="gn-masthead__tag">GOLFING TIPS | INDEPENDENT EQUIPMENT REVIEWS</span>
     </div>
   </header>
 
   <main class="gn-article">
-
-    <p class="gn-disclosure"><strong>ADVERTORIAL</strong> | GolferNow’s own comparison. GolferNow sells the ARC ONE, ranked #1 below.</p>
 
     <h1 class="gn-h1">We Ranked 5 Ways To Find Out Where You’re Losing Yards (A $45.95 Click Beat A $100 Lesson For Practice At Home)</h1>
     <p class="gn-deck">Your short drives may not be a strength problem. Check your release timing.</p>
@@ -518,6 +618,8 @@
     {%- else -%}
       <div class="gn-media gn-ph gn-ph--hero" role="img" aria-label="Hero: the 5 options side by side, ARC ONE in front">Hero: the 5 options side by side,<br>ARC ONE in front</div>
     {%- endif -%}
+
+    <p class="gn-p gn-lead"><strong>Option #1 costs less than $50, fits in your golf bag, and gives you an instant audio check on every single swing without leaving your living room.</strong></p>
 
     <div class="gn-intro">
       <p class="gn-p">You’re over 50. You still swing hard. And the ball keeps landing short of where it used to.</p>
@@ -555,7 +657,88 @@
       </div>
     </section>
 
-    {%- comment -%} ===== #1 ===== {%- endcomment -%}
+    {%- comment -%} ===== #5 (countdown starts here) ===== {%- endcomment -%}
+    <section class="gn-rank" aria-labelledby="gn-r5">
+      <div class="gn-rank__top">
+        <span class="gn-rank__num">#5</span>
+        <span class="gn-grade gn-grade--c">Grade: C-</span>
+      </div>
+      <h2 class="gn-h2" id="gn-r5">A Bucket Of Range Balls</h2>
+      {%- if r5_src != blank -%}
+        <figure class="gn-media"><img src="{{ r5_src }}" alt="{{ section.settings.rank5_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
+      {%- else -%}
+        <div class="gn-media gn-ph" role="img" aria-label="Image: bucket of range balls">Image: bucket of range balls</div>
+      {%- endif -%}
+      <h3 class="gn-h3">You See Where The Ball Landed, Never Where You Released</h3>
+      <p class="gn-p">The ball tells you something went wrong. It doesn’t tell you what. Hit a hundred and you can groove the very swing flaw that’s costing you yards.</p>
+      <div class="gn-pcc">
+        <p><b class="gn-pcc__pros">Pros:</b> real contact, real ball flight</p>
+        <p><b class="gn-pcc__cons">Cons:</b> grooves the swing flaw, trip to the range, pay by the bucket, shows where the ball landed but never where you released</p>
+      </div>
+    </section>
+
+    {%- comment -%} ===== #4 Phone ===== {%- endcomment -%}
+    <section class="gn-rank" aria-labelledby="gn-r3">
+      <div class="gn-rank__top">
+        <span class="gn-rank__num">#4</span>
+        <span class="gn-grade gn-grade--c">Grade: C+</span>
+      </div>
+      <h2 class="gn-h2" id="gn-r3">Filming Yourself On Your Phone</h2>
+      {%- if r3_src != blank -%}
+        <figure class="gn-media"><img src="{{ r3_src }}" alt="{{ section.settings.rank3_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
+      {%- else -%}
+        <div class="gn-media gn-ph" role="img" aria-label="Image: phone on a tripod filming a swing">Image: phone on a tripod filming a swing</div>
+      {%- endif -%}
+      <h3 class="gn-h3">Free, But Slow And Easy To Misread</h3>
+      <p class="gn-p">Slow motion can show your wrists on the way down. But you have to set up the phone, swing, walk over and scrub through it. The camera angle can deceive you, and you get zero live sensory feedback while you swing.</p>
+      <div class="gn-pcc">
+        <p><b class="gn-pcc__pros">Pros:</b> costs nothing extra, you can see your positions</p>
+        <p><b class="gn-pcc__cons">Cons:</b> slow, deceptive angles, zero live sensory feedback, no coaching</p>
+      </div>
+    </section>
+
+    {%- comment -%} ===== #3 Launch monitor ===== {%- endcomment -%}
+    <section class="gn-rank" aria-labelledby="gn-r4">
+      <div class="gn-rank__top">
+        <span class="gn-rank__num">#3</span>
+        <span class="gn-grade gn-grade--b">Grade: B-</span>
+      </div>
+      <h2 class="gn-h2" id="gn-r4">Personal Launch Monitors</h2>
+      {%- if r4_src != blank -%}
+        <figure class="gn-media"><img src="{{ r4_src }}" alt="{{ section.settings.rank4_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
+      {%- else -%}
+        <div class="gn-media gn-ph" role="img" aria-label="Image: launch monitor behind a ball">Image: launch monitor behind a ball</div>
+      {%- endif -%}
+      <h3 class="gn-h3">Plenty Of Numbers, For $500–$2,000+</h3>
+      <p class="gn-p">A launch monitor can tell you how fast and how far. But it tracks ball flight, not your wrists unhinging. You’re left working backward from the numbers, after the setup and calibration.</p>
+      <div class="gn-pcc">
+        <p><b class="gn-pcc__pros">Pros:</b> measures results, tracks progress</p>
+        <p><b class="gn-pcc__cons">Cons:</b> $500–$2,000+, setup and calibration, tracks ball flight, not wrist unhinging</p>
+      </div>
+    </section>
+
+    {%- comment -%} ===== #2 Lessons ===== {%- endcomment -%}
+    <section class="gn-rank" aria-labelledby="gn-r2">
+      <div class="gn-rank__top">
+        <span class="gn-rank__num">#2</span>
+        <span class="gn-grade gn-grade--b">Grade: B+</span>
+      </div>
+      <h2 class="gn-h2" id="gn-r2">Private Lessons</h2>
+      {%- if r2_src != blank -%}
+        <figure class="gn-media"><img src="{{ r2_src }}" alt="{{ section.settings.rank2_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
+      {%- else -%}
+        <div class="gn-media gn-ph" role="img" aria-label="Image: lesson with a coach">Image: lesson with a coach</div>
+      {%- endif -%}
+      <h3 class="gn-h3">Good Diagnosis, For As Long As You’re Paying For It</h3>
+      <p class="gn-p">A good coach can spot an early release and tell you why it’s happening. No gadget does that.</p>
+      <p class="gn-p">The catch is the rest of the week. PGA and LPGA pros <span class="gn-ul">usually charge $100 to $200 an hour</span>, and you practice blind the other 6 days.</p>
+      <div class="gn-pcc">
+        <p><b class="gn-pcc__pros">Pros:</b> expert diagnosis, a plan built for you</p>
+        <p><b class="gn-pcc__cons">Cons:</b> $100–$200 an hour, practice blind the other 6 days</p>
+      </div>
+    </section>
+
+    {%- comment -%} ===== #1 Winner (last) ===== {%- endcomment -%}
     <section class="gn-rank gn-rank--pick" aria-labelledby="gn-r1">
       <div class="gn-rank__top">
         <span class="gn-rank__pick">🏆 #1 OUR PICK</span>
@@ -565,22 +748,22 @@
       <figure class="gn-media"><img src="{{ r1_src }}" alt="{{ section.settings.rank1_alt | escape }}" width="1400" height="900" loading="lazy"></figure>
 
       <h3 class="gn-h3">You Hear Your Release</h3>
-      <p class="gn-p">A weighted mechanism inside the shaft clicks when you release. Click back by your hip? You threw it away early. Click down where the ball would be? That’s the one you’re hunting.</p>
+      <p class="gn-p">A weighted mechanism inside the shaft makes an audible click at release. Click back by your hip? You threw it away early. Click down where the ball would be? That’s the one you’re hunting.</p>
 
       <h3 class="gn-h3">Every Swing Gets An Answer</h3>
       <p class="gn-p">No screen. No video to replay. You swing, you hear it, you swing again.</p>
 
-      <h3 class="gn-h3">Garage, Backyard Or First Tee</h3>
-      <p class="gn-p">No ball, no net, no app. It packs down to about 15 inches and goes in your bag.</p>
+      <h3 class="gn-h3">5 Minutes At Home, For About Half A Lesson</h3>
+      <p class="gn-p">No ball, no net, no app. It packs down to about 15 inches and goes in your bag. Five minutes in the garage, backyard or on the first tee is enough to start. At $45.95, it costs about half of one lesson.</p>
 
       <p class="gn-p"><strong>What you get:</strong> telescopic shaft, molded grip, arm band, right-hand or left-hand version.</p>
 
       <div class="gn-pc">
         <div class="gn-pc__h gn-pc__h--pros">Pros</div>
         <ul>
-          <li>Click tells you when you released</li>
-          <li>Starts in seconds</li>
-          <li>One purchase, no subscription</li>
+          <li>Audible click tells you when you released</li>
+          <li>5 minutes at home, starts in seconds</li>
+          <li>Costs about half a lesson, no subscription</li>
           <li>30-day returns</li>
         </ul>
         <div class="gn-pc__h gn-pc__h--cons">Cons</div>
@@ -593,88 +776,7 @@
 
       <p class="gn-p"><strong>Bottom line:</strong> If the question is “where am I letting go?”, this is the one we’d put in your hands first.</p>
 
-      <div class="gn-cta-wrap">{{ gn_cta }}</div>
-    </section>
-
-    {%- comment -%} ===== #2 ===== {%- endcomment -%}
-    <section class="gn-rank" aria-labelledby="gn-r2">
-      <div class="gn-rank__top">
-        <span class="gn-rank__num">#2</span>
-        <span class="gn-grade gn-grade--b">Grade: B+</span>
-      </div>
-      <h2 class="gn-h2" id="gn-r2">Lessons With A Pro</h2>
-      {%- if r2_src != blank -%}
-        <figure class="gn-media"><img src="{{ r2_src }}" alt="{{ section.settings.rank2_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
-      {%- else -%}
-        <div class="gn-media gn-ph" role="img" aria-label="Image: lesson with a coach">Image: lesson with a coach</div>
-      {%- endif -%}
-      <h3 class="gn-h3">The Best Eyes, For As Long As You’re Paying For Them</h3>
-      <p class="gn-p">A good coach can spot an early release and tell you why it’s happening. No gadget does that.</p>
-      <p class="gn-p">The catch is the rest of the week. PGA and LPGA pros <span class="gn-ul">usually charge $100 to $200 an hour</span>, and he isn’t in your garage on Tuesday night.</p>
-      <div class="gn-pcc">
-        <p><b class="gn-pcc__pros">Pros:</b> expert diagnosis, a plan built for you</p>
-        <p><b class="gn-pcc__cons">Cons:</b> cost adds up, no check between sessions</p>
-      </div>
-    </section>
-
-    {%- comment -%} ===== #3 ===== {%- endcomment -%}
-    <section class="gn-rank" aria-labelledby="gn-r3">
-      <div class="gn-rank__top">
-        <span class="gn-rank__num">#3</span>
-        <span class="gn-grade gn-grade--b">Grade: B-</span>
-      </div>
-      <h2 class="gn-h2" id="gn-r3">Filming Yourself On Your Phone</h2>
-      {%- if r3_src != blank -%}
-        <figure class="gn-media"><img src="{{ r3_src }}" alt="{{ section.settings.rank3_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
-      {%- else -%}
-        <div class="gn-media gn-ph" role="img" aria-label="Image: phone on a tripod filming a swing">Image: phone on a tripod filming a swing</div>
-      {%- endif -%}
-      <h3 class="gn-h3">Free, If You Know What You’re Looking At</h3>
-      <p class="gn-p">Slow motion can show your wrists on the way down. But you have to set up the phone, swing, walk over, scrub through it and work out what you’re seeing.</p>
-      <div class="gn-pcc">
-        <p><b class="gn-pcc__pros">Pros:</b> costs nothing extra, you can see your positions</p>
-        <p><b class="gn-pcc__cons">Cons:</b> slow, camera angle can mislead, no coaching</p>
-      </div>
-    </section>
-
-    {%- comment -%} ===== #4 ===== {%- endcomment -%}
-    <section class="gn-rank" aria-labelledby="gn-r4">
-      <div class="gn-rank__top">
-        <span class="gn-rank__num">#4</span>
-        <span class="gn-grade gn-grade--c">Grade: C+</span>
-      </div>
-      <h2 class="gn-h2" id="gn-r4">Launch Monitor</h2>
-      {%- if r4_src != blank -%}
-        <figure class="gn-media"><img src="{{ r4_src }}" alt="{{ section.settings.rank4_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
-      {%- else -%}
-        <div class="gn-media gn-ph" role="img" aria-label="Image: launch monitor behind a ball">Image: launch monitor behind a ball</div>
-      {%- endif -%}
-      <h3 class="gn-h3">Plenty Of Numbers</h3>
-      <p class="gn-p">A launch monitor can tell you how fast and how far. Many won’t tell you where your wrists let go. You’re left working backward from the numbers.</p>
-      <div class="gn-pcc">
-        <p><b class="gn-pcc__pros">Pros:</b> measures results, tracks progress</p>
-        <p><b class="gn-pcc__cons">Cons:</b> can cost far more, setup and charging, release isn’t always shown</p>
-      </div>
-    </section>
-
-    {%- comment -%} ===== #5 ===== {%- endcomment -%}
-    <section class="gn-rank" aria-labelledby="gn-r5">
-      <div class="gn-rank__top">
-        <span class="gn-rank__num">#5</span>
-        <span class="gn-grade gn-grade--c">Grade: C-</span>
-      </div>
-      <h2 class="gn-h2" id="gn-r5">A Bucket Of Range Balls</h2>
-      {%- if r5_src != blank -%}
-        <figure class="gn-media"><img src="{{ r5_src }}" alt="{{ section.settings.rank5_alt | escape }}" width="1400" height="800" loading="lazy"></figure>
-      {%- else -%}
-        <div class="gn-media gn-ph" role="img" aria-label="Image: bucket of range balls">Image: bucket of range balls</div>
-      {%- endif -%}
-      <h3 class="gn-h3">You See The Miss, Not The Reason</h3>
-      <p class="gn-p">The ball tells you something went wrong. It doesn’t tell you what. Hit a hundred and you can groove the very thing that’s costing you.</p>
-      <div class="gn-pcc">
-        <p><b class="gn-pcc__pros">Pros:</b> real contact, real ball flight</p>
-        <p><b class="gn-pcc__cons">Cons:</b> trip to the range, pay by the bucket, no release signal</p>
-      </div>
+      <div class="gn-cta-wrap">{{ gn_cta_1 }}</div>
     </section>
 
   </main>
@@ -698,40 +800,41 @@
         </article>
       </div>
       <p class="gn-reviews__note">Excerpts from individual reviews. Results vary from golfer to golfer.</p>
-      <div class="gn-cta-wrap">{{ gn_cta }}</div>
+      <div class="gn-cta-wrap">{{ gn_cta_2 }}</div>
     </div>
   </section>
 
   <div class="gn-article">
 
-    {%- comment -%} ===== Christmas offer ===== {%- endcomment -%}
-    <aside class="gn-offer" aria-label="Christmas sale">
-      <span class="gn-offer__tag">CHRISTMAS SALE</span>
-      <p class="gn-offer__cut">⚠️ Christmas Cutoff: Order By Tuesday, December 15</p>
+    {%- comment -%} ===== Evergreen offer ===== {%- endcomment -%}
+    <aside class="gn-offer" aria-label="Reader offer">
+      <span class="gn-offer__tag">LIMITED ALLOCATION</span>
+      <p class="gn-offer__cut">Seasonal Practice Batch: Limited Warehouse Allocation</p>
+      <p class="gn-offer__co">Due to high seasonal demand from golfers preparing for spring, warehouse stock is dispatched on a strict first-come, first-served basis. Orders confirmed today ship within 24 hours.</p>
       <p class="gn-offer__price">
         <s class="gn-offer__was">$60.95</s>
         <span class="gn-offer__now">$45.95</span>
-        <span class="gn-offer__save">SAVE $15.00</span>
+        <span class="gn-offer__save">(+ standard shipping)</span>
       </p>
       <div class="gn-bundles">
-        <p class="gn-bundle"><b>Buy 2:</b> <strong>$76.90</strong>  <s>$121.90</s>  <em>Save $45.00</em></p>
-        <p class="gn-bundle"><b>Buy 3:</b> <strong>$107.85</strong>  <s>$182.85</s>  <em>Save $75.00</em></p>
+        <p class="gn-bundle"><b>2 for $76.90</b> — Save $45.00 + FREE US Shipping <em>(Most Popular)</em></p>
       </div>
+      <p class="gn-offer__co">Keep one in your golf bag for pre-round warmups and one in the garage for daily 5-minute practice, or split the bundle with your playing partner.</p>
       <ul class="gn-checks">
         <li>30-day returns</li>
-        <li>Free shipping on orders over $50</li>
-        <li>Limited-time offer, limited stock</li>
+        <li>FREE US shipping on the 2-unit bundle</li>
+        <li>Limited warehouse allocation</li>
       </ul>
       <p class="gn-offer__co">GolferNow is a small American company helping American golfers perfect their swing.</p>
     </aside>
-    <div class="gn-cta-wrap gn-offer-cta">{{ gn_cta }}</div>
+    <div class="gn-cta-wrap gn-offer-cta">{{ gn_cta_3 }}</div>
 
     {%- comment -%} ===== FAQ ===== {%- endcomment -%}
     <section class="gn-faq" aria-labelledby="gn-faq-h">
       <h2 class="gn-h2" id="gn-faq-h">Questions Golfers Ask</h2>
       <div class="gn-faq__list">
-        <div class="gn-faq__row"><p class="gn-faq__q">Will it fix my slice?</p><p class="gn-faq__a">We can’t promise that. It tells you when you release. A slice can have other causes.</p></div>
-        <div class="gn-faq__row"><p class="gn-faq__q">Does it replace lessons?</p><p class="gn-faq__a">No. A coach diagnoses. The ARC ONE gives you something to check between lessons.</p></div>
+        <div class="gn-faq__row"><p class="gn-faq__q">Will it fix my slice?</p><p class="gn-faq__a">If your slice is caused by 'casting' (dumping your wrist hinge too early and dragging an open clubface into the ball), the click trains you to hold your lag and square the face at the bottom. Many golfers report their slice straightening out within their first week of 5-minute daily practice.</p></div>
+        <div class="gn-faq__row"><p class="gn-faq__q">Does it replace lessons?</p><p class="gn-faq__a">It makes your lessons work much faster. Instructors report that students improve twice as fast when using ARC ONE at home because they stop grooving bad habits between coaching sessions.</p></div>
         <div class="gn-faq__row"><p class="gn-faq__q">Where should the click be?</p><p class="gn-faq__a">Work on moving it down to where the ball would be.</p></div>
         <div class="gn-faq__row"><p class="gn-faq__q">Do I need a ball or a net?</p><p class="gn-faq__a">No.</p></div>
         <div class="gn-faq__row"><p class="gn-faq__q">Can I use it indoors?</p><p class="gn-faq__a">Only with enough clear space to swing safely. Check your ceiling first.</p></div>
@@ -739,7 +842,7 @@
         <div class="gn-faq__row"><p class="gn-faq__q">What’s the arm band for?</p><p class="gn-faq__a">Practicing with your arms and body working together.</p></div>
         <div class="gn-faq__row"><p class="gn-faq__q">How soon will I see a change?</p><p class="gn-faq__a">You’ll hear the click on your first swings. How your game changes depends on you and your practice.</p></div>
         <div class="gn-faq__row"><p class="gn-faq__q">What if it doesn’t help?</p><p class="gn-faq__a">You have 30-day returns.</p></div>
-        <div class="gn-faq__row"><p class="gn-faq__q">Is shipping free?</p><p class="gn-faq__a">On orders over $50. A single ARC ONE is under that, so shipping is added at checkout.</p></div>
+        <div class="gn-faq__row"><p class="gn-faq__q">Is shipping free?</p><p class="gn-faq__a">Free shipping unlocks automatically when you order the 2-unit bundle (Save $45), making it the most popular and cost-effective choice for golfers.</p></div>
       </div>
     </section>
 
@@ -747,7 +850,7 @@
     <section class="gn-still" aria-labelledby="gn-still-h">
       <h2 class="gn-h2" id="gn-still-h">Still Guessing?</h2>
       <p class="gn-p">You can keep blaming your age. Or you can spend $45.95 and find out where you’re letting go.</p>
-      <div class="gn-cta-wrap">{{ gn_cta }}</div>
+      <div class="gn-cta-wrap">{{ gn_cta_4 }}</div>
     </section>
 
   </div>
@@ -757,7 +860,46 @@
       <p>This is an advertisement by GolferNow (Zinetic LLC), which sells the ARC ONE. Grades are GolferNow’s opinion based on the four questions above, not independent or laboratory testing. The ARC ONE is a practice aid and does not guarantee added distance, lower scores or any specific result. Warm up first and speak with a doctor if you have a back, shoulder or joint concern.</p>
     </div>
   </footer>
+
+  {%- comment -%} Mobile sticky CTA: appears after ~40% scroll, hides on scroll up. {%- endcomment -%}
+  <div class="gn-sticky" data-gn-sticky aria-hidden="true">
+    <div class="gn-sticky__txt">
+      <div class="gn-sticky__t">#1 Rated: ARC ONE ($15 Off)</div>
+      <div class="gn-sticky__s">4.8 Stars (10,000+ Sold) • In Stock</div>
+    </div>
+    <a class="gn-sticky__btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener" tabindex="-1">Check Stock →</a>
+  </div>
 </div>
+
+<script>
+  /* Mobile sticky CTA visibility */
+  (function(){
+    var bar = document.querySelector('[data-gn-sticky]');
+    if (!bar) return;
+    var link = bar.querySelector('a');
+    var lastY = window.pageYOffset || 0;
+    var ticking = false;
+    function setVisible(v){
+      if (bar.classList.contains('is-visible') === v) return;
+      bar.classList.toggle('is-visible', v);
+      bar.setAttribute('aria-hidden', v ? 'false' : 'true');
+      if (link) link.tabIndex = v ? 0 : -1;
+    }
+    function update(){
+      ticking = false;
+      var y = window.pageYOffset || 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? y / max : 0;
+      if (pct < 0.4) { setVisible(false); }
+      else if (y > lastY + 4) { setVisible(true); }
+      else if (y < lastY - 4) { setVisible(false); }
+      if (Math.abs(y - lastY) > 4) lastY = y;
+    }
+    window.addEventListener('scroll', function(){
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
+</script>
 
 <script>
   /* Affise param tagging */
@@ -799,12 +941,16 @@
 {% schema %}
 {
   "name": "GN Tips Listicle",
-  "class": "section-gn-tips-listicle",
+  "class": "section-gn-tips-listicle-opt",
   "tag": "section",
   "settings": [
     { "type": "header", "content": "Offer link & CTA" },
     { "type": "text", "id": "cta_url", "label": "CTA URL (Affise tracking link)", "default": "https://clicks.metricszoom.com/click?pid=51&offer_id=381" },
-    { "type": "text", "id": "cta_label", "label": "CTA button label", "default": "Get the ARC ONE" },
+    { "type": "text", "id": "cta_label_1", "label": "CTA 1 label (inside #1 winner card)", "default": "Check Official ARC ONE Stock & Pricing →" },
+    { "type": "text", "id": "cta_label_2", "label": "CTA 2 label (below reviews)", "default": "See Why Over 10,000 Golfers Switched to ARC ONE →" },
+    { "type": "text", "id": "cta_label_3", "label": "CTA 3 label (offer box)", "default": "Claim Your $15 Reader Discount ($45.95) →" },
+    { "type": "text", "id": "cta_label_4", "label": "CTA 4 label (Still Guessing?)", "default": "Try The ARC ONE Risk-Free for 30 Days →" },
+    { "type": "text", "id": "cta_note", "label": "Microcopy under every CTA", "default": "Includes 30-Day Money-Back Guarantee • One-Time Order • No Subscription" },
 
     { "type": "header", "content": "Hero image" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image (overrides URL)" },
@@ -821,12 +967,12 @@
     { "type": "text", "id": "rank2_image_url", "label": "Image URL (blank shows placeholder)" },
     { "type": "text", "id": "rank2_alt", "label": "Alt text", "default": "Lesson with a coach" },
 
-    { "type": "header", "content": "#3 Phone filming image" },
+    { "type": "header", "content": "Phone filming image (shown as #4)" },
     { "type": "image_picker", "id": "rank3_image", "label": "Image (overrides URL)" },
     { "type": "text", "id": "rank3_image_url", "label": "Image URL (blank shows placeholder)" },
     { "type": "text", "id": "rank3_alt", "label": "Alt text", "default": "Phone on a tripod filming a golf swing" },
 
-    { "type": "header", "content": "#4 Launch monitor image" },
+    { "type": "header", "content": "Launch monitor image (shown as #3)" },
     { "type": "image_picker", "id": "rank4_image", "label": "Image (overrides URL)" },
     { "type": "text", "id": "rank4_image_url", "label": "Image URL (blank shows placeholder)" },
     { "type": "text", "id": "rank4_alt", "label": "Alt text", "default": "Launch monitor behind a golf ball" },

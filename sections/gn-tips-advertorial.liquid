@@ -49,36 +49,43 @@
 -%}
 
 {%- capture gn_trust -%}
-  <ul class="gn-trust" aria-label="Order benefits">
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5V18l-8 4-8-4V8.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 12v10M12 12 4 8.5M12 12l8-3.5" stroke="currentColor" stroke-width="1.8"/></svg>
+  <ul class="gn-trust" aria-label="Purchase assurances">
+    <li class="gn-trust__i">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.5L12 12.5l8.7-5"/><path d="M12 22V12.5"/></svg>
       <span>In Stock</span>
     </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v10H3V7Zm11 3h4.2L21 13.2V17h-7v-7Z" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
+    <li class="gn-trust__i">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7V9z"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
       <span>Fast Shipping</span>
     </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6.2v5.3c0 4.2 2.9 7.9 7 8.9 4.1-1 7-4.7 7-8.9V6.2L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9.2 12.1 1.9 1.9 3.8-3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <li class="gn-trust__i">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.2-8 11-4.5-1.8-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
       <span>30-Day Guarantee</span>
     </li>
   </ul>
 {%- endcapture -%}
 
-{%- capture gn_cta -%}
-  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta rel="sponsored noopener">
-    <span>{{ cta_label }}</span>
-    <img src="{{ arrow_src }}" alt="" width="20" height="20" aria-hidden="true">
+{%- capture gn_cta_1 -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="1" rel="sponsored noopener">
+    <span>Check ARC ONE Availability &amp; Current Pricing →</span>
   </a>
   {{ gn_trust }}
 {%- endcapture -%}
 
-{%- capture gn_cta_final -%}
-  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta rel="sponsored noopener">
-    <span>{{ cta_label_final }}</span>
-    <img src="{{ arrow_src }}" alt="" width="20" height="20" aria-hidden="true">
+{%- capture gn_cta_2 -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="2" rel="sponsored noopener">
+    <span>Claim Your $15 Reader Discount on ARC ONE →</span>
   </a>
   {{ gn_trust }}
+  <p class="gn-cta-micro">In Stock: Ships in 24 Hours • 30-Day Money-Back Guarantee • One-Time Order (Not a Subscription)</p>
+{%- endcapture -%}
+
+{%- capture gn_cta_3 -%}
+  <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="3" rel="sponsored noopener">
+    <span>Try The ARC ONE Risk-Free for 30 Days ($45.95) →</span>
+  </a>
+  {{ gn_trust }}
+  <p class="gn-cta-micro">In Stock: Ships in 24 Hours • 30-Day Money-Back Guarantee • One-Time Order (Not a Subscription)</p>
 {%- endcapture -%}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,9 +170,9 @@
     border-radius: 3px;
     padding: 2px 5px;
     font-family: var(--f-ui);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 9px;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.72px;
     color: #9a9a95;
     text-transform: uppercase;
     white-space: nowrap;
@@ -180,10 +187,10 @@
     padding: 18px 0 6px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
   .gn-adv .gn-block--tight { padding-top: 2px; padding-bottom: 6px; }
-  .gn-adv .gn-block--head { padding-top: 14px; padding-bottom: 10px; gap: 12px; }
+  .gn-adv .gn-block--head { padding-top: 14px; padding-bottom: 12px; gap: 14px; }
 
   .gn-adv .gn-kicker {
     font-family: var(--f-ui);
@@ -219,8 +226,8 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    flex-shrink: 0;
     object-fit: cover;
+    flex-shrink: 0;
   }
   .gn-adv .gn-byline p {
     margin: 0;
@@ -492,31 +499,120 @@
   }
   .gn-adv .gn-cta:hover { background: #163224; transform: translateY(-1px); color: #fff; }
   .gn-adv .gn-cta img { width: 20px; height: 20px; }
-
+  .gn-adv .gn-cta {
+    height: auto;
+    min-height: 56px;
+    padding: 12px 16px;
+    text-align: center;
+    line-height: 1.3;
+  }
   .gn-adv .gn-trust {
     list-style: none;
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px 16px;
+    align-items: center;
+    gap: 6px 14px;
+    font-family: var(--f-ui);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--muted);
   }
-  .gn-adv .gn-trust li {
+  .gn-adv .gn-trust__i {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--f-ui);
-    font-weight: 600;
-    font-size: 12px;
-    line-height: 1.2;
-    color: var(--muted2);
+    gap: 5px;
+    margin: 0;
+    padding: 0;
   }
-  .gn-adv .gn-trust svg {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    color: var(--green-soft);
+  .gn-adv .gn-trust__i svg { flex-shrink: 0; color: var(--green-soft); }
+  .gn-adv .gn-cta-micro {
+    margin: 8px 0 0;
+    text-align: center;
+    font-family: var(--f-ui);
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .gn-adv .gn-cta { max-width: 100%; }
+    .gn-adv .gn-cta-micro { max-width: 100%; }
+  }
+
+  .gn-adv .gn-mast__text {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.88px;
+    color: var(--muted);
+    text-transform: uppercase;
+    cursor: default;
+    user-select: none;
+  }
+
+  .gn-adv .gn-sticky { display: none; }
+  @media (max-width: 899px) {
+    .gn-adv .gn-sticky {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9999;
+      height: 64px;
+      padding: 0 14px calc(0px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.10);
+      transform: translateY(110%);
+      transition: transform .25s ease;
+      will-change: transform;
+    }
+    .gn-adv .gn-sticky.is-visible { transform: translateY(0); }
+    .gn-adv .gn-sticky__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .gn-adv .gn-sticky__t {
+      font-family: var(--f-ui);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .gn-adv .gn-sticky__s {
+      font-family: var(--f-ui);
+      font-weight: 500;
+      font-size: 11px;
+      line-height: 14px;
+      color: var(--green-soft);
+      white-space: nowrap;
+    }
+    .gn-adv .gn-sticky__btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 16px;
+      background: var(--green);
+      border-radius: 8px;
+      color: #fff;
+      font-family: var(--f-ui);
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .gn-adv .gn-sticky__btn:hover { color: #fff; }
+    .gn-adv { padding-bottom: 64px; }
   }
 
   .gn-adv .gn-offer {
@@ -694,8 +790,7 @@
 <div class="gn-adv" data-gn-adv>
   <header class="gn-mast">
     <div class="gn-mast__in">
-      <span class="gn-mast__logo">golfing tips.</span>
-      <span class="gn-mast__tag">Advertorial</span>
+      <p class="gn-mast__text">GOLF PRACTICE &amp; SWING REVIEW | Sponsored Content</p>
     </div>
   </header>
 
@@ -752,7 +847,7 @@
     <div class="gn-block">
       <h2 class="gn-h2">Then I Heard It</h2>
       <p class="gn-p">The first time I swung a trainer that clicks when you release, I realized I was lifting my head too soon.</p>
-      <p class="gn-p">That gave me two things to work on: keep my head down, and don’t release too early.</p>
+      <p class="gn-p">The first time I swung it, the click happened way back by my right hip. I was dumping my wrist angle before my hands even dropped below my chest. That single sound showed me in two seconds what 12 hours of lessons never made stick: my clubhead was moving at top speed three feet before the ball, leaving nothing left for impact.</p>
     </div>
 
     <div class="gn-block">
@@ -812,6 +907,7 @@
         <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>Stainless steel shaft</strong> resin head, rubber grip</p></div>
         <div class="gn-check"><span class="gn-check__m">✓</span><p class="gn-check__t"><strong>No ball, net or app needed</strong></p></div>
       </div>
+      {{ gn_cta_1 }}
     </div>
 
     <div class="gn-block">
@@ -859,26 +955,25 @@
         <cite>J.K., HCP 9, Verified buyer</cite>
       </article>
       <p class="gn-note">Excerpts from individual verified reviews.</p>
-      {{ gn_cta }}
+      {{ gn_cta_2 }}
     </div>
   </section>
 
   <div class="gn-col">
     <div class="gn-block">
       <div class="gn-offer">
-        <p class="gn-offer__sale">Sale Ends Soon</p>
-        <p class="gn-offer__h">⚠️ Don’t Sit On This One: Stock is Limited, Check Availability Now</p>
-        <p class="gn-offer__p">The sale is for a limited time and warehouse stock is limited. Orders confirmed today ship within 24 hours.</p>
+        <p class="gn-offer__sale">Limited Allocation</p>
+        <p class="gn-offer__h">Seasonal Practice Batch: Limited Warehouse Allocation</p>
+        <p class="gn-offer__p">Due to high seasonal demand from golfers preparing for spring, warehouse stock is dispatched on a strict first-come, first-served basis. Orders confirmed today ship within 24 hours.</p>
         <div class="gn-prices">
           <p class="was">Regular price: <s>$60.95</s></p>
-          <p class="sale">Sale price: $45.95</p>
+          <p class="sale">Single unit: $45.95 (+ standard shipping)</p>
           <p class="save">You save: $15.00</p>
           <div class="gn-bundles">
-            <p>Buy 2: <strong>$76.90</strong>  <s>$121.90</s>  <strong style="color:#b8232a">Save $45.00</strong></p>
-            <p>Buy 3: <strong>$107.85</strong>  <s>$182.85</s>  <strong style="color:#b8232a">Save $75.00</strong></p>
+            <p><strong>2 for $76.90 - Save $45.00 + FREE US Shipping (Most Popular)</strong></p>
           </div>
         </div>
-        <p class="gn-offer__p">Buying for you and a golf buddy? <strong>2 for $76.90</strong> (was <s>$121.90</s>), and that order ships free!</p>
+        <p class="gn-offer__p">Keep one in your golf bag for pre-round warmups and one in the garage for daily 5-minute practice, or split the bundle with your playing partner.</p>
       </div>
     </div>
 
@@ -887,7 +982,7 @@
       <p class="gn-p"><strong>Close this page.</strong> Keep swinging and guessing. Book another hour, buy another club, and show up in spring still not knowing where you let go. Then reach for your wallet when the bets come due.</p>
       <p class="gn-p"><strong>Or find out.</strong> Spend $45.95, take it to the garage and listen. If it doesn’t help your practice, you have 30-day returns.</p>
       <p class="gn-p" style="font-style:italic;">I spent $1,400 before I heard that click. You don’t have to spend that to hear yours.</p>
-      {{ gn_cta }}
+      {{ gn_cta_3 }}
     </div>
 
     <div class="gn-block" style="padding-bottom:32px;">
@@ -897,18 +992,25 @@
         </div>
         <div class="gn-card__body">
           <p class="gn-card__h">ARC ONE Swing Trainer: Sale On Now</p>
-          <p class="gn-card__price"><s class="strike">$60.95</s>  $45.95  <span class="save">SAVE $15.00</span></p>
+          <p class="gn-card__price"><s class="strike">$60.95</s>  $45.95 (+ standard shipping)  <span class="save">SAVE $15.00</span></p>
           <div class="gn-bundles" style="font-size:14px;line-height:21px;">
-            <p>Buy 2: <strong>$76.90</strong>  <s>$121.90</s>  <strong style="color:#b8232a">Save $45.00</strong></p>
-            <p>Buy 3: <strong>$107.85</strong>  <s>$182.85</s>  <strong style="color:#b8232a">Save $75.00</strong></p>
+            <p><strong>2 for $76.90 - Save $45.00 + FREE US Shipping (Most Popular)</strong></p>
           </div>
           <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">30-day returns</p></div>
-          <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">Free shipping on orders over $50</p></div>
-          <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">Limited-time offer, limited stock</p></div>
-          {{ gn_cta_final }}
+          <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">FREE US shipping on the 2-unit bundle</p></div>
+          <div class="gn-perk"><span class="gn-perk__m">✔</span><p class="gn-perk__t">Limited warehouse allocation, ships within 24 hours</p></div>
+          {{ gn_cta_3 }}
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="gn-sticky" data-gn-sticky aria-hidden="true">
+    <div class="gn-sticky__txt">
+      <span class="gn-sticky__t">ARC ONE: $15 Reader Discount</span>
+      <span class="gn-sticky__s">30-Day Risk-Free Trial • In Stock</span>
+    </div>
+    <a class="gn-sticky__btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener" tabindex="-1">Check Stock →</a>
   </div>
 
   <footer class="gn-foot">
@@ -974,12 +1076,44 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
     });
   })();
+
+  (function(){
+    var bar = document.querySelector('[data-gn-sticky]');
+    if (!bar) return;
+    var mq = window.matchMedia('(max-width: 899px)');
+    var link = bar.querySelector('a');
+    var lastY = window.pageYOffset || 0;
+    var ticking = false;
+    function setVisible(v){
+      bar.classList.toggle('is-visible', v);
+      bar.setAttribute('aria-hidden', v ? 'false' : 'true');
+      if (link) link.tabIndex = v ? 0 : -1;
+    }
+    function update(){
+      ticking = false;
+      if (!mq.matches) { setVisible(false); return; }
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      var maxScroll = docH - window.innerHeight;
+      var pastHalf = maxScroll > 0 && (y / maxScroll) >= 0.5;
+      var goingDown = y > lastY;
+      var goingUp = y < lastY;
+      if (!pastHalf) setVisible(false);
+      else if (goingDown) setVisible(true);
+      else if (goingUp) setVisible(false);
+      lastY = y;
+    }
+    window.addEventListener('scroll', function(){
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+  })();
 </script>
 
 {% schema %}
 {
   "name": "GN Tips Advertorial",
-  "class": "section-gn-tips-advertorial",
+  "class": "section-gn-tips-advertorial-opt",
   "tag": "section",
   "settings": [
     { "type": "header", "content": "Offer link & CTAs" },
