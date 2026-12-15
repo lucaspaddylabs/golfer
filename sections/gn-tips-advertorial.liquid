@@ -9,7 +9,7 @@
   assign cta_label = section.settings.cta_label | default: 'Get the ARC ONE'
   assign cta_label_final = section.settings.cta_label_final | default: 'GET THE ARC ONE'
   assign arrow_src = 'gn-ed-arrow-right.svg' | asset_url
-  assign author_src = 'gn-ed-author.svg' | asset_url
+  assign author_src = 'gn-ed-author-mark-reynolds.jpg' | asset_url
   assign dot_warn = 'gn-ed-dot-warn.svg' | asset_url
   assign dot_ok = 'gn-ed-dot-ok.svg' | asset_url
 
@@ -48,11 +48,29 @@
   assign video_src = section.settings.demo_video_url
 -%}
 
+{%- capture gn_trust -%}
+  <ul class="gn-trust" aria-label="Order benefits">
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5V18l-8 4-8-4V8.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 12v10M12 12 4 8.5M12 12l8-3.5" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>In Stock</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v10H3V7Zm11 3h4.2L21 13.2V17h-7v-7Z" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>Fast Shipping</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6.2v5.3c0 4.2 2.9 7.9 7 8.9 4.1-1 7-4.7 7-8.9V6.2L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9.2 12.1 1.9 1.9 3.8-3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>30-Day Guarantee</span>
+    </li>
+  </ul>
+{%- endcapture -%}
+
 {%- capture gn_cta -%}
   <a class="gn-cta" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta rel="sponsored noopener">
     <span>{{ cta_label }}</span>
     <img src="{{ arrow_src }}" alt="" width="20" height="20" aria-hidden="true">
   </a>
+  {{ gn_trust }}
 {%- endcapture -%}
 
 {%- capture gn_cta_final -%}
@@ -60,6 +78,7 @@
     <span>{{ cta_label_final }}</span>
     <img src="{{ arrow_src }}" alt="" width="20" height="20" aria-hidden="true">
   </a>
+  {{ gn_trust }}
 {%- endcapture -%}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +143,7 @@
   .gn-adv .gn-mast__in {
     max-width: calc(var(--col) + var(--pad) * 2);
     margin: 0 auto;
-    padding: 16px var(--pad);
+    padding: 10px var(--pad);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -140,14 +159,14 @@
     white-space: nowrap;
   }
   .gn-adv .gn-mast__tag {
-    border: 1px solid #8a8a85;
+    border: 1px solid #c4c4bf;
     border-radius: 3px;
-    padding: 3px 6px;
+    padding: 2px 5px;
     font-family: var(--f-ui);
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.88px;
-    color: var(--muted);
+    font-weight: 600;
+    font-size: 9px;
+    letter-spacing: 0.6px;
+    color: #9a9a95;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -158,13 +177,13 @@
     padding: 0 var(--pad);
   }
   .gn-adv .gn-block {
-    padding: 28px 0 8px;
+    padding: 18px 0 6px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
   }
-  .gn-adv .gn-block--tight { padding-top: 4px; padding-bottom: 8px; }
-  .gn-adv .gn-block--head { padding-top: 20px; padding-bottom: 16px; gap: 16px; }
+  .gn-adv .gn-block--tight { padding-top: 2px; padding-bottom: 6px; }
+  .gn-adv .gn-block--head { padding-top: 14px; padding-bottom: 10px; gap: 12px; }
 
   .gn-adv .gn-kicker {
     font-family: var(--f-ui);
@@ -201,6 +220,7 @@
     height: 36px;
     border-radius: 50%;
     flex-shrink: 0;
+    object-fit: cover;
   }
   .gn-adv .gn-byline p {
     margin: 0;
@@ -473,14 +493,40 @@
   .gn-adv .gn-cta:hover { background: #163224; transform: translateY(-1px); color: #fff; }
   .gn-adv .gn-cta img { width: 20px; height: 20px; }
 
+  .gn-adv .gn-trust {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+  }
+  .gn-adv .gn-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--f-ui);
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--muted2);
+  }
+  .gn-adv .gn-trust svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    color: var(--green-soft);
+  }
+
   .gn-adv .gn-offer {
     background: var(--offer-bg);
     border: 1px solid var(--offer-border);
     border-radius: 8px;
-    padding: 18px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .gn-adv .gn-offer__sale {
     margin: 0;
@@ -620,8 +666,8 @@
       max-width: var(--col);
       padding-left: 0;
       padding-right: 0;
-      padding-top: 22px;
-      padding-bottom: 22px;
+      padding-top: 14px;
+      padding-bottom: 14px;
     }
     .gn-adv .gn-mast__logo { font-size: 30px; }
     .gn-adv .gn-col {
@@ -629,7 +675,7 @@
       padding-left: 0;
       padding-right: 0;
     }
-    .gn-adv .gn-block--head { padding-top: 36px; }
+    .gn-adv .gn-block--head { padding-top: 24px; }
     .gn-adv .gn-h1 {
       font-size: 42px;
       line-height: 1.05;
@@ -659,7 +705,7 @@
       <h1 class="gn-h1">I Wasted $1,400 On Golf Lessons Before One Click Showed Me What I Was Doing (Check Your Release Right Now)</h1>
       <p class="gn-deck">12 hours of lessons, and I was still losing bets to my friends.</p>
       <div class="gn-byline">
-        <img src="{{ author_src }}" alt="" width="36" height="36" aria-hidden="true">
+        <img src="{{ author_src }}" alt="Mark Reynolds" width="36" height="36">
         <p>By Mark Reynolds, speaking to GolferNow · December 2026 · 4-minute read</p>
       </div>
       <div class="gn-hero">
@@ -820,10 +866,9 @@
   <div class="gn-col">
     <div class="gn-block">
       <div class="gn-offer">
-        <p class="gn-offer__sale">Christmas Sale</p>
-        <p class="gn-offer__h">⚠️ Don’t Sit On This One: Christmas Cutoff Is December 15</p>
-        <p class="gn-offer__b">Order by Tuesday, December 15 for Christmas delivery.</p>
-        <p class="gn-offer__p">The sale is for a limited time and stock is limited. Miss the date and it may not be under the tree.</p>
+        <p class="gn-offer__sale">Sale Ends Soon</p>
+        <p class="gn-offer__h">⚠️ Don’t Sit On This One: Stock is Limited, Check Availability Now</p>
+        <p class="gn-offer__p">The sale is for a limited time and warehouse stock is limited. Orders confirmed today ship within 24 hours.</p>
         <div class="gn-prices">
           <p class="was">Regular price: <s>$60.95</s></p>
           <p class="sale">Sale price: $45.95</p>
