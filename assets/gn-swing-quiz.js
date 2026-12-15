@@ -21,7 +21,7 @@
   root.classList.add('gn-quiz');
 
   var CFG = window.GN_QUIZ || {};
-  var TOTAL_STEPS = 12;
+  var TOTAL_STEPS = 11;
   var STORE_KEY = 'gnSwingQuiz:v1';
   var LOADING_MS = 3500;
   var HOME_INSIGHT_FALLBACK = 'https://cdn.shopify.com/s/files/1/0986/1755/7338/files/sb-acc1f78db9e4-70bbbf653136-32a2239e-pause-home.jpg';
@@ -213,19 +213,7 @@
     },
     { id: 'pause2', type: 'insight', variant: 'home' },
     {
-      id: 'age', type: 'single', step: 11, topic: 'ABOUT YOU',
-      title: 'What is your age?', helper: 'Select one.',
-      options: [
-        { id: 'o1', label: '70 or older' },
-        { id: 'o2', label: '60 to 69' },
-        { id: 'o3', label: '50 to 59' },
-        { id: 'o4', label: '40 to 49' },
-        { id: 'o5', label: '30 to 39' },
-        { id: 'o6', label: 'Under 30' }
-      ]
-    },
-    {
-      id: 'score', type: 'score', step: 12, topic: 'YOUR SCORE',
+      id: 'score', type: 'score', step: 11, topic: 'YOUR SCORE',
       title: 'Enter your current average score and your target score:',
       helper: 'We use these scores to customize your personal swing release diagnostic.'
     },
@@ -251,7 +239,7 @@
 
   var BUNDLES = (Array.isArray(CFG.bundles) && CFG.bundles.length ? CFG.bundles : [
     { id: 'arc', title: 'ARC ONE', sub: 'Release timing', items: ['arc'], thumbs: ['thumb1.png'] },
-    { id: 'arc-line', title: 'ARC + LINE', sub: 'Swing + putting', items: ['arc', 'line'], thumbs: ['thumb1.png', 'thumb2.png'], flag: 'BEST FOR YOUR GOALS', recommended: true },
+    { id: 'arc-line', title: 'ARC + LINE System', sub: 'Release Timing + Path Alignment', items: ['arc', 'line'], thumbs: ['thumb1.png', 'thumb2.png'], flag: 'MOST POPULAR FIX', recommended: true },
     { id: 'system', title: 'Swing System', sub: 'LINK + ARC + LINE', items: ['link', 'arc', 'line'], thumbs: ['thumb1.png', 'thumb2.png'] }
   ]).map(function (b) {
     var sum = 0, compare = 0;
@@ -328,7 +316,9 @@
     var missOpt = miss ? option('miss', miss) : null;
     var fr = option('frustr', picks('frustr')[0]);
     var cur = num(state.current), goal = num(state.goal);
-    var cut = isFinite(cur) && isFinite(goal) ? Math.max(0, Math.round(cur - goal)) : 0;
+    var calculatedCut = isFinite(cur) && isFinite(goal) ? Math.round(cur - goal) : 0;
+    var fallbackCut = signs >= 2 ? 4 : 3;
+    var cut = calculatedCut >= 2 ? calculatedCut : fallbackCut;
     var left = state.hand === 'left';
     var missLine = {
       o1: 'the miss goes ' + (left ? 'left' : 'right'),
@@ -491,8 +481,8 @@
               '<button type="button" class="gn-quiz__btn" data-action="hand" data-hand="right" data-key="hand-right">Right-handed</button>' +
               '<button type="button" class="gn-quiz__btn gn-quiz__btn--secondary" data-action="hand" data-hand="left" data-key="hand-left">Left-handed</button>' +
             '</div>' +
-            '<p class="gn-quiz__hand-note gn-quiz__hand-note--mobile">Takes 60 seconds \u00b7 No email needed to start</p>' +
-            '<p class="gn-quiz__proof gn-quiz__proof--desktop">' + proof + '<span>4.8 \u00b7 10,000+ golfers train with ARC ONE \u00b7 Takes 60 seconds \u00b7 No email needed to start</span></p>' +
+            '<p class="gn-quiz__hand-note gn-quiz__hand-note--mobile">Takes 60 seconds \u00b7 Instant On-Screen Diagnostic</p>' +
+            '<p class="gn-quiz__proof gn-quiz__proof--desktop">' + proof + '<span>4.8 Rating \u00b7 10,000+ Profiles Completed \u00b7 Takes 60 seconds \u00b7 Instant On-Screen Diagnostic</span></p>' +
           '</div>' +
         '</div>' +
       '</main>' + footer());
@@ -673,17 +663,17 @@
           '<span class="gn-quiz__preview-pill">\ud83d\udd12 Unlock your full profile</span>' +
         '</div>' +
         '<div class="gn-quiz__email-copy">' +
-          '<h1 class="gn-quiz__email-title" data-autofocus tabindex="-1">Your swing profile is ready.</h1>' +
-          '<p class="gn-quiz__lead">Where should we send it? You\u2019ll get your release profile and your 14-day drill plan.</p>' +
+          '<h1 class="gn-quiz__email-title" data-autofocus tabindex="-1">Where should we send your 14-Day Drill Plan?</h1>' +
+          '<p class="gn-quiz__lead">Your swing diagnostic is complete below. Enter your email to receive your printable daily practice routine and swing guide.</p>' +
         '</div>' +
         '<form class="gn-quiz__email-form" data-email-form novalidate>' +
           '<label class="gn-quiz__field" for="gnq-email"><span class="gn-quiz__field-label">Email address</span>' +
             '<input class="gn-quiz__input gn-quiz__input--email" id="gnq-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(state.email) + '" required>' +
           '</label>' +
           '<p class="gn-quiz__error" data-email-error role="alert" hidden>Please enter a valid email address.</p>' +
-          '<button type="submit" class="gn-quiz__btn gn-quiz__btn--primary"><span>View My Swing Profile</span>' + img('arrow-right.svg', 18, 18, 'gn-quiz__btn-icon') + '</button>' +
+          '<button type="submit" class="gn-quiz__btn gn-quiz__btn--primary"><span>Send My Free 14-Day Plan &amp; View Results</span>' + img('arrow-right.svg', 18, 18, 'gn-quiz__btn-icon') + '</button>' +
         '</form>' +
-        '<button type="button" class="gn-quiz__skip" data-action="skip-email">Skip \u2014 show my results without email</button>' +
+        '<button type="button" class="gn-quiz__skip" data-action="skip-email">Skip guide, view results on screen</button>' +
         '<p class="gn-quiz__fine">No spam. Unsubscribe anytime. See our <a href="' + esc(L.privacy) + '">Privacy Policy</a>.</p>' +
       '</main>');
   };
@@ -705,10 +695,15 @@
   }
 
   function deliveryNote() {
-    if (CFG.deliveryCutoff === false) return '';
+    var evergreen = CFG.deliveryText || 'Order today for same-day dispatch \u00b7 Free US shipping on bundles';
+    if (CFG.deliveryCutoff === false) {
+      return '<p class="gn-quiz__delivery"><span aria-hidden="true">\ud83d\ude9a</span>' + esc(evergreen) + '</p>';
+    }
     var now = new Date();
-    var cutoff = CFG.deliveryCutoff ? new Date(CFG.deliveryCutoff + 'T23:59:59') : new Date(now.getFullYear(), 11, 15, 23, 59, 59);
-    if (isNaN(cutoff) || now > cutoff) return '';
+    var cutoff = CFG.deliveryCutoff ? new Date(CFG.deliveryCutoff + 'T23:59:59') : null;
+    if (!cutoff || isNaN(cutoff) || now > cutoff) {
+      return '<p class="gn-quiz__delivery"><span aria-hidden="true">\ud83d\ude9a</span>' + esc(evergreen) + '</p>';
+    }
     var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var text = CFG.deliveryText || 'Order by ' + days[cutoff.getDay()] + ' ' + cutoff.getDate() + ' ' + months[cutoff.getMonth()] + ' for Christmas delivery';
@@ -785,7 +780,13 @@
               tick('Half swings indoors, no ball needed \u2014 ' + p.fit) +
               tick('Five minutes a day is all your 14-day plan asks for') +
             '</ul>' +
+            '<div class="gn-quiz__anchor-box" style="background:#f4f7f5;border-left:3px solid #1D3D2A;padding:12px;margin:16px 0;border-radius:4px;font-size:13px;color:#222;line-height:1.45;">' +
+              '<strong>Why golfers choose ARC ONE:</strong> A single 45-minute lesson costs $125+. A box of balls hit out of bounds costs $55. ARC ONE gives you instant sound feedback on thousands of living room swings for less than one lesson.' +
+            '</div>' +
             '<div class="gn-quiz__setup-label"><span>CHOOSE YOUR SETUP</span><span>' + esc(CFG.bundleNote || 'Bundles ship free') + '</span></div>' +
+            '<p class="gn-quiz__bundle-explainer" style="font-size:13px;color:#555;margin:8px 0 16px;line-height:1.4;">' +
+              '<strong>Why combine ARC + LINE?</strong> ARC ONE fixes your wrist release point by sound. LINE trains your clubface to stay square at impact so added distance flies straight.' +
+            '</p>' +
             '<div class="gn-quiz__bundles" role="radiogroup" aria-label="Choose your setup">' +
               bundles.map(function (x) { return bundleRow(x, x.id === b.id); }).join('') +
             '</div>' +
@@ -883,18 +884,19 @@
         bar.hidden = !show;
         root.classList.toggle('gn-quiz--sticky-atc', show);
       }
+      var triggerEl = root.querySelector('.gn-quiz__profile') || main;
       stickyObserver = new IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
           var e = entries[i];
-          if (e.target === main) {
+          if (e.target === triggerEl) {
             mainPast = !e.isIntersecting && e.boundingClientRect.top < 0;
           } else if (e.target === reviews) {
             reviewsInView = e.isIntersecting || e.boundingClientRect.top < window.innerHeight;
           }
         }
         syncSticky();
-      }, { rootMargin: '0px 0px -20% 0px' });
-      stickyObserver.observe(main);
+      }, { rootMargin: '0px 0px -10% 0px' });
+      stickyObserver.observe(triggerEl);
       if (reviews) stickyObserver.observe(reviews);
       if (desktop()) {
         bar.hidden = true;

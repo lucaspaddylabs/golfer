@@ -131,8 +131,8 @@
       refund: {{ section.settings.refund_url | default: '/policies/refund-policy' | json }},
       shipping: {{ section.settings.shipping_url | default: '/policies/shipping-policy' | json }}
     },
-    deliveryCutoff: {{ section.settings.delivery_cutoff | json }},
-    deliveryText: {{ section.settings.delivery_text | json }},
+    deliveryCutoff: false,
+    deliveryText: {% if section.settings.delivery_text contains 'Christmas' or section.settings.delivery_text contains 'Dec' or section.settings.delivery_text == blank %}{{ 'Order today for same-day dispatch · Free US shipping on bundles' | json }}{% else %}{{ section.settings.delivery_text | json }}{% endif %},
     emailEndpoint: {{ section.settings.email_endpoint | json }},
     klaviyo: {
       company: {{ section.settings.klaviyo_company_id | default: shop.metafields.klaviyo.company_id.value | default: 'YbQisa' | json }},
@@ -213,14 +213,15 @@
     {
       "type": "text",
       "id": "delivery_cutoff",
-      "label": "Delivery cutoff (YYYY-MM-DD)",
-      "default": "2026-12-15"
+      "label": "Delivery cutoff (YYYY-MM-DD or blank/false)",
+      "default": "false",
+      "info": "Set to false or leave blank to show evergreen delivery text with no Christmas deadline."
     },
     {
       "type": "text",
       "id": "delivery_text",
       "label": "Delivery banner text",
-      "default": "Order by Tue 15 Dec for Christmas delivery"
+      "default": "Order today for same-day dispatch · Free US shipping on bundles"
     },
     {
       "type": "text",
