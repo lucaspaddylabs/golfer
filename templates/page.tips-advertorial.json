@@ -11,7 +11,23 @@
   "sections": {
     "main": {
       "type": "gn-tips-advertorial",
-      "settings": {}
+      "settings": {
+        "cta_url": "https://clicks.metricszoom.com/click?pid=51&offer_id=381",
+        "cta_label": "Get the ARC ONE",
+        "cta_label_final": "GET THE ARC ONE",
+        "hero_image": "shopify://shop_images/01-lesson-cost.png",
+        "hero_image_url": "",
+        "hero_alt": "Golfer practicing on the range with a coach",
+        "product_image": "shopify://shop_images/03-last-three-balls.png",
+        "product_image_url": "",
+        "product_alt": "Hands holding the ARC ONE swing trainer",
+        "card_image": "shopify://shop_images/02-settling-up.png",
+        "card_image_url": "",
+        "card_alt": "ARC ONE Swing Trainer",
+        "demo_poster": "shopify://shop_images/02-settling-up.png",
+        "demo_poster_url": "",
+        "demo_video_url": ""
+      }
     }
   },
   "order": [
