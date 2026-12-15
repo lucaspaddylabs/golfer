@@ -474,7 +474,7 @@
             tick('Know what it costs you in strokes') +
             tick('Get a plan you can run in your living room') +
           '</ul>' +
-          '<p class="gn-quiz__proof gn-quiz__proof--mobile">' + proof + '<span>4.8 \u00b7 10,000+ golfers train with ARC ONE</span></p>' +
+          '<p class="gn-quiz__proof gn-quiz__proof--mobile">' + proof + '<span>4.8 Rating \u00b7 10,000+ Profiles Completed \u00b7 Takes 60s</span></p>' +
           '<div class="gn-quiz__hand">' +
             '<h2 class="gn-quiz__hand-title" id="gnq-hand">Which hand do you swing with?</h2>' +
             '<div class="gn-quiz__hand-buttons" role="group" aria-labelledby="gnq-hand">' +
