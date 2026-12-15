@@ -8,9 +8,10 @@
   and no call is made. No redirect: Shopify traffic from Google ads must land
   on the store directly.
 
-  pid (from ?aid= or ?pid=) and offer_id come from the landing URL, falling back
-  to the first-touch params paysight-checkout stored. Without both, nothing is
-  called.
+  pid (from ?aid= or ?pid=) and offer_id come from this page's URL, else the
+  last landing URL that had them (gn_affise_landing, localStorage, 30 days),
+  else the first-touch params paysight-checkout stored. Without both, nothing
+  is called.
 
   The clickid is written to ps_click_id in the same format
   paysight-checkout.liquid uses (localStorage and cookie), so PS.getClickId(),
@@ -23,6 +24,7 @@
     var ENDPOINT = 'https://api.reforgeonline.com/api/affise/click';
     var CLICK_ID_KEY = 'ps_click_id';
     var ATTEMPT_KEY = 'gn_affise_selfclick';
+    var LANDING_KEY = 'gn_affise_landing';
     var PSSID_KEY = 'ps_visitor_id';
     var DEFAULT_TTL_MS = 30 * 24 * 60 * 60 * 1000;
     var TIMEOUT_MS = 8000;
@@ -50,10 +52,36 @@
       return /^\d{1,12}$/.test(value) ? value : '';
     }
 
-    // The landing URL when it names an offer, else the first-touch params.
+    function readLanding() {
+      try {
+        var record = JSON.parse(readStorage(window.localStorage, LANDING_KEY) || 'null');
+        if (record && typeof record.params === 'string' && record.expiresAt > Date.now()) {
+          return new URLSearchParams(record.params);
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // Saved at parse time, before any script rewrites the URL, and refreshed
+    // by every later landing that names an offer (the newest ad click wins).
+    // paysight's first-touch record is never replaced once set, so a visitor
+    // with an older visit would otherwise lose this landing's offer.
+    function rememberLanding() {
+      var current = new URLSearchParams(window.location.search || '');
+      if (!numericParam(current, 'offer_id')) return;
+      writeStorage(window.localStorage, LANDING_KEY, JSON.stringify({
+        params: current.toString(),
+        expiresAt: Date.now() + DEFAULT_TTL_MS
+      }));
+    }
+
+    // This page's URL when it names an offer, else the last landing that did,
+    // else paysight's first-touch params.
     function attributionParams() {
       var current = new URLSearchParams(window.location.search || '');
       if (numericParam(current, 'offer_id')) return current;
+      var landing = readLanding();
+      if (landing && numericParam(landing, 'offer_id')) return landing;
       try {
         return new URLSearchParams(window.PS.getLandingDetail() || '');
       } catch (e) {
@@ -129,6 +157,8 @@
         .catch(function () {})
         .then(function () { if (timer) clearTimeout(timer); });
     }
+
+    rememberLanding();
 
     // paysight-checkout runs init on DOMContentLoaded and registered first, so
     // the visitor id and first-touch params exist by the time this runs.
