@@ -555,7 +555,7 @@
   .gn-tips .gn-foot { background: var(--gn-cream); border-top: 1px solid var(--gn-border); padding: 28px 0 40px; }
   .gn-tips .gn-foot__in { max-width: calc(var(--gn-col) + var(--gn-pad) * 2); margin: 0 auto; padding: 0 var(--gn-pad); font-family: var(--f-ui); font-size: 12px; line-height: 1.6; color: var(--gn-muted); }
 
-  /* ===== Desktop ===== */
+  @media (max-width: 899px) { .gn-tips .gn-masthead__logo { white-space: nowrap; flex-shrink: 0; font-size: clamp(16px, 4.8vw, 24px); } .gn-tips .gn-masthead__tag { font-size: clamp(6.5px, 2vw, 9px); letter-spacing: 0.3px; } } /* ===== Desktop ===== */
   @media (min-width: 900px) {
     .gn-tips { font-size: 19px; }
     .gn-tips .gn-masthead__in { padding-top: 12px; padding-bottom: 12px; }
