@@ -886,12 +886,12 @@
   </footer>
 
   {%- comment -%} Mobile sticky CTA: appears after ~40% scroll, hides on scroll up. {%- endcomment -%}
-  <div class="gn-sticky" data-gn-sticky aria-hidden="true">
+  <div class="gn-sticky is-visible" data-gn-sticky aria-hidden="false">
     <div class="gn-sticky__txt">
       <div class="gn-sticky__t">#1 Rated: ARC ONE ($15 Off)</div>
       <div class="gn-sticky__s">4.8 Stars (10,000+ Sold) • Limited Stock</div>
     </div>
-    <a class="gn-sticky__btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener" tabindex="-1">Check Stock →</a>
+    <a class="gn-sticky__btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener">Check Stock →</a>
   </div>
 </div>
 
@@ -903,7 +903,7 @@
     var link = bar.querySelector('a');
     var lastY = window.pageYOffset || 0;
     var ticking = false;
-    function setVisible(v){
+    function setVisible(v){ v = true; /* sticky CTA always visible */
       if (bar.classList.contains('is-visible') === v) return;
       bar.classList.toggle('is-visible', v);
       bar.setAttribute('aria-hidden', v ? 'false' : 'true');
