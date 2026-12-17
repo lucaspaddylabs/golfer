@@ -1026,12 +1026,12 @@
     </div>
   </div>
 
-  <div class="gn-sticky" data-gn-sticky aria-hidden="true">
+  <div class="gn-sticky is-visible" data-gn-sticky aria-hidden="false">
     <div class="gn-sticky__txt">
       <span class="gn-sticky__t">ARC ONE: $15 Reader Discount</span>
       <span class="gn-sticky__s">30-Day Risk-Free Trial • Limited Stock</span>
     </div>
-    <a class="gn-sticky__btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener" tabindex="-1">Check Stock →</a>
+    <a class="gn-sticky__btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener">Check Stock →</a>
   </div>
 
   <footer class="gn-foot">
@@ -1105,7 +1105,7 @@
     var link = bar.querySelector('a');
     var lastY = window.pageYOffset || 0;
     var ticking = false;
-    function setVisible(v){
+    function setVisible(v){ v = true; /* sticky CTA always visible */
       bar.classList.toggle('is-visible', v);
       bar.setAttribute('aria-hidden', v ? 'false' : 'true');
       if (link) link.tabIndex = v ? 0 : -1;
