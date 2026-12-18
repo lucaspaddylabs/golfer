@@ -102,8 +102,8 @@
         "msg_black_friday": {
           "type": "message",
           "settings": {
-            "badge": "Christmas Sale",
-            "text": "Save over $160 + FREE accessories — order by Tue 15 Dec for Christmas delivery",
+            "badge": "HOLIDAY SALE",
+            "text": "Save over $160 + FREE accessories",
             "link": "/pages/bundle-offer",
             "show_icon": false,
             "icon": "gift"
@@ -113,7 +113,7 @@
           "type": "message",
           "settings": {
             "badge": "",
-            "text": "Order by Tue 15 Dec for Christmas delivery",
+            "text": "Money back guarantee",
             "link": "",
             "show_icon": false,
             "icon": "gift"
@@ -138,9 +138,9 @@
       "name": "Gradient Marquee Bar",
       "settings": {
         "gradient_style": "custom",
-        "gradient_color_1": "#9b1b1b",
-        "gradient_color_2": "#b91c1c",
-        "gradient_color_3": "#dc2626",
+        "gradient_color_1": "#0f2418",
+        "gradient_color_2": "#1d3d2a",
+        "gradient_color_3": "#1d3d2a",
         "speed": 50,
         "direction": "left",
         "show_glow": false,
