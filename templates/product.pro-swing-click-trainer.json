@@ -30,7 +30,7 @@
           "type": "trust",
           "settings": {
             "icon": "globe",
-            "text": "Worldwide shipping"
+            "text": "Ships to US & Canada"
           }
         },
         "bundle_1": {
@@ -113,7 +113,7 @@
         "review_rating": "4.8",
         "review_sold_text": "10,000+ sold",
         "review_link": "#gn-v2-reviews",
-        "show_viewer_badge": true,
+        "show_viewer_badge": false,
         "viewer_min": 126,
         "viewer_max": 134,
         "viewer_interval": 9
@@ -293,7 +293,7 @@
         "panel_style": "before_after",
         "panel_eyebrow": "Time to fix your swing?",
         "panel_title": "Over 10,000 golfers took action and stopped guessing.",
-        "panel_copy": "They started hearing the difference. Try the ARC ONE risk-free for 30 days. If your consistency doesn't improve, send it back. No questions asked.",
+        "panel_copy": "They started hearing the difference. Every order is covered by our 30-day return policy: if ARC ONE isn't for you, send it back unused and in its original packaging for a full refund.",
         "panel_cta": "Get yours while the current sale is still live.",
         "before_badge": "Before",
         "after_badge": "After",
@@ -435,7 +435,7 @@
       "settings": {
         "heading": "Common questions",
         "cta_heading": "Want to try it?",
-        "cta_copy": "Try ARC ONE risk-free for 30 days. Get yours while the current sale is still live.",
+        "cta_copy": "30-day returns on unused items. Get yours while the current sale is still live.",
         "cta_button_text": "Add ARC ONE",
         "background_color": "#ffffff",
         "heading_color": "#182b20",
