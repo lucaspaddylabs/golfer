@@ -319,7 +319,7 @@
       {%- endfor -%}
     </div>
 
-    <div class="gn-footer__divider"></div>
+    {%- if section.settings.company_info != blank -%}<style>#shopify-section-{{ section.id }} .gn-footer__company{margin-top:40px;font-size:13px;line-height:1.6;opacity:.85}#shopify-section-{{ section.id }} .gn-footer__company p{margin:0}#shopify-section-{{ section.id }} .gn-footer__company a{color:inherit;text-decoration:underline}</style><div class="gn-footer__company">{{ section.settings.company_info }}</div>{%- endif -%}<div class="gn-footer__divider"></div>
 
     <div class="gn-footer__bottom">
       <p class="gn-footer__copyright">
@@ -377,7 +377,7 @@
     },
     {
       "type": "header",
-      "content": "Bottom bar"
+      "content": "Bottom bar" }, { "type": "richtext", "id": "company_info", "label": "Company details", "info": "Shown above the copyright line on every page."
     },
     {
       "type": "text",
