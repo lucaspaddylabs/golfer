@@ -109,7 +109,7 @@
   .gradient-marquee-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem;
     font-weight: 500;
     letter-spacing: 0.02em;
     line-height: 1.35;
@@ -131,11 +131,163 @@
     border-radius: 999px;
     background: #ffffff;
     color: #b91c1c;
-    font-size: 0.72em;
+    font-size: 1.05em;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.2;
+  }
+
+  /* Static mode (section setting static_text): one copy of the messages, no scrolling */
+  .gradient-marquee-bar.is-static .gradient-marquee-inner {
+    justify-content: center;
+  }
+
+  .gradient-marquee-bar.is-static .gradient-marquee-track {
+    animation: none;
+    width: auto;
+    max-width: 100%;
+    transform: none;
+  }
+
+  .gradient-marquee-bar.is-static .gradient-marquee-content {
+    padding: 0 1rem;
+    gap: 2rem;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .gradient-marquee-bar.is-static .gradient-marquee-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Countdown + static text: centre them together as one group */
+  .gradient-marquee-bar.has-timer.is-static {
+    justify-content: center;
+  }
+
+  .gradient-marquee-bar.has-timer.is-static .gradient-marquee-inner {
+    flex: 0 1 auto;
+  }
+
+  /* Fixed countdown panel (section setting countdown_end) */
+  .gradient-marquee-bar.has-timer {
+    display: flex;
+    align-items: center;
+  }
+
+  .gradient-marquee-bar.has-timer .gradient-marquee-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .gradient-marquee-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex: 0 0 auto;
+    padding: 0 1.2rem 0 1.4rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .gradient-marquee-timer[hidden] {
+    display: none;
+  }
+
+  .gradient-marquee-timer-label {
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .gm-tiles {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .gm-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .gm-tile {
+    min-width: 26px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gm-cap {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    line-height: 1;
+  }
+
+  .gm-sep {
+    font-size: 12px;
+    line-height: 22px;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 600px) {
+    .gradient-marquee-timer {
+      gap: 6px;
+      padding: 0 8px;
+    }
+
+    .gradient-marquee-bar.is-static .gradient-marquee-content {
+      padding: 0 8px;
+    }
+
+    .gradient-marquee-timer-label {
+      display: none;
+    }
+
+    .gradient-marquee-timer .gradient-marquee-badge {
+      font-size: 0.8em;
+      padding: 3px 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .gm-tile {
+      min-width: 20px;
+      font-size: 12px;
+      line-height: 16px;
+      padding: 1px 2px;
+    }
+
+    .gm-tiles {
+      gap: 1px;
+    }
+
+    .gm-sep {
+      font-size: 10px;
+      line-height: 18px;
+    }
+
+    .gm-cap {
+      font-size: 6px;
+      letter-spacing: 0.08em;
+    }
   }
 
   .gradient-marquee-icon {
@@ -253,7 +405,7 @@
 
 {%- if section.blocks.size > 0 -%}
 <div
-  class="gradient-marquee-bar gradient-{{ section.settings.gradient_style }} {% if section.settings.is_sticky %}is-sticky{% endif %} {% if section.settings.show_glow %}show-glow{% endif %} {% if section.settings.show_shimmer %}show-shimmer{% endif %} direction-{{ section.settings.direction }}"
+  class="gradient-marquee-bar gradient-{{ section.settings.gradient_style }} {% if section.settings.is_sticky %}is-sticky{% endif %} {% if section.settings.show_glow %}show-glow{% endif %} {% if section.settings.show_shimmer %}show-shimmer{% endif %} direction-{{ section.settings.direction }}{% if section.settings.countdown_end != blank %} has-timer{% endif %}{% if section.settings.static_text %} is-static{% endif %}"
   id="gradient-marquee-{{ section.id }}"
   style="
     color: {{ section.settings.text_color }};
@@ -265,10 +417,35 @@
     {% if section.settings.padding_y > 0 %}padding-top: {{ section.settings.padding_y }}px; padding-bottom: {{ section.settings.padding_y }}px;{% endif %}
   "
 >
+  {%- if section.settings.countdown_end != blank -%}
+    <div class="gradient-marquee-timer" data-gm-countdown="{{ section.settings.countdown_end | escape }}" role="timer" aria-label="{{ section.settings.countdown_title | escape }} {{ section.settings.countdown_label | escape }}" hidden>
+      {%- if section.settings.countdown_title != blank -%}
+        <span class="gradient-marquee-badge">{{ section.settings.countdown_title }}</span>
+      {%- endif -%}
+      {%- if section.settings.countdown_label != blank -%}
+        <span class="gradient-marquee-timer-label">{{ section.settings.countdown_label }}</span>
+      {%- endif -%}
+      <span class="gm-tiles">
+        <span class="gm-unit"><span class="gm-tile" data-gm-d>00</span><span class="gm-cap">Days</span></span>
+        <span class="gm-sep">:</span>
+        <span class="gm-unit"><span class="gm-tile" data-gm-h>00</span><span class="gm-cap">Hrs</span></span>
+        <span class="gm-sep">:</span>
+        <span class="gm-unit"><span class="gm-tile" data-gm-m>00</span><span class="gm-cap">Min</span></span>
+        <span class="gm-sep">:</span>
+        <span class="gm-unit"><span class="gm-tile" data-gm-s>00</span><span class="gm-cap">Sec</span></span>
+      </span>
+    </div>
+  {%- endif -%}
   <div class="gradient-marquee-inner">
     <div class="gradient-marquee-track" data-marquee-track>
       {%- comment -%} Two seed groups; JS clones until track always covers ≥2 viewports (seamless on ultrawide). {%- endcomment -%}
-      {%- for i in (1..2) -%}
+      {%- liquid
+        assign seed_count = 2
+        if section.settings.static_text
+          assign seed_count = 1
+        endif
+      -%}
+      {%- for i in (1..seed_count) -%}
         <div class="gradient-marquee-content" data-marquee-seed>
           {%- for block in section.blocks -%}
             {%- if block.settings.text != blank -%}
@@ -333,7 +510,10 @@
     var track = bar.querySelector('[data-marquee-track]');
     if (!track) return;
 
+    var isStatic = bar.classList.contains('is-static');
+
     function rebuild() {
+      if (isStatic) return;
       var seeds = Array.prototype.slice.call(track.querySelectorAll('[data-marquee-seed]'));
       if (!seeds.length) return;
 
@@ -369,6 +549,42 @@
       bar.style.setProperty('--marquee-speed', seconds + 's');
     }
 
+    // Fixed countdown panel (section setting countdown_end, ISO time with offset).
+    // Hidden until the first tick and again once the end time passes.
+    var timer = bar.querySelector('[data-gm-countdown]');
+    if (timer) {
+      var endAt = Date.parse(timer.getAttribute('data-gm-countdown'));
+      var parts = {
+        d: timer.querySelector('[data-gm-d]'),
+        h: timer.querySelector('[data-gm-h]'),
+        m: timer.querySelector('[data-gm-m]'),
+        s: timer.querySelector('[data-gm-s]')
+      };
+      var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+      var set = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };
+      var tick = function () {
+        var left = isNaN(endAt) ? 0 : Math.floor((endAt - Date.now()) / 1000);
+        if (left <= 0) {
+          timer.hidden = true;
+          bar.classList.remove('has-timer');
+          return false;
+        }
+        set(parts.d, pad(Math.floor(left / 86400)));
+        set(parts.h, pad(Math.floor(left % 86400 / 3600)));
+        set(parts.m, pad(Math.floor(left % 3600 / 60)));
+        set(parts.s, pad(left % 60));
+        timer.hidden = false;
+        return true;
+      };
+      if (tick()) {
+        var countdownTimer = setInterval(function () {
+          if (!tick()) { clearInterval(countdownTimer); rebuild(); }
+        }, 1000);
+      } else {
+        bar.classList.remove('has-timer');
+      }
+    }
+
     rebuild();
     var resizeTimer;
     window.addEventListener('resize', function () {
@@ -390,6 +606,7 @@
     { "type": "color", "id": "gradient_color_2", "label": "Custom Color 2", "default": "#764ba2" },
     { "type": "color", "id": "gradient_color_3", "label": "Custom Color 3", "default": "#f093fb" },
     { "type": "header", "content": "Marquee Settings" },
+    { "type": "checkbox", "id": "static_text", "label": "Don't scroll (show messages once)", "default": false, "info": "For one short message. Speed and direction are ignored." },
     { "type": "range", "id": "speed", "label": "Scroll Speed (seconds)", "min": 20, "max": 90, "step": 5, "default": 50, "info": "Higher = slower. Duration scales with track width so wide screens stay calm." },
     { "type": "select", "id": "direction", "label": "Scroll Direction", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
     { "type": "header", "content": "Effects" },
@@ -401,6 +618,9 @@
     { "type": "header", "content": "Typography" },
     { "type": "color", "id": "text_color", "label": "Text Color", "default": "#ffffff" },
     { "type": "range", "id": "font_size", "label": "Font Size (px)", "min": 11, "max": 18, "step": 1, "default": 13 },
+    { "type": "text", "id": "countdown_end", "label": "Countdown end (optional)", "info": "Shows a fixed countdown on the left of the bar until this time, then hides it. ISO time with UTC offset, e.g. 2026-12-31T23:59:59-05:00 (US Eastern)" },
+    { "type": "text", "id": "countdown_title", "label": "Countdown pill text", "default": "HOLIDAY SALE" },
+    { "type": "text", "id": "countdown_label", "label": "Countdown label", "default": "ENDS IN", "info": "Hidden on phones" },
     { "type": "range", "id": "padding_y", "label": "Vertical Padding (px)", "min": 6, "max": 20, "step": 2, "default": 8 }
   ],
   "blocks": [

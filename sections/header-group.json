@@ -102,38 +102,16 @@
         "msg_black_friday": {
           "type": "message",
           "settings": {
-            "badge": "HOLIDAY SALE",
-            "text": "Save over $160 + FREE accessories",
-            "link": "/pages/bundle-offer",
+            "badge": "",
+            "text": "Order 2+ for FREE SHIPPING",
+            "link": "/products/pro-swing-click-trainer",
             "show_icon": false,
             "icon": "gift"
-          }
-        },
-        "msg_christmas": {
-          "type": "message",
-          "settings": {
-            "badge": "",
-            "text": "Money back guarantee",
-            "link": "",
-            "show_icon": false,
-            "icon": "gift"
-          }
-        },
-        "msg_shipping": {
-          "type": "message",
-          "settings": {
-            "badge": "",
-            "text": "Free shipping over $50 · 30-day returns",
-            "link": "",
-            "show_icon": false,
-            "icon": "truck"
           }
         }
       },
       "block_order": [
-        "msg_black_friday",
-        "msg_christmas",
-        "msg_shipping"
+        "msg_black_friday"
       ],
       "name": "Gradient Marquee Bar",
       "settings": {
@@ -148,7 +126,11 @@
         "is_sticky": false,
         "show_close": false,
         "text_color": "#ffffff",
-        "font_size": 12,
+        "font_size": 11,
+        "static_text": true,
+        "countdown_end": "2026-12-31T23:59:59-05:00",
+        "countdown_title": "HOLIDAY SALE",
+        "countdown_label": "ENDS IN",
         "padding_y": 8
       }
     },
