@@ -103,18 +103,10 @@
           "type": "message",
           "settings": {
             "badge": "HOLIDAY SALE",
-            "text": "Save over $160 + FREE accessories",
-            "link": "/pages/bundle-offer",
-            "show_icon": false,
-            "icon": "gift"
-          }
-        },
-        "msg_christmas": {
-          "type": "message",
-          "settings": {
-            "badge": "",
-            "text": "Money back guarantee",
-            "link": "",
+            "text": "ARC ONE now $45.95 (was $60.95) · Order 2 for FREE SHIPPING",
+            "link": "/products/pro-swing-click-trainer",
+            "countdown_end": "2026-12-31T23:59:59-05:00",
+            "countdown_label": "ENDS",
             "show_icon": false,
             "icon": "gift"
           }
@@ -123,7 +115,7 @@
           "type": "message",
           "settings": {
             "badge": "",
-            "text": "Free shipping over $50 · 30-day returns",
+            "text": "Free shipping on 2+ · 30-day returns",
             "link": "",
             "show_icon": false,
             "icon": "truck"
@@ -132,7 +124,6 @@
       },
       "block_order": [
         "msg_black_friday",
-        "msg_christmas",
         "msg_shipping"
       ],
       "name": "Gradient Marquee Bar",
@@ -148,7 +139,7 @@
         "is_sticky": false,
         "show_close": false,
         "text_color": "#ffffff",
-        "font_size": 12,
+        "font_size": 11,
         "padding_y": 8
       }
     },

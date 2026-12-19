@@ -252,7 +252,7 @@
       endif
       assign gnfw_early = section.settings.early_cta_text
       if gnfw_early == blank or gnfw_early contains 'Black Friday' or gnfw_early contains 'Cyber Monday'
-        assign gnfw_early = '<b>Christmas Sale:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders.'
+        assign gnfw_early = '<b>Christmas Sale:</b> save 25% on 1 ARC ONE, up to 40% on 3-packs. Free shipping when you get 2 or more.'
       endif
       assign gnfw_sticky_btn = section.settings.sticky_button
       if gnfw_sticky_btn == blank or gnfw_sticky_btn contains 'Black Friday' or gnfw_sticky_btn contains 'Cyber Monday'
@@ -395,7 +395,7 @@
       <p>It’s worth saying the quiet part out loud: this isn’t new physics. Coaches have taught lag and release timing for a hundred years. What’s new is feeling it happen in your own hands without paying for a studio session.</p>
 
       <div class="cta-inline">
-        <div class="label"><b>30% off</b> plus free shipping on $50+ orders.</div>
+        <div class="label"><b>Save 25% today.</b> Free shipping when you get 2 or more ARC ONEs. One for you, one for your golf buddy.</div>
         <a href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="mid" rel="sponsored noopener">{{ gnfw_cta }}</a>
       </div>
 
@@ -452,21 +452,21 @@
 
       <div class="kicker">
         <span class="bf-tag">Christmas Sale</span>
-        <h3>Buy more, save more — <span style="color:#fff">save up to $75.90</span>.</h3>
+        <h3>Buy more, save more — <span style="color:#fff">save up to $75</span>.</h3>
         <p>Grab one for you and one for your playing partner. The more you add, the less each ARC ONE costs — down to $35.95 each in the 3-pack. 30-day returns, no questions asked.</p>
 
         <div class="price-rows">
           <div class="price-row">
             <span class="lbl">Buy 1</span>
-            <span class="amt"><strong>$45.95</strong> <span class="was">$61.25</span> <span class="save">· save $15.30</span></span>
+            <span class="amt"><strong>$45.95</strong> <span class="was">$60.95</span> <span class="save">· save $15</span></span>
           </div>
           <div class="price-row featured">
             <span class="lbl">Buy 2 · Most popular</span>
-            <span class="amt"><strong>$76.90</strong> <span class="was">$122.50</span> <span class="save">· save $45.60 · free shipping</span></span>
+            <span class="amt"><strong>$76.90</strong> <span class="was">$121.90</span> <span class="save">· save $45 · free shipping</span></span>
           </div>
           <div class="price-row featured">
             <span class="lbl">Buy 3 · Best value</span>
-            <span class="amt"><strong>$107.85</strong> <span class="was">$183.75</span> <span class="save">· save $75.90 · free shipping</span></span>
+            <span class="amt"><strong>$107.85</strong> <span class="was">$182.85</span> <span class="save">· save $75 · free shipping</span></span>
           </div>
         </div>
 
@@ -619,7 +619,7 @@
 
     { "type": "header", "content": "Offer link & CTAs" },
     { "type": "text", "id": "cta_url", "label": "CTA URL (Affise tracking link)", "default": "https://clicks.metricszoom.com/click?pid=51&offer_id=381" },
-    { "type": "inline_richtext", "id": "early_cta_text", "label": "Early CTA text", "default": "<b>Christmas Sale:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders." },
+    { "type": "inline_richtext", "id": "early_cta_text", "label": "Early CTA text", "default": "<b>Christmas Sale:</b> save 25% on 1 ARC ONE, up to 40% on 3-packs. Free shipping when you get 2 or more." },
     { "type": "text", "id": "cta_label", "label": "Inline CTA button label", "default": "See today’s offer →" },
     { "type": "text", "id": "cta_label_specs", "label": "CTA after specs label", "default": "Check today’s Christmas price →" },
     { "type": "text", "id": "final_cta_label", "label": "Final (kicker) CTA label", "default": "Get the Christmas deal →" },
@@ -637,8 +637,8 @@
 
     { "type": "header", "content": "Sticky CTA bar" },
     { "type": "text", "id": "sticky_head", "label": "Headline", "default": "Improve your swing in 5 minutes a day" },
-    { "type": "text", "id": "sticky_discount", "label": "Highlighted discount", "default": "up to 30% off" },
-    { "type": "text", "id": "sticky_shipping", "label": "Shipping text", "default": "free shipping on $50+" },
+    { "type": "text", "id": "sticky_discount", "label": "Highlighted discount", "default": "Get 25% off" },
+    { "type": "text", "id": "sticky_shipping", "label": "Shipping text", "default": "free shipping on 2+" },
     { "type": "text", "id": "sticky_button", "label": "Button label", "default": "Get the Christmas deal" },
     { "type": "range", "id": "sticky_show_after", "label": "Show after scrolling (px)", "min": 0, "max": 1500, "step": 50, "default": 400 },
     { "type": "text", "id": "offer_end", "label": "Offer end (local time)", "info": "Format: YYYY-MM-DDTHH:MM:SS", "default": "2026-12-24T23:59:59" },
