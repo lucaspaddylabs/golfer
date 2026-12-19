@@ -138,6 +138,39 @@
     line-height: 1.2;
   }
 
+  /* Static mode (section setting static_text): one copy of the messages, no scrolling */
+  .gradient-marquee-bar.is-static .gradient-marquee-inner {
+    justify-content: center;
+  }
+
+  .gradient-marquee-bar.is-static .gradient-marquee-track {
+    animation: none;
+    width: auto;
+    max-width: 100%;
+    transform: none;
+  }
+
+  .gradient-marquee-bar.is-static .gradient-marquee-content {
+    padding: 0 1rem;
+    gap: 2rem;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .gradient-marquee-bar.is-static .gradient-marquee-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Countdown + static text: centre them together as one group */
+  .gradient-marquee-bar.has-timer.is-static {
+    justify-content: center;
+  }
+
+  .gradient-marquee-bar.has-timer.is-static .gradient-marquee-inner {
+    flex: 0 1 auto;
+  }
+
   /* Fixed countdown panel (section setting countdown_end) */
   .gradient-marquee-bar.has-timer {
     display: flex;
@@ -218,6 +251,10 @@
   @media (max-width: 600px) {
     .gradient-marquee-timer {
       gap: 6px;
+      padding: 0 8px;
+    }
+
+    .gradient-marquee-bar.is-static .gradient-marquee-content {
       padding: 0 8px;
     }
 
@@ -368,7 +405,7 @@
 
 {%- if section.blocks.size > 0 -%}
 <div
-  class="gradient-marquee-bar gradient-{{ section.settings.gradient_style }} {% if section.settings.is_sticky %}is-sticky{% endif %} {% if section.settings.show_glow %}show-glow{% endif %} {% if section.settings.show_shimmer %}show-shimmer{% endif %} direction-{{ section.settings.direction }}{% if section.settings.countdown_end != blank %} has-timer{% endif %}"
+  class="gradient-marquee-bar gradient-{{ section.settings.gradient_style }} {% if section.settings.is_sticky %}is-sticky{% endif %} {% if section.settings.show_glow %}show-glow{% endif %} {% if section.settings.show_shimmer %}show-shimmer{% endif %} direction-{{ section.settings.direction }}{% if section.settings.countdown_end != blank %} has-timer{% endif %}{% if section.settings.static_text %} is-static{% endif %}"
   id="gradient-marquee-{{ section.id }}"
   style="
     color: {{ section.settings.text_color }};
@@ -402,7 +439,13 @@
   <div class="gradient-marquee-inner">
     <div class="gradient-marquee-track" data-marquee-track>
       {%- comment -%} Two seed groups; JS clones until track always covers ≥2 viewports (seamless on ultrawide). {%- endcomment -%}
-      {%- for i in (1..2) -%}
+      {%- liquid
+        assign seed_count = 2
+        if section.settings.static_text
+          assign seed_count = 1
+        endif
+      -%}
+      {%- for i in (1..seed_count) -%}
         <div class="gradient-marquee-content" data-marquee-seed>
           {%- for block in section.blocks -%}
             {%- if block.settings.text != blank -%}
@@ -467,7 +510,10 @@
     var track = bar.querySelector('[data-marquee-track]');
     if (!track) return;
 
+    var isStatic = bar.classList.contains('is-static');
+
     function rebuild() {
+      if (isStatic) return;
       var seeds = Array.prototype.slice.call(track.querySelectorAll('[data-marquee-seed]'));
       if (!seeds.length) return;
 
@@ -560,6 +606,7 @@
     { "type": "color", "id": "gradient_color_2", "label": "Custom Color 2", "default": "#764ba2" },
     { "type": "color", "id": "gradient_color_3", "label": "Custom Color 3", "default": "#f093fb" },
     { "type": "header", "content": "Marquee Settings" },
+    { "type": "checkbox", "id": "static_text", "label": "Don't scroll (show messages once)", "default": false, "info": "For one short message. Speed and direction are ignored." },
     { "type": "range", "id": "speed", "label": "Scroll Speed (seconds)", "min": 20, "max": 90, "step": 5, "default": 50, "info": "Higher = slower. Duration scales with track width so wide screens stay calm." },
     { "type": "select", "id": "direction", "label": "Scroll Direction", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
     { "type": "header", "content": "Effects" },
