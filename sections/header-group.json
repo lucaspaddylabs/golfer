@@ -102,11 +102,9 @@
         "msg_black_friday": {
           "type": "message",
           "settings": {
-            "badge": "HOLIDAY SALE",
+            "badge": "",
             "text": "ARC ONE now $45.95 (was $60.95) · Order 2 for FREE SHIPPING",
             "link": "/products/pro-swing-click-trainer",
-            "countdown_end": "2026-12-31T23:59:59-05:00",
-            "countdown_label": "ENDS",
             "show_icon": false,
             "icon": "gift"
           }
@@ -140,6 +138,9 @@
         "show_close": false,
         "text_color": "#ffffff",
         "font_size": 11,
+        "countdown_end": "2026-12-31T23:59:59-05:00",
+        "countdown_title": "HOLIDAY SALE",
+        "countdown_label": "ENDS IN",
         "padding_y": 8
       }
     },

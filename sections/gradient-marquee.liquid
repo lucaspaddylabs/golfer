@@ -138,14 +138,119 @@
     line-height: 1.2;
   }
 
-  .gradient-marquee-countdown {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    text-transform: none;
+  /* Fixed countdown panel (section setting countdown_end) */
+  .gradient-marquee-bar.has-timer {
+    display: flex;
+    align-items: center;
   }
 
-  .gradient-marquee-countdown[hidden] {
+  .gradient-marquee-bar.has-timer .gradient-marquee-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .gradient-marquee-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex: 0 0 auto;
+    padding: 0 1.2rem 0 1.4rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .gradient-marquee-timer[hidden] {
     display: none;
+  }
+
+  .gradient-marquee-timer-label {
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .gm-tiles {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .gm-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .gm-tile {
+    min-width: 26px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gm-cap {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    line-height: 1;
+  }
+
+  .gm-sep {
+    font-size: 12px;
+    line-height: 22px;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 600px) {
+    .gradient-marquee-timer {
+      gap: 6px;
+      padding: 0 8px;
+    }
+
+    .gradient-marquee-timer-label {
+      display: none;
+    }
+
+    .gradient-marquee-timer .gradient-marquee-badge {
+      font-size: 0.8em;
+      padding: 3px 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .gm-tile {
+      min-width: 20px;
+      font-size: 12px;
+      line-height: 16px;
+      padding: 1px 2px;
+    }
+
+    .gm-tiles {
+      gap: 1px;
+    }
+
+    .gm-sep {
+      font-size: 10px;
+      line-height: 18px;
+    }
+
+    .gm-cap {
+      font-size: 6px;
+      letter-spacing: 0.08em;
+    }
   }
 
   .gradient-marquee-icon {
@@ -263,7 +368,7 @@
 
 {%- if section.blocks.size > 0 -%}
 <div
-  class="gradient-marquee-bar gradient-{{ section.settings.gradient_style }} {% if section.settings.is_sticky %}is-sticky{% endif %} {% if section.settings.show_glow %}show-glow{% endif %} {% if section.settings.show_shimmer %}show-shimmer{% endif %} direction-{{ section.settings.direction }}"
+  class="gradient-marquee-bar gradient-{{ section.settings.gradient_style }} {% if section.settings.is_sticky %}is-sticky{% endif %} {% if section.settings.show_glow %}show-glow{% endif %} {% if section.settings.show_shimmer %}show-shimmer{% endif %} direction-{{ section.settings.direction }}{% if section.settings.countdown_end != blank %} has-timer{% endif %}"
   id="gradient-marquee-{{ section.id }}"
   style="
     color: {{ section.settings.text_color }};
@@ -275,6 +380,25 @@
     {% if section.settings.padding_y > 0 %}padding-top: {{ section.settings.padding_y }}px; padding-bottom: {{ section.settings.padding_y }}px;{% endif %}
   "
 >
+  {%- if section.settings.countdown_end != blank -%}
+    <div class="gradient-marquee-timer" data-gm-countdown="{{ section.settings.countdown_end | escape }}" role="timer" aria-label="{{ section.settings.countdown_title | escape }} {{ section.settings.countdown_label | escape }}" hidden>
+      {%- if section.settings.countdown_title != blank -%}
+        <span class="gradient-marquee-badge">{{ section.settings.countdown_title }}</span>
+      {%- endif -%}
+      {%- if section.settings.countdown_label != blank -%}
+        <span class="gradient-marquee-timer-label">{{ section.settings.countdown_label }}</span>
+      {%- endif -%}
+      <span class="gm-tiles">
+        <span class="gm-unit"><span class="gm-tile" data-gm-d>00</span><span class="gm-cap">Days</span></span>
+        <span class="gm-sep">:</span>
+        <span class="gm-unit"><span class="gm-tile" data-gm-h>00</span><span class="gm-cap">Hrs</span></span>
+        <span class="gm-sep">:</span>
+        <span class="gm-unit"><span class="gm-tile" data-gm-m>00</span><span class="gm-cap">Min</span></span>
+        <span class="gm-sep">:</span>
+        <span class="gm-unit"><span class="gm-tile" data-gm-s>00</span><span class="gm-cap">Sec</span></span>
+      </span>
+    </div>
+  {%- endif -%}
   <div class="gradient-marquee-inner">
     <div class="gradient-marquee-track" data-marquee-track>
       {%- comment -%} Two seed groups; JS clones until track always covers ≥2 viewports (seamless on ultrawide). {%- endcomment -%}
@@ -288,12 +412,7 @@
                 <span class="gradient-marquee-item" {{ block.shopify_attributes }}>
               {%- endif -%}
                 {%- if block.settings.badge != blank -%}
-                  <span class="gradient-marquee-badge">
-                    {{- block.settings.badge -}}
-                    {%- if block.settings.countdown_end != blank -%}
-                      <span class="gradient-marquee-countdown" data-gm-countdown="{{ block.settings.countdown_end | escape }}" hidden>&nbsp;·&nbsp;{{ block.settings.countdown_label | default: 'ENDS' }}&nbsp;<span data-gm-countdown-time></span></span>
-                    {%- endif -%}
-                  </span>
+                  <span class="gradient-marquee-badge">{{ block.settings.badge }}</span>
                 {%- endif -%}
                 {%- if block.settings.show_icon and block.settings.custom_image != blank -%}
                   <span class="gradient-marquee-icon gradient-marquee-icon--image">
@@ -384,32 +503,40 @@
       bar.style.setProperty('--marquee-speed', seconds + 's');
     }
 
-    // Live countdown in badges (block setting countdown_end, ISO time with offset).
+    // Fixed countdown panel (section setting countdown_end, ISO time with offset).
     // Hidden until the first tick and again once the end time passes.
-    function pad(n) { return n < 10 ? '0' + n : '' + n; }
-    function tickCountdowns() {
-      var els = bar.querySelectorAll('[data-gm-countdown]');
-      var now = Date.now();
-      var running = false;
-      for (var i = 0; i < els.length; i++) {
-        var el = els[i];
-        var end = Date.parse(el.getAttribute('data-gm-countdown'));
-        if (isNaN(end) || end <= now) { el.hidden = true; continue; }
-        running = true;
-        var t = Math.floor((end - now) / 1000);
-        var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
-        var txt = (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
-        var out = el.querySelector('[data-gm-countdown-time]');
-        if (out && out.textContent !== txt) out.textContent = txt;
-        el.hidden = false;
+    var timer = bar.querySelector('[data-gm-countdown]');
+    if (timer) {
+      var endAt = Date.parse(timer.getAttribute('data-gm-countdown'));
+      var parts = {
+        d: timer.querySelector('[data-gm-d]'),
+        h: timer.querySelector('[data-gm-h]'),
+        m: timer.querySelector('[data-gm-m]'),
+        s: timer.querySelector('[data-gm-s]')
+      };
+      var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+      var set = function (el, v) { if (el && el.textContent !== v) el.textContent = v; };
+      var tick = function () {
+        var left = isNaN(endAt) ? 0 : Math.floor((endAt - Date.now()) / 1000);
+        if (left <= 0) {
+          timer.hidden = true;
+          bar.classList.remove('has-timer');
+          return false;
+        }
+        set(parts.d, pad(Math.floor(left / 86400)));
+        set(parts.h, pad(Math.floor(left % 86400 / 3600)));
+        set(parts.m, pad(Math.floor(left % 3600 / 60)));
+        set(parts.s, pad(left % 60));
+        timer.hidden = false;
+        return true;
+      };
+      if (tick()) {
+        var countdownTimer = setInterval(function () {
+          if (!tick()) { clearInterval(countdownTimer); rebuild(); }
+        }, 1000);
+      } else {
+        bar.classList.remove('has-timer');
       }
-      return running;
-    }
-    var countdownTimer = null;
-    if (bar.querySelector('[data-gm-countdown]') && tickCountdowns()) {
-      countdownTimer = setInterval(function () {
-        if (!tickCountdowns()) { clearInterval(countdownTimer); rebuild(); }
-      }, 1000);
     }
 
     rebuild();
@@ -444,6 +571,9 @@
     { "type": "header", "content": "Typography" },
     { "type": "color", "id": "text_color", "label": "Text Color", "default": "#ffffff" },
     { "type": "range", "id": "font_size", "label": "Font Size (px)", "min": 11, "max": 18, "step": 1, "default": 13 },
+    { "type": "text", "id": "countdown_end", "label": "Countdown end (optional)", "info": "Shows a fixed countdown on the left of the bar until this time, then hides it. ISO time with UTC offset, e.g. 2026-12-31T23:59:59-05:00 (US Eastern)" },
+    { "type": "text", "id": "countdown_title", "label": "Countdown pill text", "default": "HOLIDAY SALE" },
+    { "type": "text", "id": "countdown_label", "label": "Countdown label", "default": "ENDS IN", "info": "Hidden on phones" },
     { "type": "range", "id": "padding_y", "label": "Vertical Padding (px)", "min": 6, "max": 20, "step": 2, "default": 8 }
   ],
   "blocks": [
@@ -453,8 +583,6 @@
       "settings": [
         { "type": "text", "id": "badge", "label": "Badge pill (optional)", "info": "e.g. CYBER MONDAY — shown as a blue pill before the text" },
         { "type": "text", "id": "text", "label": "Text", "default": "Special offer message" },
-        { "type": "text", "id": "countdown_end", "label": "Countdown end (optional)", "info": "Shows a live countdown in the badge until this time, then hides it. ISO time with UTC offset, e.g. 2026-12-31T23:59:59-05:00 (US Eastern)" },
-        { "type": "text", "id": "countdown_label", "label": "Countdown label", "default": "ENDS" },
         { "type": "url", "id": "link", "label": "Link (optional)" },
         { "type": "checkbox", "id": "show_icon", "label": "Show Icon", "default": true },
         { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "trophy", "label": "Trophy" }, { "value": "star", "label": "Star" }, { "value": "truck", "label": "Truck" }, { "value": "fire", "label": "Fire" }, { "value": "zap", "label": "Lightning" }, { "value": "percent", "label": "Percent" }, { "value": "gift", "label": "Gift" }, { "value": "sparkle", "label": "Sparkle" }], "default": "trophy" },
