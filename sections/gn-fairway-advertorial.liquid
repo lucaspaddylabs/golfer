@@ -252,7 +252,7 @@
       endif
       assign gnfw_early = section.settings.early_cta_text
       if gnfw_early == blank or gnfw_early contains 'Black Friday' or gnfw_early contains 'Cyber Monday'
-        assign gnfw_early = '<b>Christmas Sale:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders.'
+        assign gnfw_early = '<b>Christmas Sale:</b> save 25% on 1 ARC ONE, up to 40% on 3-packs. Free shipping when you get 2 or more.'
       endif
       assign gnfw_sticky_btn = section.settings.sticky_button
       if gnfw_sticky_btn == blank or gnfw_sticky_btn contains 'Black Friday' or gnfw_sticky_btn contains 'Cyber Monday'
@@ -619,7 +619,7 @@
 
     { "type": "header", "content": "Offer link & CTAs" },
     { "type": "text", "id": "cta_url", "label": "CTA URL (Affise tracking link)", "default": "https://clicks.metricszoom.com/click?pid=51&offer_id=381" },
-    { "type": "inline_richtext", "id": "early_cta_text", "label": "Early CTA text", "default": "<b>Christmas Sale:</b> up to 30% off ARC ONE, plus free shipping on $50+ orders." },
+    { "type": "inline_richtext", "id": "early_cta_text", "label": "Early CTA text", "default": "<b>Christmas Sale:</b> save 25% on 1 ARC ONE, up to 40% on 3-packs. Free shipping when you get 2 or more." },
     { "type": "text", "id": "cta_label", "label": "Inline CTA button label", "default": "See today’s offer →" },
     { "type": "text", "id": "cta_label_specs", "label": "CTA after specs label", "default": "Check today’s Christmas price →" },
     { "type": "text", "id": "final_cta_label", "label": "Final (kicker) CTA label", "default": "Get the Christmas deal →" },
@@ -637,7 +637,7 @@
 
     { "type": "header", "content": "Sticky CTA bar" },
     { "type": "text", "id": "sticky_head", "label": "Headline", "default": "Improve your swing in 5 minutes a day" },
-    { "type": "text", "id": "sticky_discount", "label": "Highlighted discount", "default": "up to 30% off" },
+    { "type": "text", "id": "sticky_discount", "label": "Highlighted discount", "default": "Get 25% off" },
     { "type": "text", "id": "sticky_shipping", "label": "Shipping text", "default": "free shipping on $50+" },
     { "type": "text", "id": "sticky_button", "label": "Button label", "default": "Get the Christmas deal" },
     { "type": "range", "id": "sticky_show_after", "label": "Show after scrolling (px)", "min": 0, "max": 1500, "step": 50, "default": 400 },
