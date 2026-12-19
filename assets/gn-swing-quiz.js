@@ -235,7 +235,7 @@
   /* ---------- commerce config ---------- */
 
   var VARIANTS = Object.assign({ arcRight: '54635890540890', arcLeft: '54635890508122', line: '52876558008666', link: '52876452299098' }, CFG.variants || {});
-  var PRICES = Object.assign({ arc: 4595, arcCompare: 6125, line: 2495, lineCompare: null, link: 2995, linkCompare: null }, CFG.prices || {});
+  var PRICES = Object.assign({ arc: 4595, arcCompare: 6095 /* TEMP: matches hard-coded quiz was-price $60.95 */, line: 2495, lineCompare: null, link: 2995, linkCompare: null }, CFG.prices || {});
 
   var BUNDLES = (Array.isArray(CFG.bundles) && CFG.bundles.length ? CFG.bundles : [
     { id: 'arc', title: 'ARC ONE', sub: 'Release timing', items: ['arc'], thumbs: ['thumb1.png'] },

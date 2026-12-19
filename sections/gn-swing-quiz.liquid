@@ -119,7 +119,8 @@
     },
     prices: {
       arc: {% if arc_right %}{{ arc_right.price | json }}{% else %}4595{% endif %},
-      arcCompare: {% if arc_right and arc_right.compare_at_price > arc_right.price %}{{ arc_right.compare_at_price | json }}{% else %}6125{% endif %},
+      {%- comment -%} TEMP: was-price hard-coded to $60.95 until the ARC ONE compare-at is $60.95 in Shopify admin. Then restore the lookup: use arc_right.compare_at_price when it is above arc_right.price, else 6095 (see the git history of this line). {%- endcomment %}
+      arcCompare: 6095,
       line: {% if line_v %}{{ line_v.price | json }}{% else %}2495{% endif %},
       lineCompare: {% if line_v and line_v.compare_at_price > line_v.price %}{{ line_v.compare_at_price | json }}{% else %}null{% endif %},
       link: {% if link_v %}{{ link_v.price | json }}{% else %}2995{% endif %},
