@@ -82,10 +82,11 @@
   .review .masthead-meta{color:var(--muted);font-size:11px}
   @media (max-width:720px){.review .masthead-nav{display:none}}
   .review article{max-width:var(--maxw);margin:0 auto;padding:48px 24px 160px}
-  @media (max-width:640px){.review article{padding:28px 20px 180px}.review{font-size:17px}}
+  @media (max-width:640px){.review article{padding:28px 24px 180px}.review{font-size:17px}}
   .review .eyebrow{font-family:var(--font-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);align-items:center;gap:10px;margin:0 0 18px;font-size:12px;font-weight:600;display:flex}
   .review .eyebrow:before{content:"";background:var(--accent-2);width:28px;height:2px;display:inline-block}
   .review h1.deck{font-family:var(--font-serif);letter-spacing:-.02em;text-wrap:balance;margin:0 0 22px;font-size:clamp(34px,5.2vw,54px);font-weight:700;line-height:1.04}
+  @media (max-width:640px){.review h1.deck{font-size:32px;line-height:1.08}}
   .review h1.deck em{color:var(--green);font-style:italic}
   .review .standfirst{color:var(--ink-2);text-wrap:pretty;max-width:58ch;margin:0 0 28px;font-size:clamp(18px,2.1vw,22px);line-height:1.5}
   .review .byline{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--font-sans);color:var(--ink-2);align-items:center;gap:14px;margin-bottom:36px;padding:18px 0;font-size:13px;display:flex}
@@ -93,13 +94,14 @@
   .review .byline img.avatar{object-fit:cover;background:none}
   .review .byline .who{color:var(--ink);font-weight:600}
   .review .byline .dot{color:var(--rule)}
-  .review .hero{margin:0 -24px 36px;position:relative}
-  @media (min-width:720px){.review .hero{margin:0 0 40px}}
+  .review .byline-text{min-width:0;line-height:1.45}
+  @media (max-width:640px){.review .byline{gap:12px;margin-bottom:24px;padding:14px 0}.review .byline .who{font-size:14px;display:block}.review .byline .dot-name{display:none}}
+  .review .hero{margin:0 -24px;position:relative}
+  @media (min-width:720px){.review .hero{margin:0}}
   .review .hero-img{aspect-ratio:1/1;object-fit:cover;object-position:center;background:transparent;width:100%;height:auto;max-height:none;display:block}
   @media (min-width:720px){.review .hero-img{border-radius:4px}}
-  .review .hero-caption{font-family:var(--font-sans);color:var(--muted);justify-content:space-between;gap:16px;padding:10px 24px 0;font-size:12px;display:flex}
-  @media (min-width:720px){.review .hero-caption{padding:10px 0 0}}
-  .review .hero-caption span:last-child{text-transform:uppercase;letter-spacing:.08em}
+  .review .hero-caption{font-family:var(--font-sans);color:var(--muted);justify-content:space-between;gap:16px;margin:12px 0 32px;padding:0;font-size:12px;line-height:1.5;display:flex}
+  .review .hero-caption span:last-child{text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
   .review .body p{text-wrap:pretty;margin:0 0 22px}
   .review .body>p:first-of-type:first-letter{font-family:var(--font-serif);float:left;color:var(--green);padding:6px 10px 0 0;font-size:68px;font-weight:700;line-height:.85}
   .review .body h2{font-family:var(--font-serif);letter-spacing:-.01em;text-wrap:balance;margin:48px 0 18px;font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.2}
@@ -271,12 +273,11 @@
       {%- else -%}
         <span class="avatar" aria-hidden="true"></span>
       {%- endif -%}
-      <span>
+      <span class="byline-text">
         <span class="who">{{ section.settings.byline_name | default: 'Golfer Now Team' }}</span>
-        <span class="dot"> · </span>{{ section.settings.byline_role | default: 'Staff Writer' }}
+        <span class="dot dot-name"> · </span>{{ section.settings.byline_role | default: 'Staff Writer' }}
+        <span class="dot"> · </span>{{ section.settings.read_time | default: '9 min read' }}
       </span>
-      <span class="dot">·</span>
-      <span>{{ section.settings.read_time | default: '9 min read' }}</span>
     </div>
 
     <div class="hero">
