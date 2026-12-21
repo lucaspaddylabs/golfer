@@ -90,6 +90,7 @@
   .review .standfirst{color:var(--ink-2);text-wrap:pretty;max-width:58ch;margin:0 0 28px;font-size:clamp(18px,2.1vw,22px);line-height:1.5}
   .review .byline{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--font-sans);color:var(--ink-2);align-items:center;gap:14px;margin-bottom:36px;padding:18px 0;font-size:13px;display:flex}
   .review .byline .avatar{width:40px;height:40px;box-shadow:inset 0 0 0 2px var(--paper);background:radial-gradient(circle at 30% 30%,#6b8a76,#1d3b2a 70%);border-radius:50%;flex-shrink:0}
+  .review .byline img.avatar{object-fit:cover;background:none}
   .review .byline .who{color:var(--ink);font-weight:600}
   .review .byline .dot{color:var(--rule)}
   .review .hero{margin:0 -24px 36px;position:relative}
@@ -228,12 +229,13 @@
 
   <header class="masthead" data-gnfw-masthead="v2">
     <div class="masthead-inner">
-      <a class="masthead-logo" href="/">{{ section.settings.brand_name | default: 'Golfer Now' }}</a>
+      <a class="masthead-logo" href="/">{{ section.settings.masthead_name | default: section.settings.brand_name | default: 'Golfer Now' }}</a>
     </div>
   </header>
 
   <article>
     {%- liquid
+      assign gnfw_minutes = section.settings.minutes_word | default: 'five'
       assign gnfw_eyebrow = section.settings.eyebrow
       if gnfw_eyebrow == blank or gnfw_eyebrow == 'Gear Guide · Training Aids'
         assign gnfw_eyebrow = 'Gear Review · Training Aids'
@@ -264,7 +266,11 @@
     <p class="standfirst">{{ section.settings.standfirst }}</p>
 
     <div class="byline">
-      <span class="avatar" aria-hidden="true"></span>
+      {%- if section.settings.byline_photo_asset != blank -%}
+        <img class="avatar" src="{{ section.settings.byline_photo_asset | asset_url }}" alt="{{ section.settings.byline_name | escape }}" width="40" height="40">
+      {%- else -%}
+        <span class="avatar" aria-hidden="true"></span>
+      {%- endif -%}
       <span>
         <span class="who">{{ section.settings.byline_name | default: 'Golfer Now Team' }}</span>
         <span class="dot"> · </span>{{ section.settings.byline_role | default: 'Staff Writer' }}
@@ -399,8 +405,8 @@
         <a href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="mid" rel="sponsored noopener">{{ gnfw_cta }}</a>
       </div>
 
-      <h2><span class="num">03</span>Five minutes a day, anywhere in the house</h2>
-      <p>The routine is simple. Five minutes a day. No balls, no net, no new clubs, no tweaks to your setup. Just the trainer, in whatever corner of the house you have space — then five swings before you leave for the course.</p>
+      <h2><span class="num">03</span>{{ gnfw_minutes | capitalize }} minutes a day, anywhere in the house</h2>
+      <p>The routine is simple. {{ gnfw_minutes | capitalize }} minutes a day. No balls, no net, no new clubs, no tweaks to your setup. Just the trainer, in whatever corner of the house you have space — then five swings before you leave for the course.</p>
 
       <div class="stat-row">
         <div class="stat"><div class="stat-num">5</div><div class="stat-label">Minutes a day</div></div>
@@ -447,7 +453,7 @@
 
       <h2><span class="num">05</span>Where it won’t help</h2>
       <p>It is not a simulator and it is not a coach. If you’ve never held a golf club before, take a lesson first. ARC ONE assumes you have some idea of what a swing looks like, and it works by sharpening what’s already there.</p>
-      <p>Also: five minutes a day is a <em>floor</em>, not a ceiling. The more reps you give it, the faster the click starts showing up in the right place.</p>
+      <p>Also: {{ gnfw_minutes }} minutes a day is a <em>floor</em>, not a ceiling. The more reps you give it, the faster the click starts showing up in the right place.</p>
       <p>The honest framing is this. A single lesson often costs more than the trainer, and the feeling fades within weeks. ARC ONE is a one-time purchase, and it gives you the same honest feedback on rep one as it does on rep ten thousand.</p>
 
       <div class="kicker">
@@ -571,12 +577,12 @@
       fcta.classList.remove('visible');
     });
 
-    /* Countdown to offer end (local time). Accepts "YYYY-MM-DDTHH:MM[:SS]" */
+    /* Countdown to offer end. "YYYY-MM-DDTHH:MM[:SS]" is visitor local time; add an offset (e.g. -05:00) for one fixed moment */
     var raw = (fcta.getAttribute('data-offer-end') || '').trim();
     var m = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
     var end = m
       ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 23), +(m[5] || 59), +(m[6] || 59)).getTime()
-      : new Date(2026, 11, 1, 23, 59, 59).getTime();
+      : (Date.parse(raw) || new Date(2026, 11, 1, 23, 59, 59).getTime());
 
     function pad(n){ return n < 10 ? '0' + n : '' + n; }
     function tick(){
@@ -602,6 +608,7 @@
   "settings": [
     { "type": "header", "content": "Branding" },
     { "type": "text", "id": "brand_name", "label": "Brand name (masthead + footer)", "default": "Golfer Now" },
+    { "type": "text", "id": "masthead_name", "label": "Masthead name (top left)", "info": "Leave blank to use the brand name." },
 
     { "type": "header", "content": "Headline" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Gear Review · Training Aids" },
@@ -609,6 +616,8 @@
     { "type": "inline_richtext", "id": "standfirst", "label": "Standfirst", "default": "A pocket-size click trainer that tells you, on every single swing, whether you let the club go too early. Here’s what it does well — and where it won’t help." },
     { "type": "text", "id": "byline_name", "label": "Byline name", "default": "Golfer Now Team" },
     { "type": "text", "id": "byline_role", "label": "Byline role", "default": "Staff Writer" },
+    { "type": "text", "id": "byline_photo_asset", "label": "Byline photo (theme asset file name)", "info": "Leave blank for the plain green circle." },
+    { "type": "text", "id": "minutes_word", "label": "Minutes a day, in words", "default": "five" },
     { "type": "text", "id": "read_time", "label": "Read time", "default": "9 min read" },
 
     { "type": "header", "content": "Hero image" },
@@ -641,7 +650,7 @@
     { "type": "text", "id": "sticky_shipping", "label": "Shipping text", "default": "free shipping on 2+" },
     { "type": "text", "id": "sticky_button", "label": "Button label", "default": "Get the Christmas deal" },
     { "type": "range", "id": "sticky_show_after", "label": "Show after scrolling (px)", "min": 0, "max": 1500, "step": 50, "default": 400 },
-    { "type": "text", "id": "offer_end", "label": "Offer end (local time)", "info": "Format: YYYY-MM-DDTHH:MM:SS", "default": "2026-12-24T23:59:59" },
+    { "type": "text", "id": "offer_end", "label": "Offer end", "info": "YYYY-MM-DDTHH:MM:SS is each visitor's local time. Add a UTC offset for one fixed moment, e.g. 2026-12-31T23:59:59-05:00 (US Eastern)", "default": "2026-12-24T23:59:59" },
 
     { "type": "header", "content": "Footer" },
     { "type": "inline_richtext", "id": "disclosure", "label": "Disclosure", "default": "<b>Disclosure.</b> This article is an advertisement from Golfer Now, the maker of ARC ONE. Reviews are from Golfer Now customers. Results vary. ARC ONE is not a medical or therapeutic device." }
