@@ -192,7 +192,8 @@
   .review .fcta-close{color:#6b7a72;cursor:pointer;background:0 0;border:0;border-radius:6px;padding:6px;line-height:0}
   .review .fcta-close:hover{color:#c7d2c8;background:#ffffff0a}
   .review .fcta-timer{font-family:var(--font-mono);color:#fff;font-size:13px}
-  @media (max-width:600px){.review .fcta-inner{border-radius:12px;gap:10px;padding:14px 12px 14px 14px}.review .fcta-head{white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.2;display:-webkit-box}.review .fcta-sub{white-space:normal;text-overflow:clip;font-size:10px;overflow:visible}.review .fcta-timer{font-size:10px}.review .fcta-btn{border-radius:8px;padding:14px;font-size:12px}.review .fcta-close{display:none}}
+  @media (max-width:600px){.review .fcta{padding:8px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}.review .fcta-inner{border-radius:12px;gap:12px;padding:12px 12px 12px 16px}.review .fcta-pulse,.review .fcta-head,.review .fcta-sep,.review .fcta-close{display:none}.review .fcta-sub{letter-spacing:0;margin:0;font-size:12px;line-height:1.4;overflow:visible}.review .fcta-sub b{font-size:15px;line-height:1.3;display:block}.review .fcta-ship,.review .fcta-ends{display:block}.review .fcta-ship:first-letter,.review .fcta-ends:first-letter{text-transform:uppercase}.review .fcta-timer{letter-spacing:-.02em;font-size:12px}.review .fcta-btn{border-radius:8px;letter-spacing:.01em;padding:14px;font-size:13px}}
+  @media (max-width:374px){.review .fcta-inner{gap:8px;padding:10px 10px 10px 12px}.review .fcta-btn{padding:13px 11px;font-size:12px}.review .fcta-btn svg{display:none}}
   .review .progress{background:var(--green);z-index:100;width:0%;height:2px;transition:width .12s linear;position:fixed;top:0;left:0}
   .review .fcta.style-pill .fcta-inner{border-radius:999px;padding:8px 8px 8px 18px}
   .review .fcta.style-pill .fcta-btn{border-radius:999px}
@@ -501,7 +502,7 @@
       <span class="fcta-pulse" aria-hidden="true"></span>
       <div class="fcta-copy">
         <div class="fcta-head">{{ section.settings.sticky_head }}</div>
-        <div class="fcta-sub"><b>{{ section.settings.sticky_discount }}</b> · {{ section.settings.sticky_shipping }} · ends <span class="fcta-timer" data-gn-timer>--:--:--</span></div>
+        <div class="fcta-sub"><b>{{ section.settings.sticky_discount }}</b><span class="fcta-sep"> · </span><span class="fcta-ship">{{ section.settings.sticky_shipping }}</span><span class="fcta-sep"> · </span><span class="fcta-ends">ends <span class="fcta-timer" data-gn-timer>--:--:--</span></span></div>
       </div>
       <a class="fcta-btn" href="{{ cta_url | escape }}" data-click-url="{{ cta_url | escape }}" data-gn-cta="sticky" rel="sponsored noopener">
         {{ gnfw_sticky_btn }}
